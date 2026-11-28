@@ -1,0 +1,38 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+.code-tree{--ct-ink:#203b37;--ct-green:#23584c;--ct-border:#bfcbb6;--ct-paper:#f8f5e7;--ct-red:#8e332e;align-items:start;color:var(--ct-ink)}
+.ct-panel{container-type:inline-size;min-width:0;border:1px solid var(--ct-border);border-radius:19px;background:var(--ct-paper);box-shadow:0 12px 30px #163d3120;overflow:hidden}
+.ct-hero{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 16px;color:#fff8e2;background:linear-gradient(115deg,#163d37,#2b6452)}
+.ct-hero small{font-size:12px;font-weight:800;letter-spacing:.1em;color:#e4d783}.ct-hero h3{margin:4px 0 0;color:inherit;font-size:clamp(23px,4vw,34px);line-height:1.12}
+.ct-hero>span{padding:6px 8px;border:1px dashed #ddcf80;border-radius:8px;white-space:nowrap;font:800 15px ui-monospace,monospace}
+.ct-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:11px}
+.ct-body section{min-width:0;margin:0;padding:9px;background:#fffdf3;border:1px solid var(--ct-border);border-radius:10px}
+.ct-body h4{font:900 13px/1.3 ui-monospace,monospace;letter-spacing:.05em;margin:0 0 7px;color:#536747}
+.ct-body h4 span{color:#27483f;font:800 14px/1.3 system-ui,sans-serif;margin-left:4px}
+.ct-row{display:grid;grid-template-columns:24px minmax(0,1fr);gap:5px;align-items:center;margin-top:4px}
+.ct-row>strong{font:900 14px ui-monospace,monospace;text-align:center;color:var(--ct-green)}
+.ct-row[data-conflict=true]>strong{color:var(--ct-red)}
+.ct-options{display:grid;grid-template-columns:repeat(4,minmax(44px,1fr));gap:4px}
+.code-tree .ct-options button{min-width:44px;min-height:44px;padding:0 2px;border:1px solid #9da998;border-radius:7px;background:#fffef5;color:var(--ct-ink);font:800 14px/1 ui-monospace,monospace;cursor:pointer}
+.code-tree .ct-options button[aria-pressed=true]{color:#fffdf0;background:#286353;border-color:#225a4a}
+.code-tree [data-conflict=true] button[aria-pressed=true]{background:#8d362f;border-color:#7b2c26}
+.code-tree button:focus-visible{outline:3px solid #91630f;outline-offset:1px}
+.code-tree button:disabled{cursor:default}
+.ct-tree svg{display:block;width:100%;max-height:180px;background:repeating-linear-gradient(90deg,#eef1e1,#eef1e1 11px,#e8eddd 12px);border:1px solid #cad3b9;border-radius:7px}
+.ct-tree path{fill:none;stroke:#688172;stroke-width:1.8}
+.ct-joint{fill:#467967}.ct-terminal{fill:#296450;stroke:#fff9dd;stroke-width:1.5}.ct-terminal[data-clash=true]{fill:#a53635}
+.ct-bit,.ct-leaf{font:900 12px ui-monospace,monospace;text-anchor:middle;fill:#183c32;paint-order:stroke;stroke:#eef1e1;stroke-width:2.5px;stroke-linejoin:round}
+.ct-leaf{font-size:13px;text-anchor:start}.ct-clashes{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:2px}
+.ct-clashes li{font-size:12px;font-weight:800;color:var(--ct-red);overflow-wrap:anywhere}.ct-clashes [data-good=true]{color:#275a42}
+.ct-body .ct-mails{grid-column:1/-1}.ct-envelopes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.ct-envelopes>article:only-child{grid-column:1/-1}.ct-mail{min-width:0;border:1px dashed #baba90;border-radius:7px;background:#f1f0da;padding:7px}
+.ct-mail>div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:3px}.ct-mail h5{font-size:13px;margin:0}
+.ct-mail strong{white-space:nowrap;font-size:13px}.ct-mail[data-over=true] strong,.ct-mail[data-over=true] .ct-budget{color:var(--ct-red)}
+.ct-message{display:block;color:#294b3d;font:800 12px/1.3 ui-monospace,monospace;letter-spacing:.045em;overflow-wrap:anywhere;margin-top:5px}
+.ct-formula{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 4px}.ct-formula span{padding:2px 3px;border-radius:4px;background:#e2e5c9;white-space:nowrap;font:700 11px/1.25 ui-monospace,monospace}
+.ct-budget{margin:0;color:#2c674c;font-size:12px;font-weight:750}
+.ct-footer{display:flex;justify-content:space-between;align-items:center;gap:7px;padding:8px 11px;border-top:1px solid var(--ct-border)}
+.ct-status{margin:0;font-size:13px;font-weight:740;overflow-wrap:anywhere}
+.code-tree .ct-footer button{flex:none;min-height:44px;min-width:93px;padding:5px 10px;border:1px solid #164235;border-radius:9px;background:#24584a;color:#fff9ed;font-weight:850}
+.code-tree .ct-footer button:disabled{opacity:.55}
+@container(max-width:530px){.ct-body{grid-template-columns:minmax(0,1fr)}.ct-body .ct-mails{grid-column:auto}}
+@container(max-width:330px){.ct-message{font-size:11px;letter-spacing:0}}

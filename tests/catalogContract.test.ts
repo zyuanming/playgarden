@@ -165,6 +165,7 @@ import { equationLevels } from "../src/games/equationBalanceLevels";
 import { magneticBoards } from "../src/games/magneticMazeLevels";
 import { springBeatLevels } from "../src/games/springBeatLevels";
 import { wordChainLevels } from "../src/games/wordChainLevels";
+import { codeTreeLevels } from "../src/games/codeTreeLevels";
 import { printTapeLevels } from "../src/games/printTapeLevels";
 import { clockCalibrationLevels } from "../src/games/clockCalibrationLevels";
 import { boothMatchLevels } from "../src/games/boothMatchLevels";
@@ -192,6 +193,7 @@ const packs = {
   "booth-match": boothMatchLevels,
   "clock-calibration": clockCalibrationLevels,
   "print-tape": printTapeLevels,
+  "code-tree": codeTreeLevels,
   "recursive-orchard": treeLevels,
   "angle-ring": angleLevels,
   "descensus-2": [],

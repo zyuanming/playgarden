@@ -3584,5 +3584,17 @@ component: lazy(() => import("../games/Descensus2"))
     source: original,
     component: lazy(() => import("../games/PrintTape")),
   },
+  {
+    id: "code-tree",
+    title: "码树工坊",
+    subtitle: "给符号配二进制码，让电报读得唯一、又不超预算。12 道原创谜题。",
+    category: "编程启蒙",
+    difficulty: "中级",
+    tone: "green",
+    levelCount: 12,
+    artwork: { url: "./code-tree-art.svg", position: "center", size: "cover" },
+    source: original,
+    component: lazy(() => import("../games/CodeTree")),
+  },
 ];
 export const findGame = (id: string) => games.find((game) => game.id === id);
