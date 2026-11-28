@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+<title>印带校勘</title><defs><pattern id="specks" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1" fill="#eabb8e" opacity=".33"/></pattern><g id="slot"><rect width="75" height="70" rx="10" fill="#fff0c6" stroke="#a77c5e" stroke-width="2"/></g></defs>
+<path d="M0 0h800v500H0z" fill="#604340"/><path d="M0 0h800v500H0z" fill="url(#specks)"/>
+<rect x="104" y="85" width="592" height="330" rx="36" fill="#795247" stroke="#c19571" stroke-width="3"/>
+<path d="M137 161h526v89H137zm0 121h526v89H137z" fill="#d3a97f" stroke="#543a36" stroke-width="4"/>
+<g transform="translate(155 171)"><use href="#slot"/><use href="#slot" x="83"/><use href="#slot" x="166"/><use href="#slot" x="249"/><use href="#slot" x="332"/><use href="#slot" x="415"/>
+<path d="m37 15 21 20-21 20-21-20z" fill="#985040"/><circle cx="120" cy="35" r="18" fill="#467a7e"/><path d="m188 22 30 27m0-27-30 27" stroke="#935059" stroke-width="7"/><path d="m286 15 21 34h-42z" fill="#a04e73"/><path d="M351 18h37v35h-37z" fill="#48745e"/><path d="M438 34h29m-15-14v28" stroke="#98662f" stroke-width="7"/></g>
+<g transform="translate(155 292)"><use href="#slot"/><use href="#slot" x="83"/><use href="#slot" x="166"/><use href="#slot" x="249"/><use href="#slot" x="332"/>
+<path d="m37 15 21 20-21 20-21-20z" fill="#985040"/><circle cx="120" cy="35" r="18" fill="#467a7e"/><path d="m203 15 21 34h-42z" fill="#a04e73"/><path d="M267 18h37v35h-37z" fill="#48745e"/><path d="M355 34h29m-15-14v28" stroke="#98662f" stroke-width="7"/></g>
+<path d="M358 260v13m-8-8 8 8 8-8" stroke="#ffe59d" stroke-width="3" stroke-linecap="round"/><rect x="318" y="167" width="82" height="78" rx="12" stroke="#fff2a8" stroke-width="4"/>
+<path d="M222 121h135m80 0h143M260 392h280" stroke="#edbf8b" stroke-dasharray="5 8" stroke-width="3" stroke-linecap="round"/>
+</svg>

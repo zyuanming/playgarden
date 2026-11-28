@@ -204,6 +204,7 @@ export const GAME_IDS = [
   "recipe-ratio",
   "booth-match",
   "clock-calibration",
+  "print-tape",
 ] as const;
 export type GameId = (typeof GAME_IDS)[number];
 export type Category =

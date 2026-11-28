@@ -3572,5 +3572,17 @@ component: lazy(() => import("../games/Descensus2"))
     source: original,
     component: lazy(() => import("../games/ClockCalibration")),
   },
+  {
+    id: "print-tape",
+    title: "印带校勘",
+    subtitle: "用保留、插入、删除、替换或交换对齐两条印带，在预算内读完。12 道原创谜题。",
+    category: "编程启蒙",
+    difficulty: "中级",
+    tone: "orange",
+    levelCount: 12,
+    artwork: { url: "./print-tape-art.svg", position: "center", size: "cover" },
+    source: original,
+    component: lazy(() => import("../games/PrintTape")),
+  },
 ];
 export const findGame = (id: string) => games.find((game) => game.id === id);
