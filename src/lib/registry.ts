@@ -3563,11 +3563,11 @@ component: lazy(() => import("../games/Descensus2"))
   {
     id: "clock-calibration",
     title: "校准钟楼",
-    subtitle: "根据几只重复转动的表推回经过时间，后期还要找出哪条读数记错了。12 道原创谜题。",
+    subtitle: "根据几只重复转动的表推回经过时间，后期还要找出哪条读数记错了。100 道原创谜题。",
     category: "数字推理",
     difficulty: "中级",
     tone: "purple",
-    levelCount: 12,
+    levelCount: 100,
     artwork: { url: "./clock-calibration-art.svg", position: "center", size: "cover" },
     source: original,
     component: lazy(() => import("../games/ClockCalibration")),
