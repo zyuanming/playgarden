@@ -207,6 +207,7 @@ export const GAME_IDS = [
   "print-tape",
   "code-tree",
   "garden-ballot",
+  "lattice-survey",
 ] as const;
 export type GameId = (typeof GAME_IDS)[number];
 export type Category =

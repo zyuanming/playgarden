@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480">
+ <defs><linearGradient id="sea" x2="1" y2="1"><stop stop-color="#173d4c"/><stop offset="1" stop-color="#316b6b"/></linearGradient><pattern id="plot" width="59" height="59" patternUnits="userSpaceOnUse" x="153" y="63"><path d="M0 0h59v59" fill="none" stroke="#8fab91" stroke-width="2"/><circle cx="0" cy="0" r="4" fill="#7c9b88"/></pattern></defs>
+ <rect width="720" height="480" fill="url(#sea)"/><rect x="103" y="37" width="515" height="406" rx="28" fill="#f1ebcb" stroke="#f6dfa0" stroke-width="4"/><rect x="131" y="63" width="458" height="354" rx="13" fill="url(#plot)"/>
+ <path d="M153 358 271 122 507 63 566 358 330 299Z" fill="#82b595" fill-opacity=".6" stroke="#245e56" stroke-width="8" stroke-linejoin="round"/>
+ <g fill="#fff6d1" stroke="#285f56" stroke-width="5"><circle cx="153" cy="358" r="10"/><circle cx="212" cy="240" r="10"/><circle cx="271" cy="122" r="10"/><circle cx="507" cy="63" r="10"/><circle cx="566" cy="358" r="10"/><circle cx="330" cy="299" r="10"/></g>
+ <g fill="#2e765c"><circle cx="330" cy="181" r="8"/><circle cx="448" cy="181" r="8"/><circle cx="448" cy="240" r="8"/><circle cx="271" cy="240" r="8"/></g>
+ <g fill="#a95f3f" stroke="#fff4c5" stroke-width="3"><circle cx="153" cy="358" r="6"/><circle cx="271" cy="122" r="6"/><circle cx="507" cy="63" r="6"/><circle cx="566" cy="358" r="6"/><circle cx="330" cy="299" r="6"/></g>
+ <g fill="#653c2c" font-family="monospace" font-size="27" font-weight="bold"><text x="147" y="395">A</text><text x="245" y="112">B</text><text x="520" y="97">C</text><text x="552" y="391">D</text><text x="306" y="332">E</text></g>
+</svg>
