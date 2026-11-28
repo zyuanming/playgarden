@@ -3596,5 +3596,17 @@ component: lazy(() => import("../games/Descensus2"))
     source: original,
     component: lazy(() => import("../games/CodeTree")),
   },
+  {
+    id: "garden-ballot",
+    title: "花园选票",
+    subtitle: "选一组示例排序票，看看逐轮转票能否让花园项目按目标胜出。12 道原创谜题。",
+    category: "逻辑思维",
+    difficulty: "中级",
+    tone: "green",
+    levelCount: 12,
+    artwork: { url: "./garden-ballot-art.svg", position: "center", size: "cover" },
+    source: original,
+    component: lazy(() => import("../games/GardenBallot")),
+  },
 ];
 export const findGame = (id: string) => games.find((game) => game.id === id);

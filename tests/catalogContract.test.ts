@@ -165,6 +165,7 @@ import { equationLevels } from "../src/games/equationBalanceLevels";
 import { magneticBoards } from "../src/games/magneticMazeLevels";
 import { springBeatLevels } from "../src/games/springBeatLevels";
 import { wordChainLevels } from "../src/games/wordChainLevels";
+import { gardenBallotLevels } from "../src/games/gardenBallotLevels";
 import { codeTreeLevels } from "../src/games/codeTreeLevels";
 import { printTapeLevels } from "../src/games/printTapeLevels";
 import { clockCalibrationLevels } from "../src/games/clockCalibrationLevels";
@@ -194,6 +195,7 @@ const packs = {
   "clock-calibration": clockCalibrationLevels,
   "print-tape": printTapeLevels,
   "code-tree": codeTreeLevels,
+  "garden-ballot": gardenBallotLevels,
   "recursive-orchard": treeLevels,
   "angle-ring": angleLevels,
   "descensus-2": [],
