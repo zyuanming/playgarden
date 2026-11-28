@@ -165,6 +165,7 @@ import { equationLevels } from "../src/games/equationBalanceLevels";
 import { magneticBoards } from "../src/games/magneticMazeLevels";
 import { springBeatLevels } from "../src/games/springBeatLevels";
 import { wordChainLevels } from "../src/games/wordChainLevels";
+import { clockCalibrationLevels } from "../src/games/clockCalibrationLevels";
 import { boothMatchLevels } from "../src/games/boothMatchLevels";
 import { recipeRatioLevels } from "../src/games/recipeRatioLevels";
 import { figureSequenceLevels } from "../src/games/figureSequenceLevels";
@@ -188,6 +189,7 @@ const packs = {
   "figure-sequence": figureSequenceLevels,
   "recipe-ratio": recipeRatioLevels,
   "booth-match": boothMatchLevels,
+  "clock-calibration": clockCalibrationLevels,
   "recursive-orchard": treeLevels,
   "angle-ring": angleLevels,
   "descensus-2": [],

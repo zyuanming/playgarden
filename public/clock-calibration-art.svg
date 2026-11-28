@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+<title>校准钟楼</title>
+<defs><linearGradient id="sky" x2="800" y2="500" gradientUnits="userSpaceOnUse"><stop stop-color="#263351"/><stop offset="1" stop-color="#4a6593"/></linearGradient><g id="dial"><circle r="70" fill="#dfebf4" stroke="#283852" stroke-width="7"/><circle r="56" stroke="#8cabc5" stroke-width="2" stroke-dasharray="2 7"/><path d="M0-47v9m47 38h-9M0 47v-9M-47 0h9" stroke="#567892" stroke-width="4" stroke-linecap="round"/><circle r="5" fill="#286772"/></g></defs>
+<path d="M0 0h800v500H0z" fill="url(#sky)"/><circle cx="400" cy="250" r="196" stroke="#a8b4d0" stroke-dasharray="2 10" stroke-width="2"/>
+<path d="M157 354V236l72-56 70 56v118zm172 0V146l71-62 72 62v208zm172 0V236l71-56 71 56v118z" fill="#5b739e" stroke="#abc0da" stroke-width="3"/>
+<path d="M134 358h532" stroke="#d3d2d8" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 9"/>
+<use href="#dial" transform="translate(229 277) scale(.67)"/><use href="#dial" transform="translate(400 211)"/><use href="#dial" transform="translate(572 277) scale(.67)"/>
+<path d="m229 277 17-13m154-53 30-18m142 84-23-4" stroke="#246875" stroke-width="6" stroke-linecap="round"/>
+<circle cx="252" cy="258" r="6" fill="#e9b052"/><circle cx="440" cy="185" r="8" fill="#e9b052"/><circle cx="588" cy="254" r="6" fill="#e9b052"/>
+<path d="M599 312l12 12m0-12-12 12" stroke="#f5c2af" stroke-width="4" stroke-linecap="round"/>
+<path d="M117 163h12m-6-6v12m558 28h12m-6-6v12m-387 201h13m-7-6v12" stroke="#e8d6ad" stroke-width="2" stroke-linecap="round"/>
+</svg>
