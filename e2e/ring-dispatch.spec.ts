@@ -93,3 +93,121 @@ test("Finale rejects each near miss and counts multiple markers as one station",
   await page.reload();
   await expect.poll(()=>completed(page)).toContain(11);
 });
+
+const expanded=[[{"flags":"111","moved":[5,8,97,98],"load":{"D":4,"C":0,"A":3,"B":0},"witness":"D","i":2}],[{"flags":"111","moved":[23],"load":{"A":6,"C":1,"D":1,"B":0},"witness":"D","i":0}],[{"flags":"111","moved":[57],"load":{"C":4,"B":1,"D":1,"A":1},"witness":"B","i":2}],[{"flags":"111","moved":[89,93],"load":{"A":8,"C":0},"witness":"A","i":2}],[{"flags":"111","moved":[35,39,46,69],"load":{"C":6,"A":1},"witness":"C","i":2}],[{"flags":"111","moved":[24,30,42,52,53,58],"load":{"C":1,"B":1,"D":6,"A":0},"witness":"D","i":0}],[{"flags":"111","moved":[7,8,71],"load":{"C":7,"B":0},"witness":"C","i":1}],[{"flags":"111","moved":[34,49],"load":{"B":5,"C":3},"witness":"B","i":0}],[{"flags":"111","moved":[11,22,26,28,74,87],"load":{"D":6,"A":0,"C":1,"B":0},"witness":"D","i":1}],[{"flags":"111","moved":[92],"load":{"A":4,"B":3,"C":0,"D":1},"witness":"B","i":0}],[{"flags":"111","moved":[80],"load":{"B":6,"D":1,"A":0,"C":0},"witness":"D","i":1}],[{"flags":"111","moved":[95],"load":{"C":6,"B":2},"witness":"C","i":1}],[{"flags":"111","moved":[65,72,83,99],"load":{"C":0,"A":1,"B":2,"D":4},"witness":"D","i":0}],[{"flags":"111","moved":[14,17],"load":{"C":3,"D":2,"B":3,"A":0},"witness":"D","i":0}],[{"flags":"111","moved":[20,25],"load":{"A":2,"C":5},"witness":"C","i":1}],[{"flags":"111","moved":[60,65,67],"load":{"B":7,"A":1},"witness":"B","i":0}],[{"flags":"111","moved":[20],"load":{"D":1,"B":0,"C":2,"A":4},"witness":"C","i":1}],[{"flags":"111","moved":[0,16,81],"load":{"B":3,"C":5},"witness":"C","i":1}],[{"flags":"111","moved":[7,24,28],"load":{"A":3,"C":5},"witness":"C","i":1}],[{"flags":"111","moved":[2,68,86,97],"load":{"A":7,"B":2},"witness":"A","i":1}],[{"flags":"111","moved":[5,33],"load":{"C":5,"B":3},"witness":"B","i":1}],[{"flags":"111","moved":[49,57,98],"load":{"C":6,"A":3},"witness":"C","i":1}],[{"flags":"111","moved":[0,73,82],"load":{"C":5,"B":3},"witness":"B","i":2}],[{"flags":"111","moved":[19,70],"load":{"C":6,"B":3},"witness":"B","i":1}],[{"flags":"111","moved":[6,60,98],"load":{"C":6,"B":2},"witness":"C","i":0}],[{"flags":"111","moved":[26,70],"load":{"C":3,"A":6},"witness":"C","i":2}],[{"flags":"111","moved":[17,21,87],"load":{"A":3,"C":5},"witness":"C","i":1}],[{"flags":"111","moved":[31,35],"load":{"B":5,"A":4},"witness":"A","i":2}],[{"flags":"111","moved":[76,90],"load":{"C":6,"A":2},"witness":"A","i":1}],[{"flags":"111","moved":[69,72,76],"load":{"A":3,"B":6},"witness":"B","i":2}],[{"flags":"111","moved":[21],"load":{"C":1,"A":7},"witness":"A","i":1}],[{"flags":"111","moved":[55,86],"load":{"C":6,"A":3},"witness":"A","i":2}],[{"flags":"111","moved":[12,30],"load":{"B":2,"C":6},"witness":"B","i":2}],[{"flags":"111","moved":[22,58,63],"load":{"A":4,"B":5},"witness":"A","i":2}],[{"flags":"111","moved":[65,66,75],"load":{"B":6,"C":2},"witness":"B","i":1}],[{"flags":"111","moved":[32,51],"load":{"B":2,"A":7},"witness":"A","i":2}],[{"flags":"111","moved":[61,96,98],"load":{"B":2,"A":3,"C":1,"D":3},"witness":"B","i":1}],[{"flags":"111","moved":[55,56],"load":{"C":3,"B":4,"A":0,"D":2},"witness":"B","i":1}],[{"flags":"111","moved":[87,90,96],"load":{"D":3,"B":3,"C":1,"A":2},"witness":"A","i":0}],[{"flags":"111","moved":[35],"load":{"A":4,"C":4,"D":1,"B":0},"witness":"A","i":1}],[{"flags":"111","moved":[75],"load":{"C":3,"B":1,"A":4,"D":1},"witness":"A","i":3}],[{"flags":"111","moved":[64,65],"load":{"A":3,"B":2,"C":2,"D":2},"witness":"C","i":0}],[{"flags":"111","moved":[77,92],"load":{"D":2,"B":0,"C":4,"A":3},"witness":"D","i":0}],[{"flags":"111","moved":[26],"load":{"B":2,"A":6,"D":1,"C":0},"witness":"A","i":2}],[{"flags":"111","moved":[43,46,48],"load":{"C":3,"A":0,"D":3,"B":3},"witness":"C","i":2}],[{"flags":"111","moved":[22,28,62],"load":{"A":1,"B":3,"D":3,"C":2},"witness":"C","i":3}],[{"flags":"111","moved":[5,94],"load":{"D":2,"B":2,"A":2,"C":3},"witness":"B","i":3}],[{"flags":"111","moved":[9,48],"load":{"C":3,"D":2,"B":2,"A":2},"witness":"C","i":3}],[{"flags":"111","moved":[78,94],"load":{"C":2,"B":2,"A":3,"D":2},"witness":"B","i":2}],[{"flags":"111","moved":[21,27],"load":{"B":1,"D":2,"C":3,"A":3},"witness":"B","i":3}],[{"flags":"111","moved":[36,76],"load":{"C":4,"A":1,"D":2,"B":2},"witness":"B","i":1}],[{"flags":"111","moved":[71,78,85],"load":{"A":3,"C":2,"D":3,"B":1},"witness":"A","i":0}],[{"flags":"111","moved":[79],"load":{"A":2,"B":2,"D":1,"C":4},"witness":"C","i":3}],[{"flags":"111","moved":[27,45],"load":{"C":1,"D":2,"B":3,"A":3},"witness":"A","i":1}],[{"flags":"111","moved":[13],"load":{"C":1,"D":1,"B":6,"A":1},"witness":"C","i":1},{"flags":"111","moved":[65],"load":{"C":1,"B":8},"witness":"C","i":3}],[{"flags":"111","moved":[6,13,20,53,59],"load":{"A":5,"C":4},"witness":"C","i":0},{"flags":"111","moved":[6,13,76,79,97],"load":{"A":0,"D":5,"B":3,"C":1},"witness":"C","i":3}],[{"flags":"111","moved":[4,5,47],"load":{"C":3,"D":3,"A":1,"B":2},"witness":"C","i":0},{"flags":"111","moved":[32,47,61],"load":{"C":6,"A":3},"witness":"C","i":1}],[{"flags":"111","moved":[0],"load":{"D":1,"A":2,"C":5,"B":1},"witness":"C","i":0},{"flags":"111","moved":[81],"load":{"A":4,"C":5},"witness":"C","i":1}],[{"flags":"111","moved":[31,36],"load":{"C":3,"B":6},"witness":"C","i":0},{"flags":"111","moved":[40,43],"load":{"C":3,"B":2,"A":2,"D":2},"witness":"C","i":3}],[{"flags":"111","moved":[36,43,52,89,94],"load":{"B":4,"C":5},"witness":"B","i":0},{"flags":"111","moved":[18,20,36,43,52],"load":{"B":2,"D":5,"C":0,"A":2},"witness":"B","i":2}],[{"flags":"111","moved":[93],"load":{"D":1,"A":4,"C":1,"B":3},"witness":"A","i":0},{"flags":"111","moved":[14],"load":{"A":5,"B":4},"witness":"A","i":2}],[{"flags":"111","moved":[39],"load":{"A":5,"D":1,"B":1,"C":2},"witness":"C","i":0},{"flags":"111","moved":[25],"load":{"A":5,"C":4},"witness":"C","i":1}],[{"flags":"111","moved":[33,37,53],"load":{"B":2,"A":2,"D":3,"C":2},"witness":"A","i":2},{"flags":"111","moved":[53,62,65],"load":{"A":4,"C":5},"witness":"A","i":3}],[{"flags":"111","moved":[60],"load":{"A":7,"B":2},"witness":"A","i":0},{"flags":"111","moved":[71],"load":{"A":7,"C":1,"D":1,"B":0},"witness":"A","i":3}],[{"flags":"111","moved":[84,85,97],"load":{"B":5,"C":4},"witness":"B","i":0},{"flags":"111","moved":[1,84,85],"load":{"D":3,"B":1,"C":4,"A":1},"witness":"B","i":2}],[{"flags":"111","moved":[12,17,21,87,91],"load":{"A":2,"D":5,"C":2,"B":0},"witness":"A","i":1},{"flags":"111","moved":[12,17,21,24,27],"load":{"A":4,"B":5},"witness":"A","i":2}],[{"flags":"111","moved":[23,67],"load":{"A":5,"C":4},"witness":"C","i":1},{"flags":"111","moved":[33,67],"load":{"A":3,"C":3,"B":1,"D":2},"witness":"C","i":3}],[{"flags":"111","moved":[1,3],"load":{"C":4,"A":5},"witness":"A","i":0},{"flags":"111","moved":[10,13],"load":{"B":2,"D":2,"C":0,"A":5},"witness":"A","i":1}],[{"flags":"111","moved":[42,90,98],"load":{"A":6,"C":3},"witness":"A","i":1},{"flags":"111","moved":[52,90,98],"load":{"D":3,"B":1,"A":4,"C":1},"witness":"A","i":2}],[{"flags":"111","moved":[6],"load":{"C":4,"B":5},"witness":"B","i":1},{"flags":"111","moved":[89],"load":{"C":2,"A":1,"D":1,"B":5},"witness":"B","i":3}],[{"flags":"111","moved":[12,17,92],"load":{"C":4,"B":1,"D":3,"A":1},"witness":"D","i":0}],[{"flags":"111","moved":[69,87],"load":{"D":2,"B":4,"C":2,"A":1},"witness":"D","i":3}],[{"flags":"111","moved":[28,46],"load":{"A":5,"D":2,"B":2,"C":0},"witness":"D","i":2}],[{"flags":"111","moved":[77,82],"load":{"C":3,"B":1,"A":3,"D":2},"witness":"D","i":2}],[{"flags":"111","moved":[3,96],"load":{"D":2,"B":3,"C":1,"A":3},"witness":"D","i":3}],[{"flags":"111","moved":[63,97],"load":{"B":5,"A":1,"C":1,"D":2},"witness":"D","i":0}],[{"flags":"111","moved":[64,83,84],"load":{"A":0,"B":5,"D":3,"C":1},"witness":"D","i":0}],[{"flags":"111","moved":[63,65,80],"load":{"B":2,"C":1,"A":3,"D":3},"witness":"D","i":1}],[{"flags":"111","moved":[14,47],"load":{"C":1,"D":2,"B":2,"A":4},"witness":"D","i":3}],[{"flags":"111","moved":[11,99],"load":{"D":2,"A":3,"B":1,"C":3},"witness":"D","i":0}],[{"flags":"111","moved":[60,87],"load":{"C":3,"A":2,"B":2,"D":2},"witness":"D","i":0}],[{"flags":"111","moved":[32,73],"load":{"B":4,"A":2,"C":1,"D":2},"witness":"D","i":3}],[{"flags":"111","moved":[16,79],"load":{"C":1,"D":2,"A":4,"B":2},"witness":"D","i":0}],[{"flags":"111","moved":[79,86],"load":{"C":5,"B":1,"A":1,"D":2},"witness":"D","i":1}],[{"flags":"111","moved":[54,61,70],"load":{"C":4,"A":1,"B":1,"D":3},"witness":"D","i":0}],[{"flags":"111","moved":[20,71],"load":{"A":1,"D":2,"C":2,"B":4},"witness":"D","i":0}],[{"flags":"111","moved":[35,41,94],"load":{"B":4,"A":0,"D":3,"C":2},"witness":"D","i":3}],[{"flags":"111","moved":[31,98],"load":{"D":2,"A":1,"C":2,"B":4},"witness":"D","i":0}]] as const;
+const movedKeys=(p:Page)=>root(p).locator('.rd-parcels [data-moved="true"]').evaluateAll(nodes=>
+  nodes.map(n=>Number(n.getAttribute("data-row")!.split(":")[0])));
+for(let start=0;start<88;start+=6)test("Dispatch expanded route plans "+(start+13)+"–"+(Math.min(start+6,88)+12),async({page,isMobile})=>{
+  const errors=captureErrors(page);
+  await openGame(page,title);
+  for(let j=start;j<Math.min(start+6,88);j++){
+    const i=j+12;
+    await chooseLevel(page,i);
+    for(const [k,opt] of expanded[j].entries()){
+      if(k)await hit(isMobile,menu(page,"重来"));
+      await expect(root(page)).toHaveAttribute("data-board","ring-dispatch-"+(i+1));
+      await expect(submit(page)).toBeDisabled();
+      await hit(isMobile,choice(page,opt.i));
+      expect(await movedKeys(page)).toEqual(opt.moved);
+      for(const [owner,count] of Object.entries(opt.load))await expect(load(page,owner)).toHaveAttribute("data-count",String(count));
+      await expect(goal(page,"witness")).toContainText("试算 "+opt.witness+" 站");
+      if(!k)expect(await completed(page)).not.toContain(i);
+      await hit(isMobile,submit(page));
+      await expect(root(page)).toHaveAttribute("data-won","true");
+      await expect.poll(()=>completed(page)).toContain(i);
+    }
+  }
+  expect(errors).toEqual([]);
+});
+
+async function proposal(page:Page,m:boolean,i:number,expected:readonly boolean[]){
+  await hit(m,choice(page,i));await hit(m,submit(page));
+  for(const [j,id] of ["moves","witness","load"].entries()){
+    if(j<expected.length)await expect(goal(page,id)).toHaveAttribute("data-match",String(expected[j]));
+  }
+}
+test("Advance into the expansion and retain original completion",async({page,isMobile})=>{
+  await openGame(page,title);await chooseLevel(page,11);
+  await proposal(page,isMobile,3,[true,true,true]);
+  await hit(isMobile,menu(page,"下一关"));
+  await expect(root(page)).toHaveAttribute("data-board","ring-dispatch-13");
+  await proposal(page,isMobile,0,[true,false]);
+  expect(await completed(page)).not.toContain(12);
+  await hit(isMobile,choice(page,2));
+  expect(await movedKeys(page)).toEqual([5,8,97,98]);
+  await hit(isMobile,parcel(page,8));
+  await expect(root(page).locator(".rd-address")).toHaveAttribute("data-equal","true");
+  await hit(isMobile,parcel(page,97));
+  await expect(root(page).locator(".rd-route")).toHaveAttribute("data-wrap","true");
+  await expect(root(page).locator(".rd-address")).toContainText("标记 8，交给 D");
+  await hit(isMobile,submit(page));
+  await page.reload();
+  await expect.poll(()=>completed(page)).toEqual([11,12]);
+});
+test("Remove a whole station, combine marker counts and accept two different paths",async({page,isMobile})=>{
+  await openGame(page,title);
+  await chooseLevel(page,30);
+  await proposal(page,isMobile,0,[true,false]);
+  await hit(isMobile,choice(page,1));
+  await expect(root(page).locator('.rd-station[data-owner="B"]')).toHaveCount(0);
+  expect(await movedKeys(page)).toEqual([7,24,28]);
+  await hit(isMobile,submit(page));
+  await expect(root(page)).toHaveAttribute("data-won","true");
+  await chooseLevel(page,48);
+  await proposal(page,isMobile,0,[true,true,false]);
+  await expect(load(page,"B")).toHaveAttribute("data-count","4");
+  await expect(load(page,"B").locator("small")).toHaveText("14：3 · 83：1");
+  await proposal(page,isMobile,1,[true,true,true]);
+  await chooseLevel(page,81);
+  await proposal(page,isMobile,1,[true,true,true]);
+  expect(await movedKeys(page)).toEqual([6]);
+  await expect(load(page,"B")).toHaveAttribute("data-count","5");
+  await hit(isMobile,menu(page,"重来"));
+  await proposal(page,isMobile,3,[true,true,true]);
+  expect(await movedKeys(page)).toEqual([89]);
+  await expect(load(page,"B")).toHaveAttribute("data-count","5");
+});
+test("Finale: independent decoys, exact landing, wrap and mobile layout",async({page,isMobile},info)=>{
+  await openGame(page,title);await chooseLevel(page,99);
+  await proposal(page,isMobile,1,[true,false,true]);
+  await proposal(page,isMobile,2,[false,true,true]);
+  await proposal(page,isMobile,3,[true,true,false]);
+  await expect(load(page,"B")).toHaveAttribute("data-count","5");
+  await expect(load(page,"B").locator("small")).toHaveText("35：1 · 81：4");
+  await hit(isMobile,menu(page,"撤销"));
+  await expect(choice(page,2)).toHaveAttribute("aria-pressed","true");
+  await expect(goal(page,"load")).toHaveAttribute("data-match","");
+  await hit(isMobile,choice(page,0));
+  expect(await movedKeys(page)).toEqual([31,98]);
+  await hit(isMobile,parcel(page,31));
+  await expect(root(page).locator(".rd-address")).toHaveAttribute("data-equal","true");
+  await expect(root(page).locator(".rd-address")).toContainText("标记 31，交给 D");
+  await hit(isMobile,parcel(page,98));
+  await expect(root(page).locator(".rd-route")).toHaveAttribute("data-wrap","true");
+  await expect(root(page).locator(".rd-address")).toContainText("标记 3，交给 D");
+  if(isMobile)for(const width of [360,390]){
+    await page.setViewportSize({width,height:844});
+    const sizes=await root(page).locator("button").evaluateAll(nodes=>nodes.map(x=>x.getBoundingClientRect()));
+    expect(sizes.every(({width:w,height:h})=>w>=44&&h>=44)).toBe(true);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    await expect(root(page).locator(".rd-station")).toHaveCount(8);
+    await root(page).locator(".rd-panel").screenshot({path:info.outputPath("finale-"+width+".png"),animations:"disabled"});
+  }
+  expect(await completed(page)).not.toContain(99);
+  await hit(isMobile,submit(page));
+  await expect(root(page)).toHaveAttribute("data-won","true");
+  await expect.poll(()=>completed(page)).toContain(99);
+});
+
+test("Adjacent markers remain legible",async({page,isMobile},info)=>{
+  test.skip(!isMobile,"Phone spacing check");
+  await openGame(page,title);await chooseLevel(page,13);
+  await hit(isMobile,choice(page,0));
+  await page.setViewportSize({width:360,height:844});
+  const spacing=await root(page).locator('.rd-station[data-at="32"] circle, .rd-station[data-at="36"] circle').evaluateAll(nodes=>{
+    const [a,b]=nodes.map(n=>n.getBoundingClientRect());
+    return Math.hypot(a.x+a.width/2-b.x-b.width/2,a.y+a.height/2-b.y-b.height/2)-(a.width+b.width)/2;
+  });
+  expect(spacing).toBeGreaterThanOrEqual(0);
+  await root(page).locator(".rd-map").screenshot({path:info.outputPath("adjacent-360.png"),animations:"disabled"});
+});

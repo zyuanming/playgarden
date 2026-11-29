@@ -26,7 +26,7 @@ function Diagram({result,picked}:{result:ReturnType<typeof dispatch>;picked:numb
     {result.rows.map(r=>{const p=point(r.key,71);return <circle key={r.key} className="rd-dot" data-selected={r.key===picked}
       data-moved={r.moved} cx={p.x} cy={p.y} r={r.key===picked?4.7:2.8}/>;})}
     {result.markers.map(m=>{const p=point(m.at,81);return <g key={m.at} transform={"translate("+p.x+" "+p.y+")"} className="rd-station" data-owner={m.owner} data-at={m.at}
-      data-dest={m.at===row.next.at}><circle r="10"/><text>{m.owner}</text></g>;})}
+      data-dest={m.at===row.next.at}><circle r="9"/><text>{m.owner}</text></g>;})}
     <text className="rd-number" x="120" y="114">{picked} → {row.next.owner}</text>
     <text className="rd-clock" x="120" y="138">↻ 顺时针</text>
   </svg>;

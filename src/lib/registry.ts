@@ -3647,11 +3647,11 @@ component: lazy(() => import("../games/Descensus2"))
   {
     id: "ring-dispatch",
     title: "环形分单",
-    subtitle: "在顺时针环上调整站点，让换站箱数、指定去向和单站上限同时达标。",
+    subtitle: "在顺时针环上调整站点，让换站箱数、指定去向和单站上限同时达标。100 道原创谜题。",
     category: "编程启蒙",
     difficulty: "中级",
     tone: "purple",
-    levelCount: 12,
+    levelCount: 100,
     artwork: { url: "./ring-dispatch-art.svg", position: "center", size: "cover" },
     source: original,
     component: lazy(() => import("../games/RingDispatch")),
