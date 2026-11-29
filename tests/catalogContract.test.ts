@@ -167,6 +167,7 @@ import { springBeatLevels } from "../src/games/springBeatLevels";
 import { wordChainLevels } from "../src/games/wordChainLevels";
 import { latticeSurveyLevels } from "../src/games/latticeSurveyLevels";
 import { signalRepairLevels } from "../src/games/signalRepairLevels";
+import { cacheShelfLevels } from "../src/games/cacheShelfLevels";
 import { gardenBallotLevels } from "../src/games/gardenBallotLevels";
 import { codeTreeLevels } from "../src/games/codeTreeLevels";
 import { printTapeLevels } from "../src/games/printTapeLevels";
@@ -200,6 +201,7 @@ const packs = {
   "garden-ballot": gardenBallotLevels,
   "lattice-survey": latticeSurveyLevels,
   "signal-repair": signalRepairLevels,
+  "cache-shelf": cacheShelfLevels,
   "recursive-orchard": treeLevels,
   "angle-ring": angleLevels,
   "descensus-2": [],
