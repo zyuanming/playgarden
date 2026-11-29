@@ -3635,11 +3635,11 @@ component: lazy(() => import("../games/Descensus2"))
   {
     id: "cache-shelf",
     title: "缓存书架",
-    subtitle: "看借阅日志，反推书架有几格、满架时先移出谁。12 道原创谜题。",
+    subtitle: "看借阅日志，反推书架有几格、满架时先移出谁。100 道原创谜题。",
     category: "编程启蒙",
     difficulty: "中级",
     tone: "orange",
-    levelCount: 12,
+    levelCount: 100,
     artwork: { url: "./cache-shelf-art.svg", position: "center", size: "cover" },
     source: original,
     component: lazy(() => import("../games/CacheShelf")),
