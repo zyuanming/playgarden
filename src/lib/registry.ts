@@ -3611,11 +3611,11 @@ component: lazy(() => import("../games/Descensus2"))
   {
     id: "lattice-survey",
     title: "格点测绘",
-    subtitle: "在坐标纸上布桩，让围地面积和边界点数同时达标。12 道原创谜题。",
+    subtitle: "在坐标纸上布桩，让围地面积和边界点数同时达标。100 道原创谜题。",
     category: "空间想象",
     difficulty: "中级",
     tone: "purple",
-    levelCount: 12,
+    levelCount: 100,
     artwork: { url: "./lattice-survey-art.svg", position: "center", size: "cover" },
     source: original,
     component: lazy(() => import("../games/LatticeSurvey")),

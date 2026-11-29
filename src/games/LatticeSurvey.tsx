@@ -69,6 +69,7 @@ function Round({level,paused,undoToken,hintToken,onComplete,onStatus}:GameProps)
             {points.map((p,i)=><g key={i}><circle cx={xy(p)[0]} cy={xy(p)[1]} r="4" className="ls-stake"/><text x={xy(p)[0]+(p[0]===6?-12:10)} y={xy(p)[1]-8} className="ls-letter">{mark[i]}</text></g>)}
           </svg>
           <p className="ls-key"><span>○ 边界格点</span><span>● 内部格点</span><span>A–E 测量桩</span></p>
+          <p className="ls-key ls-edge-note">两桩之间的空心圈，也算一个边界点。</p>
           {m.fault?<p className="ls-fault">边界无效 · {m.fault}</p>:null}
         </section>
         <section className="ls-plan" aria-label="目标和桩位">
