@@ -1,0 +1,52 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+.ring-dispatch {--rd-ink:#24334c;--rd-paper:#f0f4ef;--rd-deep:#253749}
+.ring-dispatch .rd-panel {min-width:0;border:1px solid #aabbbd;border-radius:22px;overflow:hidden;background:var(--rd-paper);color:var(--rd-ink)}
+.ring-dispatch .rd-head {background:var(--rd-deep);color:#f5fcf0;padding:15px 19px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ring-dispatch .rd-head small {font:700 .74rem ui-monospace,monospace;letter-spacing:.1em;color:#dcebc1}
+.ring-dispatch .rd-head h3 {margin:6px 0 0;font-size:clamp(1.18rem,4vw,1.62rem)}
+.ring-dispatch .rd-head>span {font-size:2rem;line-height:1;color:#a5e3d2}
+.ring-dispatch .rd-body {display:grid;gap:9px;padding:13px}
+.ring-dispatch .rd-card {display:grid;gap:7px;min-width:0;background:#fcfdf5;border:1px solid #b4c5c1;border-radius:12px;padding:10px}
+.ring-dispatch h4 {margin:0;font-size:.91rem}
+.ring-dispatch h4 small {font-size:.74rem;color:#4c5c6d;margin-left:5px}
+.ring-dispatch .rd-goals,.ring-dispatch .rd-loads {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}
+.ring-dispatch .rd-goals>div,.ring-dispatch .rd-loads>div {display:grid;align-content:start;min-width:0;gap:2px;background:#eef2e8;border:1px solid #c8d4c6;padding:5px 6px;border-radius:7px}
+.ring-dispatch .rd-goals small,.ring-dispatch .rd-goals span,.ring-dispatch .rd-loads small {font-size:.72rem;color:#455968}
+.ring-dispatch .rd-goals [data-match="false"],.ring-dispatch .rd-loads [data-over="true"] {border-color:#a35a42;background:#fae8df}
+.ring-dispatch .rd-goals [data-match="true"] {border-color:#659278;background:#e0f0de}
+.ring-dispatch button {font:inherit;min-height:44px;min-width:44px;padding:4px 7px;border:1px solid #adc3be;border-radius:8px;color:var(--rd-ink);background:#f2f7ef;cursor:pointer}
+.ring-dispatch button:focus-visible {outline:3px solid #6d5417;outline-offset:2px;z-index:1}
+.ring-dispatch button[aria-pressed="true"] {background:#dcefe5;border-color:#3e7666;box-shadow:inset 0 0 0 1px #3e7666}
+.ring-dispatch .rd-choices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.ring-dispatch .rd-choices button {white-space:nowrap;font-size:.84rem}
+.ring-dispatch .rd-ring {width:min(100%,226px);height:auto;justify-self:center;background:#edf4ef;border-radius:50%;color:#26344a}
+.ring-dispatch .rd-axis,.ring-dispatch .rd-number,.ring-dispatch .rd-clock,.ring-dispatch .rd-station text {text-anchor:middle;dominant-baseline:central;fill:#26344a}
+.ring-dispatch .rd-axis {font:700 9px ui-monospace,monospace}
+.ring-dispatch .rd-number {font:800 20px ui-monospace,monospace}
+.ring-dispatch .rd-clock {font-size:11px}
+.ring-dispatch [data-owner="A"] {--rd-station:#b7d8f2}
+.ring-dispatch [data-owner="B"] {--rd-station:#ffe39a}
+.ring-dispatch [data-owner="C"] {--rd-station:#eed0f3}
+.ring-dispatch [data-owner="D"] {--rd-station:#9ddfba}
+.ring-dispatch .rd-station circle {fill:var(--rd-station);stroke:#3a5369;stroke-width:1}
+.ring-dispatch .rd-station text {font:800 10px ui-monospace,monospace}
+.ring-dispatch .rd-station[data-dest="true"] circle {stroke:#132c41;stroke-width:2.6}
+.ring-dispatch .rd-route {fill:none;stroke:#1a7764;stroke-width:4;stroke-linecap:round}
+.ring-dispatch .rd-dot {fill:#536983;stroke:#edf4ef;stroke-width:.6}
+.ring-dispatch .rd-dot[data-moved="true"] {fill:#24785b}
+.ring-dispatch .rd-dot[data-selected="true"] {fill:#f7c958;stroke:#24334c;stroke-width:1.6}
+.ring-dispatch .rd-address,.ring-dispatch .rd-note,.ring-dispatch .rd-status {margin:0;font-size:.81rem;line-height:1.4}
+.ring-dispatch .rd-loads b {border-left:5px solid var(--rd-station);padding-left:3px;font-size:.8rem}
+.ring-dispatch .rd-loads small {font-size:.69rem}
+.ring-dispatch .rd-parcels {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.ring-dispatch .rd-parcels button {display:grid;gap:0;padding:3px 1px;line-height:1.07;font-size:.8rem;white-space:nowrap}
+.ring-dispatch .rd-parcels small {color:#48596c;font:700 .71rem ui-monospace,monospace}
+.ring-dispatch .rd-parcels [data-moved="true"] small {color:#1e664c}
+.ring-dispatch .rd-submit {background:#254b53;color:#fff;font-weight:750}
+.ring-dispatch .game-notes a {text-decoration:underline;text-underline-offset:2px}
+@media (max-width:500px) {
+ .ring-dispatch .rd-head {padding:12px}
+ .ring-dispatch .rd-body,.ring-dispatch .rd-card {padding:7px}
+ .ring-dispatch .rd-ring {width:min(100%,192px)}
+ .ring-dispatch .rd-loads small {white-space:normal}
+}

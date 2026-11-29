@@ -210,6 +210,7 @@ export const GAME_IDS = [
   "lattice-survey",
   "signal-repair",
   "cache-shelf",
+  "ring-dispatch",
 ] as const;
 export type GameId = (typeof GAME_IDS)[number];
 export type Category =

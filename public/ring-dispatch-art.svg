@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <!-- Original Playgarden artwork; SPDX-License-Identifier: GPL-3.0-only -->
+  <defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#3d5165"/></pattern></defs>
+  <rect width="640" height="360" fill="#24364a"/><rect width="640" height="360" fill="url(#grid)"/>
+  <circle cx="316" cy="180" r="123" fill="#344c60" stroke="#c4dbd1" stroke-width="3"/>
+  <circle cx="316" cy="180" r="97" fill="none" stroke="#79938c" stroke-width="2" stroke-dasharray="3 7"/>
+  <path d="M217 206A102 102 0 0 1 308 78M292 68L311 77L298 93" fill="none" stroke="#a8e8ce" stroke-width="7" stroke-linecap="round"/>
+  <g fill="#f7d376" stroke="#273c52" stroke-width="3"><rect x="202" y="203" width="23" height="22" rx="4" transform="rotate(12,214,214)"/><rect x="403" y="183" width="18" height="17" rx="3"/><rect x="308" y="267" width="19" height="18" rx="3"/></g>
+  <g stroke="#26384d" stroke-width="4"><circle cx="316" cy="57" r="23" fill="#a7e1bd"/><circle cx="430" cy="138" r="23" fill="#adceed"/><circle cx="358" cy="295" r="23" fill="#ffe296"/><circle cx="199" cy="142" r="23" fill="#e9caeb"/></g>
+  <g font-family="monospace" font-size="23" font-weight="bold" text-anchor="middle" fill="#24334c"><text x="316" y="65">D</text><text x="430" y="146">A</text><text x="358" y="303">B</text><text x="199" y="150">C</text></g>
+  <path d="M290 190l18 17 42-44" fill="none" stroke="#b8f2e0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
