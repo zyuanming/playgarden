@@ -3623,11 +3623,11 @@ component: lazy(() => import("../games/Descensus2"))
   {
     id: "signal-repair",
     title: "信号修补站",
-    subtitle: "检查电报的八盏灯，决定照发、翻一位还是请重发。12 道原创谜题。",
+    subtitle: "检查电报的八盏灯，决定照发、翻一位还是请重发。100 道原创谜题。",
     category: "编程启蒙",
     difficulty: "中级",
     tone: "green",
-    levelCount: 12,
+    levelCount: 100,
     artwork: { url: "./signal-repair-art.svg", position: "center", size: "cover" },
     source: original,
     component: lazy(() => import("../games/SignalRepair")),

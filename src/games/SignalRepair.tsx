@@ -72,7 +72,7 @@ function Round({level, paused, undoToken, hintToken, onComplete, onStatus}: Game
       <header className="sr-head"><div><small>花园电台 / 接收台 {String(level + 1).padStart(2, "0")}</small>
         <h3>{board.title}</h3></div><span className="sr-beacon" aria-hidden="true"><i/><i/><i/></span></header>
       <div className="sr-body">
-        <div className="sr-frames" role="group" aria-label="接收帧">{board.frames.map((_, i) =>
+        <div className="sr-frames" data-count={board.frames.length} role="group" aria-label="接收帧">{board.frames.map((_, i) =>
           <button type="button" key={i} aria-pressed={active === i} disabled={paused}
             onClick={() => {setActive(i);setGroup(null);}}>
             <b>信号帧 {i + 1}</b><small>{choices[i] === null ? "待选" : actionText(choices[i])}</small>
