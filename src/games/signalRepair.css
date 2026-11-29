@@ -1,0 +1,57 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+.signal-repair {--sr-dark:#13292b;--sr-green:#c9f76b;--sr-cream:#f8f5e8;--sr-ink:#143032}
+.signal-repair .sr-panel {min-width:0;color:var(--sr-ink);background:var(--sr-cream);border:1px solid #c5c8ac;border-radius:23px;overflow:hidden}
+.signal-repair .sr-head {display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--sr-dark);color:#f6ffed;padding:18px 20px}
+.signal-repair .sr-head small {font:700 .75rem ui-monospace,monospace;letter-spacing:.1em;color:#c9f76b}
+.signal-repair .sr-head h3 {margin:7px 0 0;font-size:clamp(1.2rem,4vw,1.65rem)}
+.signal-repair .sr-beacon {display:flex;gap:4px;align-items:end;height:27px;flex-shrink:0}
+.signal-repair .sr-beacon i {width:8px;background:#cdf777;height:10px;border-radius:3px}
+.signal-repair .sr-beacon i:nth-child(2) {height:18px;opacity:.75}
+.signal-repair .sr-beacon i:nth-child(3) {height:26px;opacity:.48}
+.signal-repair .sr-body {padding:16px;display:grid;gap:12px}
+.signal-repair button {font:inherit;min-height:44px;border:1px solid #aabdab;border-radius:9px;cursor:pointer;background:#f5f8ed;color:var(--sr-ink)}
+.signal-repair button:focus-visible {outline:3px solid #805018;outline-offset:2px;z-index:1}
+.signal-repair button:disabled {cursor:default}
+.signal-repair button:disabled:not([aria-pressed="true"]) {opacity:.67}
+.signal-repair button[aria-pressed="true"] {background:#ddf7bd;border-color:#3b6336;box-shadow:inset 0 0 0 1px #3b6336}
+.signal-repair .sr-frames {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.signal-repair .sr-frames button {text-align:left;padding:6px 10px}
+.signal-repair .sr-frames small {margin-left:8px;color:#43554b;font-size:.76rem;white-space:nowrap}
+.signal-repair .sr-display,.signal-repair .sr-actions {display:grid;gap:8px;border:1px solid #b6bd9e;background:#fffdf5;padding:12px;border-radius:13px;min-width:0}
+.signal-repair h4 {margin:0;font-size:.91rem;line-height:1.25}
+.signal-repair h4 small {margin-left:.4rem;font-weight:500;color:#445e55;font-size:.76rem}
+.signal-repair .sr-bits {display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;background:#172e2e;border-radius:10px;padding:6px;color:#f0f6ed}
+.signal-repair .sr-bit {display:grid;text-align:center;justify-items:center;gap:2px;padding:3px 0 5px;border:1px solid transparent;border-radius:6px;min-width:0}
+.signal-repair .sr-bit small {font:600 .68rem ui-monospace,monospace;color:#d2e2d5}
+.signal-repair .sr-bit strong {display:grid;place-items:center;font:800 1rem ui-monospace,monospace;width:min(100%,2.1rem);height:1.65rem;border-radius:7px;background:#304b48;color:#eef4ee}
+.signal-repair .sr-bit[data-lit="true"] strong {background:#d6fc8c;color:#152f2b}
+.signal-repair .sr-bit[data-probe="true"],.signal-repair .sr-bit[data-repaired="true"] {border-color:#ffe4a3;background:#5d4c28}
+.signal-repair .sr-bit[data-repaired="true"] {animation:sr-confirm .55s ease-out}
+@keyframes sr-confirm {from{transform:translateY(-4px);box-shadow:0 0 16px #ffd979}to{transform:none;box-shadow:none}}
+.signal-repair .sr-probes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.signal-repair .sr-probes button {display:grid;grid-template-columns:1fr auto;text-align:left;align-items:center;column-gap:4px;padding:5px 7px;font-size:.81rem}
+.signal-repair .sr-probes b,.signal-repair .sr-probes small {white-space:nowrap}
+.signal-repair .sr-probes small {color:#455e52;font-size:.72rem;text-align:right}
+.signal-repair .sr-probes span {grid-column:1/-1;color:#275744;font-weight:650}
+.signal-repair .sr-probes [data-odd="true"] span {color:#8b4216}
+.signal-repair .sr-actionpair,.signal-repair .sr-flips {display:grid;gap:4px}
+.signal-repair .sr-actionpair {grid-template-columns:repeat(2,minmax(0,1fr))}
+.signal-repair .sr-flips {grid-template-columns:repeat(4,minmax(0,1fr))}
+.signal-repair .sr-flips button {padding:6px 4px;white-space:nowrap}
+.signal-repair .sr-submit {background:#21443b;color:#fff;font-weight:750}
+.signal-repair .sr-status,.signal-repair .sr-result p {margin:0;font-size:.83rem;line-height:1.5}
+.signal-repair .sr-result {background:#e6f1d7;border-radius:8px;padding:8px;display:grid;gap:5px}
+.signal-repair .sr-result[data-action="resend"] {background:#ffebcd}
+.signal-repair output {font:800 1rem ui-monospace,monospace;letter-spacing:.12em}
+.signal-repair .game-notes a {text-decoration:underline;text-underline-offset:.17em}
+@media (max-width:500px) {
+  .signal-repair .sr-head {padding:12px}
+  .signal-repair .sr-body {padding:8px;gap:8px}
+  .signal-repair .sr-display,.signal-repair .sr-actions {padding:8px;gap:6px}
+  .signal-repair .sr-frames button {display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;white-space:nowrap}
+  .signal-repair .sr-frames small {display:block;margin-left:0}
+  .signal-repair .sr-bit strong {width:min(100%,1.6rem)}
+}
+@media (prefers-reduced-motion:reduce) {
+  .signal-repair .sr-bit[data-repaired="true"] {animation:none}
+}

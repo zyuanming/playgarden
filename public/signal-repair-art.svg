@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <!-- Original cover; SPDX-License-Identifier: GPL-3.0-only -->
+  <defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#31534d" stroke-width="1"/></pattern></defs>
+  <rect width="640" height="360" fill="#142f30"/><rect width="640" height="360" fill="url(#grid)"/>
+  <g fill="none" stroke="#557c68" stroke-width="5"><path d="M37 94H141L194 137H462L505 94H605"/><path d="M37 267H141L194 224H462L505 267H605"/><circle cx="37" cy="94" r="8"/><circle cx="605" cy="267" r="8"/></g>
+  <rect x="65" y="115" width="510" height="130" rx="26" fill="#264845" stroke="#84a68c" stroke-width="2"/>
+  <g fill="#d8fa91">
+    <rect x="89" y="151" width="40" height="58" rx="11"/><rect x="149" y="151" width="40" height="58" rx="11"/><rect x="209" y="151" width="40" height="58" rx="11"/><rect x="269" y="151" width="40" height="58" rx="11"/><rect x="329" y="151" width="40" height="58" rx="11"/><rect x="449" y="151" width="40" height="58" rx="11"/><rect x="509" y="151" width="40" height="58" rx="11"/>
+  </g>
+  <rect x="389" y="151" width="40" height="58" rx="11" fill="#77582d"/><rect x="383" y="145" width="52" height="70" rx="15" fill="none" stroke="#ffc876" stroke-width="4"/>
+  <path d="M410 116V73M384 87L373 77M436 87L447 77" fill="none" stroke="#ffc876" stroke-width="4" stroke-linecap="round"/>
+  <g text-anchor="middle" font-family="monospace" font-size="29" font-weight="bold" fill="#152f30"><text x="109" y="190">1</text><text x="169" y="190">1</text><text x="229" y="190">1</text><text x="289" y="190">1</text><text x="349" y="190">1</text><text x="469" y="190">1</text><text x="529" y="190">1</text><text fill="#fff3cd" x="409" y="190">0</text></g>
+</svg>
