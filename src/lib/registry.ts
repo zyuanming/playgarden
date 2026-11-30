@@ -3669,5 +3669,18 @@ component: lazy(() => import("../games/Descensus2"))
     source: original,
     component: lazy(() => import("../games/MortonScan")),
   },
+  {
+    id: "bloom-catalog",
+    resumeKey: "playgarden.bloom-catalog.v1",
+    title: "目录快筛",
+    subtitle: "替街角图书馆筛掉不用翻原册的查询，照顾两班预算与急单。12 道原创谜题。",
+    category: "编程启蒙",
+    difficulty: "中级",
+    tone: "orange",
+    levelCount: 12,
+    artwork: { url: "./bloom-catalog-art.svg", position: "center", size: "cover" },
+    source: original,
+    component: lazy(() => import("../games/BloomCatalog")),
+  },
 ];
 export const findGame = (id: string) => games.find((game) => game.id === id);

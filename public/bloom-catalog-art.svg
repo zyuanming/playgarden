@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<title>Playgarden：目录快筛</title>
+<defs>
+<linearGradient id="b"><stop stop-color="#28212e"/><stop offset="1" stop-color="#595044"/></linearGradient>
+<pattern id="dot" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1.7" fill="#dbac6d" opacity=".28"/></pattern>
+</defs>
+<rect width="640" height="360" fill="url(#b)"/><rect width="640" height="360" fill="url(#dot)"/>
+<rect x="100" y="68" width="440" height="225" rx="26" fill="#302c3b" stroke="#b58e65" stroke-width="4"/>
+<text x="136" y="116" fill="#fff0c0" font-family="monospace" font-size="29" font-weight="bold">CATALOG / 12</text>
+<path d="M140 134h360" stroke="#8e7766" stroke-width="2"/>
+<g fill="#272834" stroke="#8c8b9b" stroke-width="2">
+<circle cx="155" cy="184" r="19"/><circle cx="222" cy="184" r="19"/><circle cx="290" cy="184" r="19"/><circle cx="357" cy="184" r="19"/><circle cx="425" cy="184" r="19"/><circle cx="490" cy="184" r="19"/>
+<circle cx="155" cy="244" r="19"/><circle cx="222" cy="244" r="19"/><circle cx="290" cy="244" r="19"/><circle cx="357" cy="244" r="19"/><circle cx="425" cy="244" r="19"/><circle cx="490" cy="244" r="19"/>
+</g>
+<g fill="#ffd47f"><circle cx="155" cy="184" r="13"/><circle cx="222" cy="184" r="13"/><circle cx="357" cy="184" r="13"/><circle cx="155" cy="244" r="13"/><circle cx="290" cy="244" r="13"/></g>
+<path d="M155 184H425L290 244" fill="none" stroke="#bce8bc" stroke-width="2.5" stroke-dasharray="6 7"/>
+<circle cx="425" cy="184" r="24" fill="none" stroke="#bce8bc" stroke-width="4"/>
+</svg>
