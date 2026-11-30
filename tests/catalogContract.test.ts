@@ -168,6 +168,7 @@ import { wordChainLevels } from "../src/games/wordChainLevels";
 import { latticeSurveyLevels } from "../src/games/latticeSurveyLevels";
 import { signalRepairLevels } from "../src/games/signalRepairLevels";
 import { cacheShelfLevels } from "../src/games/cacheShelfLevels";
+import { mortonScanLevels } from "../src/games/mortonScanLevels";
 import { ringDispatchLevels } from "../src/games/ringDispatchLevels";
 import { gardenBallotLevels } from "../src/games/gardenBallotLevels";
 import { codeTreeLevels } from "../src/games/codeTreeLevels";
@@ -204,6 +205,7 @@ const packs = {
   "signal-repair": signalRepairLevels,
   "cache-shelf": cacheShelfLevels,
   "ring-dispatch": ringDispatchLevels,
+  "morton-scan": mortonScanLevels,
   "recursive-orchard": treeLevels,
   "angle-ring": angleLevels,
   "descensus-2": [],

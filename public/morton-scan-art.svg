@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<title>Playgarden：Z 序扫描</title>
+<defs>
+<pattern id="g" x="95" y="46" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 32V0H32" fill="none" stroke="#6a8e90" stroke-width="2"/></pattern>
+<linearGradient id="b"><stop stop-color="#152d33"/><stop offset="1" stop-color="#23555c"/></linearGradient>
+</defs>
+<rect width="640" height="360" fill="url(#b)"/>
+<rect x="95" y="46" width="256" height="256" rx="4" fill="#213b40" stroke="#95b5b2"/>
+<path d="M127 142h160v96H127z" fill="#8b6439"/>
+<rect x="95" y="46" width="256" height="256" fill="url(#g)"/>
+<path d="M127 142h160v96H127z" fill="none" stroke="#f9d089" stroke-width="4"/>
+<path d="M111 62h32l-32 32h32l32-32h32l-32 32h32l-96 32h32l-32 32h32l32-32h32l-32 32h32" fill="none" stroke="#8fe0ca" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(385 96)" fill="#efd397">
+<rect width="142" height="22" rx="6"/><rect y="42" width="46" height="22" rx="6"/>
+<rect x="64" y="42" width="96" height="22" rx="6"/><rect y="84" width="76" height="22" rx="6"/>
+<rect x="99" y="84" width="43" height="22" rx="6"/>
+<path d="M49 53h12M79 95h17" stroke="#a0f0db" stroke-dasharray="4 3" stroke-width="3"/>
+<text y="170" fill="#c7efdd" font-family="monospace" font-size="40" font-weight="bold">Z / 64</text></g>
+</svg>

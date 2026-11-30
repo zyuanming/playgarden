@@ -3656,5 +3656,18 @@ component: lazy(() => import("../games/Descensus2"))
     source: original,
     component: lazy(() => import("../games/RingDispatch")),
   },
+  {
+    id: "morton-scan",
+    resumeKey: "playgarden.morton-scan.v1",
+    title: "Z 序扫描",
+    subtitle: "把地图查询变成磁盘上的连续读取，少读几段也别多读太多。12 道原创谜题。",
+    category: "编程启蒙",
+    difficulty: "中级",
+    tone: "green",
+    levelCount: 12,
+    artwork: { url: "./morton-scan-art.svg", position: "center", size: "cover" },
+    source: original,
+    component: lazy(() => import("../games/MortonScan")),
+  },
 ];
 export const findGame = (id: string) => games.find((game) => game.id === id);
