@@ -1,5 +1,6 @@
 import {expect,test,type Page} from "@playwright/test";
 import {captureErrors,chooseLevel,openGame} from "./helpers";
+import {bloomExpansionReplays} from "./bloom-catalog-replays";
 import {STORAGE_KEY} from "../src/lib/progress";
 const title="目录快筛", root=(p:Page)=>p.locator(".bloom-catalog");
 const menu=(p:Page,name:string)=>p.getByRole("button",{name,exact:true});
@@ -8,12 +9,12 @@ const hit=(m:boolean,b:ReturnType<Page["locator"]>)=>m?b.tap():b.press("Enter");
 const choose=async(p:Page,m:boolean,rules:string)=>{for(const i of rules)await hit(m,button(p,"规则 "+i));};
 const goal=(p:Page,i:number)=>root(p).locator('.bc-goals [data-shift="'+i+'"]');
 const saved=(p:Page)=>p.evaluate(key=>JSON.parse(localStorage.getItem(key)??"{}").completed?.["bloom-catalog"]??[],STORAGE_KEY);
-const accepted=[[["D",[]]],[["23",[0]]],[["24",[0]]],[["23",[0]],["24",[0]]],[["23",[0]]],[["134",[0]]],[["46",[4]]],[["126",[2]],["136",[0]]],[["45",[0,0]]],[["134",[2,0]]],[["245",[0,1]],["167",[1,0]]],[["147",[5,1]]]] as const;
+const accepted=[[["D",[]]],[["23",[0]]],[["24",[0]]],[["23",[0]],["24",[0]]],[["23",[0]]],[["134",[0]]],[["46",[4]]],[["126",[2]],["136",[0]]],[["45",[0,0]]],[["134",[2,0]]],[["245",[0,1]],["167",[1,0]]],[["147",[5,1]]], ...bloomExpansionReplays] as const;
 
-for(let start=0;start<12;start+=3)test("Verified plans "+(start+1)+"–"+(start+3),async({page,isMobile})=>{
+for(let start=0;start<100;start+=5)test("Verified plans "+(start+1)+"–"+(start+5),async({page,isMobile})=>{
   const errors=captureErrors(page);
   await openGame(page,title);
-  for(let i=start;i<start+3;i++){
+  for(let i=start;i<start+5;i++){
     await chooseLevel(page,i);
     for(const [j,[plan,expected]] of accepted[i].entries()){
       if(j)await hit(isMobile,menu(page,"重来"));
@@ -123,6 +124,96 @@ test("Finale separates early budget, late budget, and priority, with phone-size 
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     expect(await root(page).locator("button").evaluateAll(bs=>bs.every(b=>{const r=b.getBoundingClientRect();return r.width>=44&&r.height>=44;}))).toBe(true);
     await root(page).locator(".bc-panel").screenshot({path:info.outputPath("bloom-"+width+".png"),animations:"disabled"});
+  }
+  await hit(isMobile,button(page,"提交规则"));
+  await expect(root(page)).toHaveAttribute("data-won","true");
+});
+
+async function reloadGame(p:Page){
+  await p.reload();
+  await p.getByRole("textbox",{name:"搜索游戏"}).fill(title);
+  await menu(p,"开始玩"+title).click();
+}
+
+test("A shipped level 12 save advances into level 13",async({page,isMobile})=>{
+  await openGame(page,title);
+  await page.evaluate(()=>{
+    localStorage.setItem("playgarden.bloom-catalog.v1.selected","11");
+    localStorage.setItem("playgarden.bloom-catalog.v1.round.11","[1,9]");
+  });
+  await reloadGame(page);
+  await expect(root(page)).toHaveAttribute("data-level","12");
+  for(const i of [1,4])await expect(button(page,"规则 "+i)).toHaveAttribute("aria-pressed","true");
+  await choose(page,isMobile,"7");
+  await hit(isMobile,button(page,"提交规则"));
+  await expect(root(page)).toHaveAttribute("data-won","true");
+  await hit(isMobile,page.getByLabel("通关操作").getByRole("button",{name:"下一关",exact:true}));
+  await expect(root(page)).toHaveAttribute("data-level","13");
+  await choose(page,isMobile,"14");
+  await expect(goal(page,0)).toHaveAttribute("data-cost","0");
+  await hit(isMobile,button(page,"提交规则"));
+  await expect.poll(()=>saved(page)).toEqual(expect.arrayContaining([11,12]));
+});
+
+test("Level 59 shifts the sole full-catalog lookup to a different book",async({page,isMobile})=>{
+  await openGame(page,title);
+  await chooseLevel(page,58);
+  const queue=()=>root(page).locator('.bc-query [data-look="true"]').filter({hasNotText:'已登记'});
+  await choose(page,isMobile,"156");
+  await expect(goal(page,0)).toHaveAttribute("data-cost","2");
+  await expect(queue()).toHaveCount(1);
+  await expect(queue().first()).toHaveAttribute("data-row","I");
+  await hit(isMobile,button(page,"晚班"));
+  await expect(queue()).toHaveCount(0);
+  await hit(isMobile,button(page,"提交规则"));
+  await expect(root(page)).toHaveAttribute("data-won","true");
+  await hit(isMobile,menu(page,"重来"));
+  await choose(page,isMobile,"367");
+  await expect(goal(page,1)).toHaveAttribute("data-cost","1");
+  await expect(queue()).toHaveCount(0);
+  await hit(isMobile,button(page,"晚班"));
+  await expect(queue()).toHaveCount(1);
+  await expect(queue().first()).toHaveAttribute("data-row","D");
+  await hit(isMobile,button(page,"提交规则"));
+  await expect(root(page)).toHaveAttribute("data-won","true");
+});
+
+test("Finale requires both budgets and both priority queries",async({page,isMobile},info)=>{
+  await openGame(page,title);
+  await chooseLevel(page,99);
+  for(const [rules,costs,failed] of [["123",[20,0],"budget 0"],["124",[6,10],"budget 1"],["134",[9,0],"priority 0"],["146",[7,2],"priority 1"]] as const){
+    await hit(isMobile,menu(page,"重来"));await choose(page,isMobile,rules);
+    await hit(isMobile,button(page,"提交规则"));
+    await expect(root(page)).toHaveAttribute("data-won","false");
+    for(const [s,cost] of costs.entries()){
+      await expect(goal(page,s)).toHaveAttribute("data-cost",String(cost));
+      for(const condition of ["budget","priority"])await expect(goal(page,s)).toHaveAttribute("data-"+condition,String(failed!==condition+" "+s));
+    }
+    expect(await saved(page)).not.toContain(99);
+  }
+  await hit(isMobile,menu(page,"重来"));
+  await choose(page,isMobile,"15");await reloadGame(page);
+  await expect(root(page)).toHaveAttribute("data-level","100");
+  for(const i of [1,5])await expect(button(page,"规则 "+i)).toHaveAttribute("aria-pressed","true");
+  await hit(isMobile,menu(page,"撤销"));
+  await expect(button(page,"规则 5")).toHaveAttribute("aria-pressed","false");
+  await hit(isMobile,menu(page,"提示"));
+  await expect(root(page).locator('.bc-rules [data-hint=true]')).toHaveCount(1);
+  await choose(page,isMobile,"57");
+  await expect(goal(page,0)).toContainText("急单 C");
+  await expect(goal(page,1)).toContainText("急单 D");
+  await expect(goal(page,0)).toHaveAttribute("data-cost","15");
+  await expect(goal(page,1)).toHaveAttribute("data-cost","5");
+  await expect(button(page,"查询 C")).toHaveAttribute("data-look","false");
+  await hit(isMobile,button(page,"晚班"));
+  await expect(button(page,"查询 D")).toHaveAttribute("data-look","false");
+  await expect(root(page).locator('.bc-rules [aria-pressed=true]')).toHaveCount(3);
+  await expect(root(page).locator('.bc-rules button')).toHaveCount(7);
+  if(isMobile)for(const width of [360,390]){
+    await page.setViewportSize({width,height:844});
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    expect(await root(page).locator("button").evaluateAll(bs=>bs.every(b=>{const r=b.getBoundingClientRect();return r.width>=44&&r.height>=44;}))).toBe(true);
+    await root(page).locator(".bc-panel").screenshot({path:info.outputPath("hundred-"+width+".png"),animations:"disabled"});
   }
   await hit(isMobile,button(page,"提交规则"));
   await expect(root(page)).toHaveAttribute("data-won","true");
