@@ -28,6 +28,7 @@ import { CATEGORIES } from "./lib/catalog";
 import type { GameId } from "./lib/types";
 import { GameShell } from "./components/GameShell";
 import { completionChime } from "./lib/sound";
+import { readGameEntry, type GameEntry } from "./lib/gameEntry";
 export default function App() {
   const [progress, setProgress] = useState(() => {
     try {
@@ -40,7 +41,9 @@ export default function App() {
     }
   });
   const [storageError, setStorageError] = useState(false);
-  const [selected, setSelected] = useState<GameId | null>(null);
+  const [selected, setSelected] = useState<GameEntry | null>(() =>
+    readGameEntry(window.location.search),
+  );
   const [category, setCategory] = useState("全部");
   const [visibleLimit, setVisibleLimit] = useState(12);
   const [query, setQuery] = useState("");
@@ -59,6 +62,16 @@ export default function App() {
     () => setVisibleLimit(12),
     [category, query, favoritesOnly, difficulty, order],
   );
+  function leaveGame() {
+    setSelected(null);
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("game") || url.searchParams.has("level")) {
+      url.searchParams.delete("game");
+      url.searchParams.delete("level");
+      // Keep unrelated parameters and anchors; Back should not reopen the exited board.
+      window.history.replaceState(window.history.state, "", url);
+    }
+  }
   function finish(id: GameId, l: number) {
     if (!progress.muted) completionChime();
     setProgress((p) => completeLevel(p, id, l));
@@ -76,7 +89,7 @@ export default function App() {
         <button
           className="brand"
           onClick={() => {
-            setSelected(null);
+            leaveGame();
             setFavoritesOnly(false);
           }}
           aria-label="Playgarden 首页"
@@ -93,7 +106,7 @@ export default function App() {
           <button
             className={!favoritesOnly && !selected ? "selected" : ""}
             onClick={() => {
-              setSelected(null);
+              leaveGame();
               setFavoritesOnly(false);
             }}
           >
@@ -102,7 +115,7 @@ export default function App() {
           <button
             className={favoritesOnly ? "selected" : ""}
             onClick={() => {
-              setSelected(null);
+              leaveGame();
               setFavoritesOnly(true);
             }}
           >
@@ -132,12 +145,13 @@ export default function App() {
       )}
       {selected ? (
         <GameShell
-          key={selected}
-          id={selected}
-          onBack={() => setSelected(null)}
-          completed={progress.completed[selected]}
+          key={selected.id}
+          id={selected.id}
+          onBack={leaveGame}
+          initialLevel={selected.level}
+          completed={progress.completed[selected.id]}
           muted={progress.muted}
-          onComplete={(l) => finish(selected, l)}
+          onComplete={(l) => finish(selected.id, l)}
         />
       ) : (
         <main className="catalog">
@@ -233,7 +247,7 @@ export default function App() {
                       backgroundSize: g.artwork.size,
                     }}
                     aria-label={`开始玩${g.title}`}
-                    onClick={() => setSelected(g.id)}
+                    onClick={() => setSelected({ id: g.id })}
                   />
                   <button
                     className={`favorite ${progress.favorites.includes(g.id) ? "saved" : ""}`}
@@ -264,7 +278,7 @@ export default function App() {
                       </span>
                       <button
                         className="primary"
-                        onClick={() => setSelected(g.id)}
+                        onClick={() => setSelected({ id: g.id })}
                       >
                         开始玩
                         <ArrowRight size={19} />

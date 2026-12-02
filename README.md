@@ -21,7 +21,9 @@ npm run build
 
 构建产物在 `dist/`，可交给任意静态托管服务。GitHub Pages 使用 `/playgarden/` 子路径构建，main 的检查通过后自动发布；实际部署地址和状态以 [GitHub Actions](https://github.com/zyuanming/playgarden/actions) 的 `pages-deploy` 结果为准。
 
-首次启用：仓库 Settings → Pages → Build and deployment → Source 选择 GitHub Actions。无需域名、付费服务或额外 secret。游戏切换使用页面内状态，没有独立游戏 URL；刷新会返回大厅，已完成关卡、收藏和静音偏好保存在当前浏览器。线上站点与本地开发地址的存档按浏览器 origin 隔离，不会自动互相复制。
+首次启用：仓库 Settings → Pages → Build and deployment → Source 选择 GitHub Actions。无需域名、付费服务或额外 secret。已完成关卡、收藏和静音偏好保存在当前浏览器。线上站点与本地开发地址的存档按浏览器 origin 隔离，不会自动互相复制。
+
+可以分享[游戏入口](https://zyuanming.github.io/playgarden/?game=fixed-step-bench)或[指定关卡](https://zyuanming.github.io/playgarden/?game=fixed-step-bench&level=4)。`game` 使用目录中的 ID，`level` 使用从 1 开始的关卡号。游戏入口接着原有进度；指定关卡可以重玩已完成的关卡，正常保留该关的存档和完成记录，但不替换大厅的续玩位置。无效的游戏 ID 回到大厅；无效的关卡号按普通游戏入口打开。刷新会重新打开链接指向的关卡；点「返回游戏大厅」会清除关卡链接。
 
 验证 Pages 生产构建（已有 Chromium 安装时）：
 

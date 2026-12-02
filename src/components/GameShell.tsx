@@ -19,17 +19,21 @@ export function GameShell({
   onComplete,
   completed,
   muted = false,
+  initialLevel,
 }: {
   id: GameId;
   onBack: () => void;
   onComplete: (level: number) => void;
   completed: number[];
   muted?: boolean;
+  initialLevel?: number;
 }) {
   const game = games.find((g) => g.id === id)!;
+  // A shared board plays independently of the lobby resume slot and mode.
+  const sharedBoard = initialLevel !== undefined;
   const [freePlay, setFreePlay] = useState(() => {
     if (game.endless || game.campaign) return true;
-    if (!game.freePlay) return false;
+    if (!game.freePlay || sharedBoard) return false;
     try {
       return localStorage.getItem(`${game.resumeKey}.mode`) !== "practice";
     } catch {
@@ -37,7 +41,7 @@ export function GameShell({
     }
   });
   useEffect(() => {
-    if (game.freePlay)
+    if (game.freePlay && !sharedBoard)
       try {
         localStorage.setItem(
           `${game.resumeKey}.mode`,
@@ -46,8 +50,9 @@ export function GameShell({
       } catch {
         /* Best effort. */
       }
-  }, [game.freePlay, game.resumeKey, freePlay]);
+  }, [game.freePlay, game.resumeKey, freePlay, sharedBoard]);
   const [level, setLevel] = useState(() => {
+    if (initialLevel !== undefined) return initialLevel;
     if (game.resumeKey)
       try {
         const raw = localStorage.getItem(`${game.resumeKey}.selected`);
@@ -69,13 +74,13 @@ export function GameShell({
     );
   });
   useEffect(() => {
-    if (game.resumeKey && !game.endless && !game.campaign)
+    if (!sharedBoard && game.resumeKey && !game.endless && !game.campaign)
       try {
         localStorage.setItem(`${game.resumeKey}.selected`, String(level));
       } catch {
         /* Best-effort resume. */
       }
-  }, [game.resumeKey, level]);
+  }, [game.resumeKey, game.endless, game.campaign, level, sharedBoard]);
   const [paused, setPaused] = useState(false);
   const [reset, setReset] = useState(0);
   const [freshStart, setFreshStart] = useState(false);
@@ -274,7 +279,7 @@ export function GameShell({
               undoToken={undo}
               onComplete={() => {
                 if (freePlay) return;
-                if (game.resumeKey)
+                if (!sharedBoard && game.resumeKey)
                   try {
                     localStorage.setItem(
                       `${game.resumeKey}.selected`,
