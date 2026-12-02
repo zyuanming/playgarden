@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="两条刻度轨道和六张时间卡">
+  <!-- SPDX-License-Identifier: GPL-3.0-only -->
+  <defs>
+    <linearGradient id="night" x2="1" y2="1"><stop stop-color="#172f49"/><stop offset="1" stop-color="#1c2441"/></linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" stroke="#344664" fill="none"/></pattern>
+  </defs>
+  <path fill="url(#night)" d="M0 0h640v360H0z"/>
+  <path fill="url(#grid)" d="M0 0h640v360H0z"/>
+  <rect x="94" y="49" width="452" height="263" rx="29" fill="#102038" stroke="#587498" stroke-width="2"/>
+  <circle cx="138" cy="101" r="11" fill="#ffcb83"/><circle cx="172" cy="101" r="11" fill="#72ede2"/>
+  <path d="M141 150H497M141 206H497" stroke="#496184" stroke-width="5" stroke-linecap="round"/>
+  <path d="M192 142v16m51-16v16m51-16v16m51-16v16m51-16v16m51-16v16M192 198v16m51-16v16m51-16v16m51-16v16m51-16v16m51-16v16" stroke="#6c86a9" stroke-width="2"/>
+  <circle cx="396" cy="150" r="14" fill="#ffcb83" stroke="#102038" stroke-width="4"/><circle cx="345" cy="206" r="14" fill="#72ede2" stroke="#102038" stroke-width="4"/>
+  <g stroke="#587498" stroke-width="1.8" fill="#243a59">
+    <rect x="137" y="248" width="49" height="34" rx="7"/><rect x="200" y="248" width="49" height="34" rx="7"/><rect x="263" y="248" width="49" height="34" rx="7"/><rect x="326" y="248" width="49" height="34" rx="7"/><rect x="389" y="248" width="49" height="34" rx="7"/><rect x="452" y="248" width="49" height="34" rx="7"/>
+  </g>
+  <g text-anchor="middle" font-family="monospace" font-size="17" fill="#eaf4ff"><text x="161" y="272">06</text><text x="224" y="272">18</text><text x="287" y="272">00</text><text x="350" y="272">30</text><text x="413" y="272">25</text><text x="476" y="272">11</text></g>
+</svg>

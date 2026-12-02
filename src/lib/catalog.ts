@@ -213,6 +213,7 @@ export const GAME_IDS = [
   "ring-dispatch",
   "morton-scan",
   "bloom-catalog",
+  "fixed-step-bench",
 ] as const;
 export type GameId = (typeof GAME_IDS)[number];
 export type Category =
