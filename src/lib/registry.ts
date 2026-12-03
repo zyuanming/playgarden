@@ -3695,5 +3695,18 @@ component: lazy(() => import("../games/Descensus2"))
     source: original,
     component: lazy(() => import("../games/FixedStepBench")),
   },
+  {
+    id: "scoreboard-handoff",
+    resumeKey: "playgarden.scoreboard-handoff.v1",
+    title: "交班记分台",
+    subtitle: "挑选交班规则和事件顺序，看怎样保住分数、挡住迟到更新。12 道原创谜题。",
+    category: "编程启蒙",
+    difficulty: "中级",
+    tone: "green",
+    levelCount: 12,
+    artwork: { url: "./scoreboard-handoff-art.svg", position: "center", size: "cover" },
+    source: original,
+    component: lazy(() => import("../games/ScoreboardHandoff")),
+  },
 ];
 export const findGame = (id: string) => games.find((game) => game.id === id);

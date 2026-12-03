@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="绿底操场记分牌与两张交班卡">
+  <!-- SPDX-License-Identifier: GPL-3.0-only -->
+  <defs>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" stroke="#366358" fill="none"/></pattern>
+  </defs>
+  <path fill="#16362e" d="M0 0h640v360H0z"/>
+  <path fill="url(#mesh)" d="M0 0h640v360H0z"/>
+  <path d="M96 276h448M117 292h406M140 308h360M166 324h308" stroke="#5e8872" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
+  <rect x="114" y="57" width="412" height="207" rx="24" stroke="#83a887" stroke-width="3" fill="#132c27"/>
+  <circle cx="148" cy="85" r="5" fill="#dff49b"/><circle cx="166" cy="85" r="5" fill="#ffcc79"/>
+  <rect x="151" y="109" width="204" height="113" rx="11" fill="#204036" stroke="#527b68" stroke-width="2"/>
+  <text x="253" y="188" text-anchor="middle" font-size="72" font-family="monospace" fill="#ffd887">130</text>
+  <g fill="#25473a" stroke="#789f79" stroke-width="2">
+    <rect x="385" y="109" width="110" height="47" rx="7"/><rect x="385" y="175" width="110" height="47" rx="7"/>
+  </g>
+  <g fill="#dff49b" font-size="23" font-family="monospace" text-anchor="middle"><text x="440" y="141">41 →</text><text x="440" y="207">42 ✓</text></g>
+</svg>

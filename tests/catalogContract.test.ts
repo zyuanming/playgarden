@@ -170,6 +170,7 @@ import { signalRepairLevels } from "../src/games/signalRepairLevels";
 import { cacheShelfLevels } from "../src/games/cacheShelfLevels";
 import { bloomCatalogLevels } from "../src/games/bloomCatalogLevels";
 import { benches as fixedStepBenchLevels } from "../src/games/fixedStepBenchLevels";
+import { handoffLevels } from "../src/games/scoreboardHandoffLevels";
 import { mortonScanLevels } from "../src/games/mortonScanLevels";
 import { ringDispatchLevels } from "../src/games/ringDispatchLevels";
 import { gardenBallotLevels } from "../src/games/gardenBallotLevels";
@@ -210,6 +211,7 @@ const packs = {
   "morton-scan": mortonScanLevels,
   "bloom-catalog": bloomCatalogLevels,
   "fixed-step-bench": fixedStepBenchLevels,
+  "scoreboard-handoff": handoffLevels,
   "recursive-orchard": treeLevels,
   "angle-ring": angleLevels,
   "descensus-2": [],
