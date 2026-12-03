@@ -6,6 +6,10 @@
 
 第 4 关复现文章的 27 ms 观察时刻：物理刻度 20，画面刻度 17。第 7 关可验证 0 ms 卡消化旧积压。第 12 关同时检查启动、限步、过载和追帧。每一项不达标的目标都会单独显示实测结果。
 
+100 道关卡，原有 1–12 关和存档保留。13–45 从跨过整步门槛、倒推画面读数，到按指定位置放卡；46–67 用零步额度制造积压，再用零毫秒卡处理积压；68–100 要求恢复插值、处理同值卡，最后同时兼顾两次停步的约束。
+
+[第 57 关](https://zyuanming.github.io/playgarden/?game=fixed-step-bench&level=57)可以看到：0 ms 卡不推进经过时间，但能跑掉积压的一步，让画面重新有读数。第 100 关中，两次停步的积压都要带入后续帧，末帧加入的时间虽短，却能一次跑三步。
+
 点按或用 Tab、Enter 选择两张未锁定的卡互换。可以逐帧运行、暂停自动回放或回看执行过的帧。重置回放不改变卡牌顺序；已保存排列与关卡进度仅保留在当前浏览器。
 
 代码、谜题和矢量封面为 Playgarden 原创，GPL-3.0-only，未引入外部图像或代码。第 1、4 关的教学数值参照[固定时间步长的文章](https://zyuanming.github.io/tech-articles/articles/2026-10-09-fixed-timestep-two-clocks/read.html)。参考：[Glenn Fiedler, Fix Your Timestep!](https://gafferongames.com/post/fix_your_timestep/)。
