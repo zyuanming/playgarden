@@ -1,8 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-only
+import { butterflyExpansion, butterflyExpansionProbes } from "./butterflyExpansion";
+
 export type Complex = [number, number];
 type Check = number | "all" | "budget" | "power";
-type Plan = { label: string; split?: "halves"; rotation?: "reverse" | "flat"; wiring?: "duplicate" | "adjacent"; swapPair?: number; method?: "direct"; directChild?: 0 | 1 };
-type Probe = { id: number; faultPlans: Plan[]; picks: {label:string; bin:number; measurement:"power" | "complex"}[] };
+export type Plan = { label: string; split?: "halves"; rotation?: "reverse" | "flat"; wiring?: "duplicate" | "adjacent"; swapPair?: number; method?: "direct"; directChild?: 0 | 1 };
+export type Probe = { id: number; faultPlans: Plan[]; picks: {label:string; bin:number; measurement:"power" | "complex"}[] };
+
+export type Level = { id: number; title: string; input: number[]; plans: Plan[]; checks: Check[]; hint: string; budget: number };
 
 const add=([ar,ai]: Complex,[br,bi]: Complex): Complex =>[ar+br,ai+bi];
 const sub=([ar,ai]: Complex,[br,bi]: Complex): Complex =>[ar-br,ai-bi];
@@ -81,9 +85,10 @@ const rules: [string,number[],Plan[],Check[],string][] = [
 ["校对转向和排线",[3,1,4,1,5,9,2,6],[R,A,F,Q],[1,3,4,7],"逐个比较三块故障板。选中的一个频点必须让三块都与标准板不同。"],
 ["频谱交付审计",[1,2,0,-1,3,5,1,4],[S(1),D,F,S(2)],[1,2,budget],"三个检查要同时通过。正确的频点也可能花超预算。"]
 ];
-export const butterflyLevels=rules.map(([title,input,plans,checks,hint],i)=>({
+const openingLevels: Level[] = rules.map(([title,input,plans,checks,hint],i)=>({
   id:i+1,title,input,plans,checks,hint,budget:input.length/2*Math.log2(input.length)
 }));
+export const butterflyLevels: Level[] = [...openingLevels, ...butterflyExpansion];
 export const probes: Probe[] = [
   {id:4, faultPlans:[R], picks:[
     {label:"只看 1 号槽的强度",bin:1,measurement:"power"},
@@ -91,5 +96,6 @@ export const probes: Probe[] = [
     {label:"看 0 号槽的完整箭头",bin:0,measurement:"complex"}
   ]},
   {id:8,  faultPlans:[H,Q], picks:[0,2,4].map(bin=>({label:"检查频点 "+bin,bin,measurement:"complex"}))},
-  {id:11,faultPlans:[R,A,Q],picks:[1,4,5,7].map(bin=>({label:"检查频点 "+bin,bin,measurement:"complex"}))}
+  {id:11,faultPlans:[R,A,Q],picks:[1,4,5,7].map(bin=>({label:"检查频点 "+bin,bin,measurement:"complex"}))},
+  ...butterflyExpansionProbes,
 ];
