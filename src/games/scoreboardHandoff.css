@@ -240,3 +240,9 @@
     padding: 11px 10px;
   }
 }
+@media (max-width: 420px) {
+  .sh-meters[data-four="true"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row;
+  }
+}

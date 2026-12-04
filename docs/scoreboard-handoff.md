@@ -9,6 +9,10 @@
 - 第 11 关：任期检验按记分牌分别执行，不提供跨记分牌的原子事务。
 - 第 12 关：最终分数正确也不够，回看旧快照与重启后的任期。只恢复分数会丢掉登记、顺序与回执，现场客户端的读数并未清除。
 
+现有 100 道原创关卡，保留原有 1–12 关的题目和存档。13–44 从发牌、登记和快照，逐步过渡到比对同任期与跨任期的顺序号；45–76 加入局部重启、请求编号和持久回执；77–100 处理两块独立记分牌与多条件审计。
+
+[第 100 关](https://zyuanming.github.io/playgarden/?game=scoreboard-handoff&level=100)里，两条时间线最后都能报出 X 151、Y 252，早读的那条却只能读到旧的 Y 200。还有一种方案得到相同总分，但放过了本应拒绝的旧写入。要逐项核对，不能只看结算。
+
 点按，或用 Tab 和 Enter 选择方案、逐条处理、回看已运行的事件。未结束的回放保存于当前浏览器。此作是确定性教学模型，不是现成的分布式锁实现。
 
 规则、关卡、程序和矢量封面为 Playgarden 原创，GPL-3.0-only，未引入外部代码或图片。记分牌例子与背景来自[租约与交班](https://zyuanming.github.io/tech-articles/articles/2026-10-12-leases-fencing-old-worker/read.html)和[防止旧写入](https://zyuanming.github.io/tech-articles/articles/2026-10-23-fencing-stale-writers/read.html)，另见 [Chubby 论文 §2.4](https://research.google.com/archive/chubby-osdi06.pdf#page=5)。

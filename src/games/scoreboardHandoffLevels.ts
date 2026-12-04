@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
+import { handoffExpansion } from "./scoreboardHandoffExpansion";
+
 export type ResourceId = "X" | "Y";
 export type Policy = "blind" | "epoch" | "sequence" | "register" | "receipt";
 export type Outcome =
@@ -402,6 +404,7 @@ export const handoffLevels: HandoffLevel[] = [
       applied: 3,
     },
   },
+  ...handoffExpansion,
 ];
 type Receipt = { sequence: number; value: number };
 type Board = {
@@ -547,7 +550,7 @@ export function describeEvent(event: Event, numeric?: number) {
       event.e +
       " / 顺序 " +
       event.s +
-      (event.label !== event.id ? " · 重试编号 " + event.id : "") +
+      (event.label !== event.id ? " · 请求编号 " + event.id : "") +
       " · " +
       ("v" in event
         ? "写 " + event.v
