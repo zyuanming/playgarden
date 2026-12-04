@@ -215,6 +215,7 @@ export const GAME_IDS = [
   "bloom-catalog",
   "fixed-step-bench",
   "scoreboard-handoff",
+  "fft-butterfly-workbench",
 ] as const;
 export type GameId = (typeof GAME_IDS)[number];
 export type Category =
