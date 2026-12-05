@@ -3734,5 +3734,18 @@ component: lazy(() => import("../games/Descensus2"))
     source: original,
     component: lazy(() => import("../games/WalGemVault")),
   },
+  {
+    id: "photo-booking-desk",
+    resumeKey: "playgarden.photo-booking-desk.v1",
+    title: "摄影社预约台",
+    subtitle: "查回执、算电量，判断座位和器材能不能一起成单。12 道原创谜题。",
+    category: "编程启蒙",
+    difficulty: "中级",
+    tone: "purple",
+    levelCount: 12,
+    artwork: { url: "./photo-booking-desk-art.svg", position: "center", size: "cover" },
+    source: original,
+    component: lazy(() => import("../games/PhotoBookingDesk")),
+  },
 ];
 export const findGame = (id: string) => games.find((game) => game.id === id);
