@@ -2,7 +2,7 @@
 import {useEffect,useRef,useState} from "react";
 import {Gem} from "lucide-react";
 import type {GameProps} from "../lib/types";
-import {actionName,balances,boards,hints,log,methods,recover,run,sameDisk,split,timingChecks,violationsLabel,type Disk} from "./walGemVaultLevels";
+import {actionName,balances,boards,hints,ledgerFor,methods,recover,run,sameDisk,split,timingChecks,violationsLabel,type Disk} from "./walGemVaultLevels";
 import "./walGemVault.css";
 
 const store="playgarden.wal-gem-vault.v1";
@@ -29,17 +29,18 @@ function Vault({level,paused,freshStart,hintToken,undoToken,onComplete,onStatus}
   const [notice,setNotice]=useState("");
   const cb=useRef({onStatus,onComplete});cb.current={onStatus,onComplete};
   const seen=useRef({hintToken,undoToken});
-  const setup=run(b.setup).at(-1)!;
+  const ledger=ledgerFor(b), {log}=ledger;
+  const setup=run(b.setup,ledger).at(-1)!;
   const suffix=timing?split(b.cards[d.card]):[];
-  const uncut=timing?run(b.setup+" "+b.cards[d.card]).slice(-suffix.length-1):[];
+  const uncut=timing?run(b.setup+" "+b.cards[d.card],ledger).slice(-suffix.length-1):[];
   const method=timing?"history":b.cards[d.card];
-  const normal=recover(setup.disk,setup.prefix,method);
-  const alternate=b.mode==="recovery"&&b.compare?run(b.compare.setup).at(-1):undefined;
-  const earlier=alternate?recover(alternate.disk,alternate.prefix,method):undefined;
+  const normal=recover(setup.disk,setup.prefix,method,ledger);
+  const alternate=b.mode==="recovery"&&b.compare?run(b.compare.setup,ledger).at(-1):undefined;
+  const earlier=alternate?recover(alternate.disk,alternate.prefix,method,ledger):undefined;
   const actualView=d.view==="restart"&&d.cut>=0?"restart":d.view==="compare"&&alternate?"compare":"main";
   const snapshot=timing?(uncut[Math.min(actualView==="restart"?d.cut:d.main,suffix.length)]??setup):actualView==="compare"?(alternate??setup):setup;
   const crashDisk=timing?snapshot.disk:(normal.trace[d.cut-1]?.disk??setup.disk);
-  const again=recover(crashDisk,snapshot.prefix,method);
+  const again=recover(crashDisk,snapshot.prefix,method,ledger);
   const trace=actualView==="restart"?again.trace:actualView==="compare"?earlier?.trace??[]:normal.trace;
   const timingMain=timing&&actualView==="main";
   const length=timingMain?suffix.length:trace.length;
@@ -47,7 +48,7 @@ function Vault({level,paused,freshStart,hintToken,undoToken,onComplete,onStatus}
   const row=timingMain?undefined:trace[through-1];
   const shownDisk=row?.disk??(actualView==="restart"?crashDisk:snapshot.disk);
   const locked=paused||state==="pass", atEnd=through===length;
-  const checks=timing?timingChecks(uncut.at(-1)??setup,b.goal):[
+  const checks=timing?timingChecks(uncut.at(-1)??setup,b.goal,ledger):[
     {label:"正常恢复余额",want:balances(b.target),got:balances(normal.end),pass:sameDisk(normal.end,b.target)},
     ...(b.mid?[{label:"第 "+b.mid.at+" 步再次断电",want:balances(b.mid.disk),
       got:d.cut<0?"尚未再次断电":"第 "+d.cut+" 步，"+balances(crashDisk),
@@ -98,7 +99,7 @@ function Vault({level,paused,freshStart,hintToken,undoToken,onComplete,onStatus}
   useEffect(()=>{try{localStorage.setItem(key,JSON.stringify(state==="pass"?start(d.card):d));}catch{/* Optional storage. */}},[key,d,state]);
   useEffect(()=>{cb.current.onStatus("选择方案，把断电时刻拨到你想检查的位置。");},[]);
   useEffect(()=>{
-    if(seen.current.hintToken!==hintToken){seen.current.hintToken=hintToken;if(!locked)say(hints[level]??hints[0]);}
+    if(seen.current.hintToken!==hintToken){seen.current.hintToken=hintToken;if(!locked)say(b.hint??hints[level]??hints[0]);}
     if(seen.current.undoToken!==undoToken){seen.current.undoToken=undoToken;if(!locked&&through>0)move(through-1);}
   });
   const action=row?(row.method==="redo"?"重做":row.method==="undo"?"撤销":row.method==="deltaRedo"?"再加变动量":"再减变动量")+" #"+row.record+"："+

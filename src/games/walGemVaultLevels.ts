@@ -1,10 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-only
+import { expansionBoards, expansionLedgers } from "./walGemVaultExpansion";
+
 export type Page = "A" | "B";
 export type Disk = Record<Page, number>;
 type LogRow = {tx:number;page?:never;old?:never;next?:never} | {tx:number;page:Page;old:number;next:number};
 type Target = { issued?:number;prefix?:number;pageVersion?:Partial<Disk>;disk?:Disk;ack?:number[];recovered?:Disk };
 export type Method = "history" | "redoOnly" | "wrongUndoOrder" | "undoFirst" | "committedOnly" | "reverseRedo" | "skipB" | "delta";
-type Board = {id:number;title:string;setup:string} & (
+export type Ledger = {initial:Disk;log:LogRow[]};
+export type Board = {id:number;title:string;setup:string;ledger?:number;hint?:string} & (
   {mode:"timing";cards:string[];goal:Target} |
   {mode:"recovery";cards:Method[];target:Disk;mid?:{at:number;disk:Disk};restart?:boolean;compare?:{setup:string;target:Disk;stepCount:number}}
 );
@@ -20,7 +23,7 @@ export const log: LogRow[] = [
  {tx:3,page:"A",old:80,next:75},{tx:3,page:"A",old:75,next:68},{tx:3,page:"B",old:60,next:72},{tx:3}
 ];
 const preCommit="r1 r2 r3", previous=preCommit+" f3";
-export const boards: Board[] = [
+const openingBoards: Board[] = [
  {id:1,title:"少了三十颗",mode:"timing",setup:"r1",goal:{issued:1,pageVersion:{A:1}},cards:["pA","f1 pA","f1","r2 f2"]},
  {id:2,title:"要先落稳哪一条",mode:"timing",setup:"r1 r2 f1",goal:{issued:2,pageVersion:{B:2}},cards:["pB","f2","f2 pB","pA"]},
  {id:3,title:"成功提示亮早了",mode:"timing",setup:preCommit,goal:{ack:[1],disk:{A:100,B:40}},cards:["a1 f3","f2 a1","f3 a1","f3 pA a1"]},
@@ -34,6 +37,10 @@ export const boards: Board[] = [
  {id:11,title:"落稳的第六条",mode:"recovery",setup:previous+" r4 r5 f5 pA r6 f6",target:{A:80,B:60},compare:{setup:previous+" r4 r5 f5 pA",target:{A:70,B:70},stepCount:6},cards:["committedOnly","reverseRedo","history","redoOnly"]},
  {id:12,title:"宝石仓库终检",mode:"recovery",setup:previous+" r4 r5 r6 f6 a2 r7 f7 pA r8 r9 f9 pB r10",target:{A:80,B:60},mid:{at:7,disk:{A:68,B:72}},restart:true,cards:["redoOnly","wrongUndoOrder","history","committedOnly"]}
 ];
+
+export const boards: Board[] = [...openingBoards, ...expansionBoards];
+const defaultLedger: Ledger = {initial,log};
+export const ledgerFor = (b:Board): Ledger => b.ledger === undefined ? defaultLedger : expansionLedgers[b.ledger] ?? defaultLedger;
 
 export const hints = [
   "盯住第 1 条：A 页可以先落稳，但解释 A 改动的凭据要更早落稳。",
@@ -52,7 +59,8 @@ export const hints = [
 export const sameDisk=(a:Disk|undefined,b:Disk)=>a?.A===b.A&&a?.B===b.B;
 type Change = Extract<LogRow,{page:Page}>;
 type Action = [Change, "redo"|"undo"|"deltaRedo"|"deltaUndo"];
-export function recover(disk:Disk,prefix:number,card:Method="history") {
+export function recover(disk:Disk,prefix:number,card:Method="history",ledger:Ledger=defaultLedger) {
+  const {log}=ledger;
   const rows=log.slice(0,prefix);
   const commits=new Set(rows.filter(r=>!r.page).map(r=>r.tx));
   const changes=rows.filter((r):r is Change=>!!r.page);
@@ -82,7 +90,8 @@ type Violation = "page-before-log" | "reply-before-commit";
 export type Snapshot = {token:string;issued:number;prefix:number;disk:Disk;pageVersion:Disk;ack:number[];violations:Violation[]};
 export const opening: Snapshot = {token:"",issued:0,prefix:0,disk:initial,pageVersion:{A:0,B:0},ack:[],violations:[]};
 export const split=(p:string)=>p.trim().split(/\s+/).filter(Boolean);
-export function run(program:string):Snapshot[] {
+export function run(program:string,ledger:Ledger=defaultLedger):Snapshot[] {
+  const {initial,log}=ledger;
   let issued=0,prefix=0;
   const disk={...initial},pageVersion:Disk={A:0,B:0},ack:number[]=[],violations:Violation[]=[];
   const rows=split(program).map(token=>{
@@ -113,19 +122,19 @@ export function run(program:string):Snapshot[] {
     }
     return {token,issued,prefix,disk:{...disk},pageVersion:{...pageVersion},ack:[...ack],violations:[...violations]};
   });
-  return [opening,...rows];
+  return [{...opening,disk:initial},...rows];
 }
-const pageText=(d:Partial<Disk>)=>Object.entries(d).map(([p,v])=>p+" "+v).join(" / ");
+const pageText=(d:Partial<Disk>)=>(["A","B"] as const).filter(p=>d[p]!==undefined).map(p=>p+" "+d[p]).join(" / ");
 export const balances=pageText;
 export const violationsLabel:Record<Violation,string>={"page-before-log":"先写页，所需日志还没落稳","reply-before-commit":"先报成功，提交还没落稳"};
-export function timingChecks(s:Snapshot,goal:Target) {
+export function timingChecks(s:Snapshot,goal:Target,ledger:Ledger=defaultLedger) {
   const out=[{label:"整个过程始终安全",want:"不提前写盘或报成功",got:s.violations.map(v=>violationsLabel[v]).join("；")||"无违规",pass:s.violations.length===0}];
   if(goal.issued!==undefined)out.push({label:"已写入日志",want:"#"+goal.issued,got:"#"+s.issued,pass:s.issued===goal.issued});
   if(goal.prefix!==undefined)out.push({label:"日志落稳到",want:"#"+goal.prefix,got:"#"+s.prefix,pass:s.prefix===goal.prefix});
   if(goal.pageVersion)out.push({label:"页对应的修改编号",want:pageText(goal.pageVersion),got:pageText(goal.pageVersion.A===undefined?{B:s.pageVersion.B}:goal.pageVersion.B===undefined?{A:s.pageVersion.A}:s.pageVersion),pass:(["A","B"] as const).every(p=>goal.pageVersion?.[p]===undefined||goal.pageVersion[p]===s.pageVersion[p])});
   if(goal.disk)out.push({label:"断电前盘上余额",want:pageText(goal.disk),got:pageText(s.disk),pass:sameDisk(s.disk,goal.disk)});
   if(goal.ack)out.push({label:"已发成功回执",want:goal.ack.length?goal.ack.map(n=>"T"+n).join(" / "):"无",got:s.ack.length?s.ack.map(n=>"T"+n).join(" / "):"无",pass:s.ack.join()===goal.ack.join()});
-  if(goal.recovered){const after=recover(s.disk,s.prefix).end;out.push({label:"重启后余额",want:pageText(goal.recovered),got:pageText(after),pass:sameDisk(after,goal.recovered)});}
+  if(goal.recovered){const after=recover(s.disk,s.prefix,"history",ledger).end;out.push({label:"重启后余额",want:pageText(goal.recovered),got:pageText(after),pass:sameDisk(after,goal.recovered)});}
   return out;
 }
 export function actionName(t:string){
