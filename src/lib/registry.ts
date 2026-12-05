@@ -3721,5 +3721,18 @@ component: lazy(() => import("../games/Descensus2"))
     source: original,
     component: lazy(() => import("../games/ButterflyWorkbench")),
   },
+  {
+    id: "wal-gem-vault",
+    resumeKey: "playgarden.wal-gem-vault.v1",
+    title: "宝石仓库",
+    subtitle: "排好保存顺序，模拟断电和恢复，守住两座仓库的宝石。12 道原创谜题。",
+    category: "编程启蒙",
+    difficulty: "中级",
+    tone: "orange",
+    levelCount: 12,
+    artwork: { url: "./wal-gem-vault-art.svg", position: "center", size: "cover" },
+    source: original,
+    component: lazy(() => import("../games/WalGemVault")),
+  },
 ];
 export const findGame = (id: string) => games.find((game) => game.id === id);

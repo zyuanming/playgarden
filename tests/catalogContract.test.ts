@@ -170,6 +170,7 @@ import { signalRepairLevels } from "../src/games/signalRepairLevels";
 import { cacheShelfLevels } from "../src/games/cacheShelfLevels";
 import { bloomCatalogLevels } from "../src/games/bloomCatalogLevels";
 import { benches as fixedStepBenchLevels } from "../src/games/fixedStepBenchLevels";
+import { boards as walGemVaultBoards } from "../src/games/walGemVaultLevels";
 import { butterflyLevels } from "../src/games/butterflyLevels";
 import { handoffLevels } from "../src/games/scoreboardHandoffLevels";
 import { mortonScanLevels } from "../src/games/mortonScanLevels";
@@ -214,6 +215,7 @@ const packs = {
   "fixed-step-bench": fixedStepBenchLevels,
   "scoreboard-handoff": handoffLevels,
   "fft-butterfly-workbench": butterflyLevels,
+  "wal-gem-vault": walGemVaultBoards,
   "recursive-orchard": treeLevels,
   "angle-ring": angleLevels,
   "descensus-2": [],

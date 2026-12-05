@@ -216,6 +216,7 @@ export const GAME_IDS = [
   "fixed-step-bench",
   "scoreboard-handoff",
   "fft-butterfly-workbench",
+  "wal-gem-vault",
 ] as const;
 export type GameId = (typeof GAME_IDS)[number];
 export type Category =

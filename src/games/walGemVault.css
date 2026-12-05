@@ -1,0 +1,41 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+.wal-gem-vault {--wg-ink:#fff7e4;--wg-low:#e7cfac;--wg-edge:#755448;--wg-bg:#241923;--wg-board:#34242d;--wg-gold:#ffd587;--wg-green:#8af1c4;color:var(--wg-ink);display:block;width:100%;min-width:0}
+.wal-gem-vault .wg-panel {max-width:49rem;margin:auto;border:1px solid var(--wg-edge);background:var(--wg-bg);border-radius:16px;overflow:hidden;text-align:left}
+.wg-head {background:radial-gradient(ellipse at right top,#8b643a,transparent 70%),linear-gradient(115deg,#3b273c,#4d3335);padding:15px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--wg-edge)}
+.wg-head small,.wg-head svg,.wg-box h4 {color:var(--wg-gold)}
+.wg-head h3 {font-size:1.35rem;color:var(--wg-ink);margin:4px 0 0}
+.wg-body {padding:clamp(8px,2.4vw,18px);display:grid;gap:11px}
+.wg-lead,.wg-box p {color:var(--wg-low);line-height:1.48;margin:0}
+.wg-box {min-width:0;background:var(--wg-board);border:1px solid var(--wg-edge);border-radius:10px;padding:9px;display:grid;gap:8px}
+.wg-box h4 {font-size:.9rem;margin:0;letter-spacing:.04em}
+.wal-gem-vault button {font:inherit;color:var(--wg-ink);background:#523743;border:1px solid #a57567;border-radius:8px;padding:6px 8px;min-height:44px;cursor:pointer}
+.wal-gem-vault button:focus-visible {outline:2px solid #fcda9a;outline-offset:2px}
+.wal-gem-vault button:disabled {opacity:.58;cursor:default}
+.wal-gem-vault button[aria-pressed="true"] {color:#fff9e5;background:#684a33;border-color:var(--wg-gold);box-shadow:inset 3px 0 var(--wg-gold)}
+.wg-choices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.wg-choices button {display:flex;align-items:center;gap:6px;text-align:left;font-size:.85rem}
+.wg-choices span {background:#2c1d27;border-radius:4px;min-width:18px;text-align:center;color:var(--wg-gold)}
+.wg-tabs,.wg-disks,.wg-move {display:grid;grid-auto-columns:1fr;grid-auto-flow:column;gap:6px}
+.wg-disks>div {display:grid;grid-template-columns:1fr auto;background:#281a28;border:1px solid #735448;border-radius:8px;padding:7px 9px;align-items:baseline}
+.wg-disks span {grid-column:1/-1;font-size:.75rem;color:var(--wg-low)}
+.wg-disks b {font-size:1.55rem;color:var(--wg-gold);font-variant-numeric:tabular-nums}
+.wg-disks small,.wg-subtle,.wg-receipt,.wg-notice {font-size:.82rem}
+.wg-receipt,.wg-time {background:#281a28;border-radius:7px;padding:6px 8px}
+.wg-receipt b {color:var(--wg-green)}
+.wg-time {display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 8px;font-size:.86rem}
+.wg-time strong {color:var(--wg-ink)}
+.wg-move button {font-size:.84rem;padding:5px}
+.wal-gem-vault .wg-cut {color:#ffe9e0;background:#6b3342;border-color:#e08d8b;font-weight:750}
+.wg-box .wg-warning {color:#ffb4a5;font-size:.83rem}
+.wg-log,.wg-goals {margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.wg-log li {display:grid;grid-template-columns:27px minmax(0,1fr) auto;align-items:center;gap:5px;background:#271c28;border-left:3px solid #61b99e;border-radius:5px;padding:5px 6px;font-size:.82rem}
+.wg-log li[data-log-state="volatile"] {border-left-style:dashed;border-color:#e9b379;color:#ffe3ae;background:#3c2a2b}
+.wg-log li[data-log-state="volatile"]:not([data-log-state="volatile"] + *) {margin-top:4px;border-top:1px dashed #bd8e69}
+.wg-log small {font-size:.7rem;color:#f1d7b5}
+.wg-goals li {display:grid;grid-template-columns:minmax(0,1fr) minmax(44px,auto);align-items:center;gap:5px;background:#281a28;border-radius:6px;padding:5px 7px;font-size:.84rem}
+.wg-goals small {display:block;color:var(--wg-low)}
+.wg-goals strong {font-size:.78rem;max-width:13em;text-align:right}
+.wg-goals [data-outcome="pass"] strong {color:var(--wg-green)}
+.wg-goals [data-outcome="fail"] strong {color:#ffb4a5}
+.wal-gem-vault .wg-submit {background:var(--wg-gold);color:#302123;border-color:var(--wg-gold);font-weight:800}
+@media(max-width:380px){.wg-goals strong{max-width:8em}.wg-log li{gap:4px;padding-inline:4px}.wg-log small{font-size:.66rem}}
