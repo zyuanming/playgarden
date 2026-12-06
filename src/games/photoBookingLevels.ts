@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
+import { photoBookingExpansion } from "./photoBookingExpansion";
+
 export type Final = "commit" | "abort";
 export type Action = Final | "wait";
 type Status = Final | "prepared" | "rejected";
@@ -6,9 +8,9 @@ export type Desk = "camera" | "tripod" | "coordinator";
 export type Receipt = {tx:number; kind:"decision";result:Final;source?:Desk} |
   {tx:number; kind:"status";result:"prepared"|"rejected";source:Desk} |
   {tx:number; kind:"yes";source:string};
-type Probe = {id: Desk;cost:number} & ({resource:1|2;coordinator?:false}|{coordinator:true});
+type Probe = {id: Desk;cost:number;requires?:Desk} & ({resource:1|2;coordinator?:false}|{coordinator:true});
 export type World = {states:Status[];outcome:Final};
-type Board = World & {id:number;title:string;tx:number;cap:number;alternate?:World;inbox:Receipt[];probes:Probe[];hint:string};
+export type Board = World & {id:number;title:string;tx:number;cap:number;alternate?:World;inbox:Receipt[];probes:Probe[];hint:string;compareNote?:string};
 
 export const deskLabels: Record<Desk,string> = {camera:"相机库",tripod:"三脚架库",coordinator:"协调台日志"};
 export const statusLabels: Record<Status,string> = {prepared:"已准备",rejected:"本地拒绝",commit:"全局提交",abort:"全局中止"};
@@ -17,7 +19,7 @@ const X = 'abort';
 const P = 'prepared';
 const N = 'rejected';
 
-export const photoBoards: Board[] = [
+const openingBoards: Board[] = [
   {id:1, title:'两本账，合上一页', tx:42, states:[P,P], outcome:C, cap:0,
    inbox:[{tx:42, kind:'decision', result:C}], probes:[],
    hint:'名额库已准备。先读协调者发来的正式决定。'},
@@ -62,6 +64,8 @@ export const photoBoards: Board[] = [
    hint:'先查哪笔预约，再查是准备票还是全局决定，最后看电量。'}
 ];
 
+export const photoBoards = [...openingBoards, ...photoBookingExpansion];
+
 export function evidence(board:Board,ids:Desk[]){
   const observations=[...board.inbox];
   let cost=0;
@@ -76,17 +80,42 @@ export function evidence(board:Board,ids:Desk[]){
   const proof=observations.find((r):r is Extract<Receipt,{kind:"decision"}>=>r.tx===board.tx&&r.kind==="decision");
   return {observations,cost,proof};
 }
-function cheapestProof(board:Board){
-  if(evidence(board,[]).proof)return 0;
-  return Math.min(...board.probes.filter(p=>p.cost<=board.cap&&evidence(board,[p.id]).proof).map(p=>p.cost));
+export function queryReadiness(route: Desk[], probe: Probe, remaining: number) {
+  if (route.includes(probe.id)) return "done";
+  if (probe.requires && !route.includes(probe.requires)) return "needs-index";
+  return probe.cost <= remaining ? "available" : "insufficient";
 }
+
+export function isValidRoute(board: Board, candidate: unknown): candidate is Desk[] {
+  if (!Array.isArray(candidate)) return false;
+  const prior: Desk[] = [];
+  let remaining = board.cap;
+  for (const id of candidate) {
+    const probe = board.probes.find(p => p.id === id);
+    if (!probe || queryReadiness(prior, probe, remaining) !== "available") return false;
+    prior.push(probe.id);
+    remaining -= probe.cost;
+  }
+  return true;
+}
+
+function cheapestProof(board: Board, route: Desk[] = [], cost = 0): number {
+  if (evidence(board,route).proof) return cost;
+  let best = Infinity;
+  for (const p of board.probes) {
+    if (queryReadiness(route, p, board.cap - cost) === "available" && cost + p.cost < best)
+      best = Math.min(best, cheapestProof(board, [...route, p.id], cost + p.cost));
+  }
+  return best;
+}
+
 export function grade(board:Board,route:Desk[],action:Action){
+  if (!isValidRoute(board, route)) return {pass:false,message:"这条查询路线无法完成。请检查索引和电量。"};
   const {cost,proof}=evidence(board,route);
   const optimal=cheapestProof(board);
-  if(cost>board.cap)return {pass:false,message:"查询超出了电量。"};
   if(!proof&&action!=="wait")return {pass:false,message:"没有本单的正式决定，不能确认或取消。"};
   if(proof&&action!==proof.result)return {pass:false,message:"已有本单的正式决定，应按回执办理。"};
-  if(action==="wait"&&Number.isFinite(optimal))return {pass:false,message:"电量够查到正式决定，再查一处就能办完。"};
+  if(action==="wait"&&Number.isFinite(optimal))return {pass:false,message:board.id<=12?"电量够查到正式决定，再查一处就能办完。":"还有一条预算内的路线能查到本单的正式决定。"};
   if(cost!==(Number.isFinite(optimal)?optimal:0))return {pass:false,message:"这个操作安全，但有更省电的方案。撤销查询再试。"};
   return {pass:true,message:action==="wait"?"正确：保留座位和准备回执，等能查到本单决定。":
     action==="commit"?"正确：按本单的正式提交回执确认预约。":"正确：按本单的正式中止回执取消预约。"};

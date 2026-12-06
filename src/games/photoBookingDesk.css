@@ -37,3 +37,7 @@
 .pb-world h5 {margin:3px 0 7px;color:var(--pb-lime);font-size:.8rem;line-height:1.35}
 .pb-world div {display:flex;flex-wrap:wrap;justify-content:space-between;gap:1px 5px;font-size:.71rem;padding:3px 0;border-top:1px solid #4e456f}
 .pb-world div b {color:#e1daff}
+
+.pb-receipt .pb-index {color:var(--pb-lime);margin-top:2px}
+.pb-box .pb-lookup {font-size:.8rem}
+.pb-probes [data-query-state="needs-index"] small:last-child {color:#f1e0ff}
