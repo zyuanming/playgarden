@@ -76,8 +76,8 @@ function Round({level,paused,freshStart,hintToken,undoToken,onComplete,onStatus}
           <div className="fl-plans">{board.cards.map((card,i)=><button key={i} type="button" data-card={i+1} aria-pressed={selected===i} disabled={locked} onClick={()=>choose(i)}>
             <b>{label(i)}</b>
             {card.writes.map((ids,j)=><small key={j}>写{card.writes.length>1?j+1:""}：{idsText(ids)}</small>)}
-            {card.read.length>0&&<small>取：{idsText(card.read)}</small>}
-            {card.subtract.length>0&&<small>减：{idsText(card.subtract)}</small>}
+            {!!end&&<small>取：{idsText(card.read)}</small>}
+            {!!before&&<small>减：{idsText(card.subtract)}</small>}
             {card.stall!==null&&<small>票归：第 {card.stall} 摊</small>}
           </button>)}</div>
           <div className="fl-actions"><button type="button" onClick={submit} disabled={locked||selected===null}>提交审计</button>
@@ -89,6 +89,13 @@ function Round({level,paused,freshStart,hintToken,undoToken,onComplete,onStatus}
           {!checked&&!end&&<p>提交后对照每次改票和票号归属。</p>}
           {checked&&<>
             {audit.writeChecks.map((change,i)=><p key={i} data-audit={change.ok?"ok":"bad"} data-write={i+1}>第 {i+1} 次改票：{change.ok?"正确":[change.missing.length?"漏写 "+idsText(change.missing):"",change.extra.length?"多写 "+change.extra.map(id=>id>board.values.length?id+" 格（越界）":id+" 格").join("、"):""].filter(Boolean).join("；")}</p>)}
+            {board.id>12&&audit.writeTrace.length>0&&<details className="fl-write-trace">
+              <summary>回放每次写账</summary>
+              <p>从开场账本开始，按顺序看两次改票。只看最终数会漏掉中间的错误。</p>
+              <ul>{audit.writeTrace.map(({id,actual,expected,mismatch})=><li key={id} data-write-cell={id} data-mismatch={mismatch}>
+                <b>第 {id} 格</b><span data-actual>方案：{actual.join(" → ")}</span><span data-expected>应为：{expected.join(" → ")}</span>
+              </li>)}</ul>
+            </details>}
             {!!end&&<><p data-audit={audit.readOk?"ok":"bad"} data-read>右收据：{audit.readOk?"覆盖正确":"覆盖有误"}</p>{coverage("右收据 / 到第 "+end+" 摊",audit.right,end)}</>}
             {!!before&&<><p data-audit={audit.subtractOk?"ok":"bad"} data-subtract>左收据：{audit.subtractOk?"覆盖正确":"覆盖有误"}</p>{coverage("左收据 / 到第 "+before+" 摊",audit.left,before)}</>}
             {ticket!==undefined&&<><p data-audit={audit.ticketOk?"ok":"bad"} data-ticket>{audit.writesOk?"票号 "+ticket+" 归第 "+audit.resolved+" 摊。"+(audit.ticketOk?"归属正确。":"方案选错摊。"):"写账未通过，不能用这份账本核对票号。"}</p>

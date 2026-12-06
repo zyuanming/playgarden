@@ -10,14 +10,25 @@ const cellsFor = (values:number[]) => [0,...values.map((_,i)=>values.slice(span(
 export function inspectPlan(board:Board,plan:Plan) {
   const {edits=[],range,prefix,ticket}=board.goal;
   const n=board.values.length, values=[...board.values], cells=cellsFor(values);
+  const opening=[...cells], recorded=[opening];
   const writeChecks=edits.map((e,i)=>{
     const required:number[]=[];
     for(let j=e.stall;j<=n;j+=j&-j)required.push(j);
     const ids=plan.writes[i]??[];
     values[e.stall-1]+=e.delta;
     for(const id of ids)if(id>=1&&id<=n)cells[id]+=e.delta;
+    recorded.push([...cells]);
     return {ok:sameSet(ids,required),missing:required.filter(id=>!ids.includes(id)),extra:ids.filter(id=>!required.includes(id))};
   });
+  // For paired edits, show missed writes and shared cells as separate histories.
+  const writeTrace=edits.length===2?Array.from({length:n},(_,i)=>i+1).flatMap(id=>{
+    const [from,to]=span(id);
+    const applies=edits.map(edit=>from<=edit.stall&&edit.stall<=to);
+    const actual=recorded.map(row=>row[id]), expected=[opening[id]];
+    for(const [i,edit] of edits.entries())expected.push(expected[i]+(applies[i]?edit.delta:0));
+    const mismatch=actual.some((value,i)=>value!==expected[i]);
+    return mismatch||applies.every(Boolean)?[{id,actual,expected,mismatch}]:[];
+  }).sort((a,b)=>Number(b.mismatch)-Number(a.mismatch)||a.id-b.id):[];
   const right=cover(plan.read,n), left=cover(plan.subtract,n);
   const end=range?.[1]??prefix??0, before=range?range[0]-1:0;
   const exact=(ids:number[],counts:number[],upto:number)=>ids.every(id=>id>=1&&id<=n)&&counts.every((c,i)=>c===(i<upto?1:0));
@@ -44,5 +55,5 @@ export function inspectPlan(board:Board,plan:Plan) {
     values.forEach((count,i)=>{spans.push({stall:i+1,lo:start,hi:start+count});start+=count;});
   }
   const ticketOk=ticket===undefined?plan.stall===null:writesOk&&resolved!==null&&resolved===plan.stall;
-  return {writesOk,writeChecks,readOk,subtractOk,ticketOk,total,positive,negative,right,left,resolved,visits,spans,pass:writesOk&&readOk&&subtractOk&&ticketOk};
+  return {writesOk,writeChecks,writeTrace,readOk,subtractOk,ticketOk,total,positive,negative,right,left,resolved,visits,spans,pass:writesOk&&readOk&&subtractOk&&ticketOk};
 }

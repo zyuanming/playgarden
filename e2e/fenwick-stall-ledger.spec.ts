@@ -77,3 +77,94 @@ test("ticket boundaries and finale audit expose separate failures",async({page,i
   await noOverflow(page);
   if(isMobile)await page.screenshot({path:info.outputPath("stall-l12-360.png"),fullPage:true,animations:"disabled"});
 });
+
+const expansionWinners=[3,1,4,2,1,4,2,3,4,2,3,1,2,3,1,4,3,1,4,2,1,4,2,3,4,2,3,1,2,3,1,4,3,1,4,2,1,4,2,3,4,2,3,1,2,3,1,4,3,1,4,2,1,4,2,3,4,2,3,1,2,3,1,4,3,1,4,2,1,4,2,3,4,2,3,1,2,3,1,4,3,1,4,2,1,4,2,3];
+for(let group=0;group<4;group++){
+  const start=13+22*group;
+  test("expansion winning plans "+start+"–"+(start+21)+" save progress on keyboard or touch",async({page,isMobile})=>{
+    await mobile(page,isMobile);const errors=captureErrors(page);await direct(page,start);
+    for(let idx=0;idx<22;idx++){
+      const level=start+idx;
+      if(idx)await chooseLevel(page,level-1);
+      await at(page,level);await audit(page,isMobile,expansionWinners[level-13],"pass");
+    }
+    const completed=()=>page.evaluate(([k,s])=>(JSON.parse(localStorage.getItem(k)??"{}").completed?.[s]??[]) as number[],[STORAGE_KEY,slug]);
+    await expect.poll(completed).toEqual(Array.from({length:22},(_,i)=>start+i-1));
+    expect(errors).toEqual([]);
+  });
+}
+const total=(page:Page,n:number)=>expect(root(page).locator("[data-total]")).toHaveAttribute("data-total",String(n));
+const write=(page:Page,i:number,s:string)=>expect(root(page).locator("[data-write='"+i+"']")).toHaveAttribute("data-audit",s);
+
+test("released Level 12 draft resumes; Next leads to first expansion and updates the old resume key",async({page,isMobile})=>{
+  await mobile(page,isMobile);
+  await page.addInitScript(({k,s})=>{
+    if(sessionStorage.getItem("exp-seeded"))return;
+    sessionStorage.setItem("exp-seeded","1");
+    const save="playgarden."+s+".v1";
+    localStorage.setItem(save+".selected","11");localStorage.setItem(save+".round.12","3");
+    localStorage.setItem(k,JSON.stringify({version:2,favorites:[s],completed:{[s]:Array.from({length:11},(_,i)=>i)},muted:false,lastPlayed:s}));
+  },{k:STORAGE_KEY,s:slug});
+  await openGame(page,title);await at(page,12);
+  await expect(card(page,4)).toHaveAttribute("aria-pressed","true");
+  await hit(isMobile,button(page,"提交审计"));await result(page,"pass");
+  await hit(isMobile,page.getByRole("button",{name:"下一关",exact:true}));await at(page,13);
+  await expect.poll(()=>page.evaluate(s=>localStorage.getItem("playgarden."+s+".v1.selected"),slug)).toBe("12");
+  await openGame(page,title);await at(page,13);
+  await expect(card(page,3)).toHaveAttribute("aria-pressed","false");
+  for(const [c,stall,status] of [[1,5,"重复"],[2,11,"漏算"],[4,13,"多算"]] as const){
+    await audit(page,isMobile,c,"fail");await total(page,35);
+    await expect(root(page).locator("[data-cover-stall='"+stall+"']")).toHaveAttribute("data-cover",status);
+  }
+  await audit(page,isMobile,3,"pass");await total(page,35);
+});
+
+test("Level 35 shows the missing movement in the shared cell even though every plan reports 80",async({page,isMobile},info)=>{
+  await mobile(page,isMobile);await direct(page,35);await audit(page,isMobile,1,"fail");await total(page,80);
+  await write(page,1,"bad");await write(page,2,"bad");
+  await hit(isMobile,root(page).getByText("回放每次写账",{exact:true}));
+  const cell=root(page).locator("[data-write-cell='10']");
+  await expect(cell).toHaveAttribute("data-mismatch","true");
+  await expect(cell.locator("[data-actual]")).toHaveText("方案：10 → 10 → 10");
+  await expect(cell.locator("[data-expected]")).toHaveText("应为：10 → 9 → 10");
+  await noOverflow(page);
+  if(isMobile)await page.screenshot({path:info.outputPath("stall-l35-360.png"),fullPage:true,animations:"disabled"});
+  for(const c of [3,4]){await audit(page,isMobile,c,"fail");await total(page,80);}
+  await audit(page,isMobile,2,"pass");await total(page,80);await expect(cell).toHaveAttribute("data-mismatch","false");
+});
+
+test("Levels 57–58 grade both receipts even if shared omissions or repeats cancel",async({page,isMobile})=>{
+  await mobile(page,isMobile);
+  for(const [level,answer,net,wrong,correct] of [[57,2,13,"13 − 0","26 − 13"],[58,3,17,"58 − 41","57 − 40"]] as const){
+    await direct(page,level);await audit(page,isMobile,1,"fail");
+    await total(page,net);await expect(root(page).locator("[data-total]")).toContainText(wrong);
+    for(const attr of ["data-read","data-subtract"])await expect(root(page).locator("["+attr+"]")).toHaveAttribute("data-audit","bad");
+    await audit(page,isMobile,answer,"pass");await total(page,net);
+    await expect(root(page).locator("[data-total]")).toContainText(correct);
+  }
+});
+
+test("new ticket boundary and finale separate bad receipts, missing writes and empty spans",async({page,isMobile},info)=>{
+  await mobile(page,isMobile);
+  await direct(page,79);await audit(page,isMobile,1,"fail");await total(page,30);await write(page,1,"ok");
+  await hit(isMobile,root(page).getByText("看票号区间和跳过的账本格",{exact:true}));
+  await expect(root(page).locator("[data-ticket-stall='13']")).toContainText("[46, 46) 空");
+  await audit(page,isMobile,2,"fail");await total(page,30);
+  await expect(root(page).locator("[data-ticket]")).toContainText("不能用这份账本");
+  await audit(page,isMobile,4,"pass");
+  await direct(page,100);await audit(page,isMobile,1,"fail");await total(page,7);
+  await expect(root(page).locator("[data-audit=bad]")).toHaveCount(1);
+  await audit(page,isMobile,2,"fail");await total(page,7);await write(page,1,"bad");await write(page,2,"bad");
+  await expect(root(page).getByText("看票号区间和跳过的账本格",{exact:true})).toHaveCount(0);
+  await audit(page,isMobile,4,"fail");await total(page,7);
+  await expect(root(page).locator("[data-total]")).toContainText("10 − 3 ＝ 7");
+  await expect(root(page).locator("[data-audit=bad]")).toHaveCount(2);
+  await audit(page,isMobile,3,"pass");await total(page,7);
+  await expect(root(page).locator("[data-total]")).toContainText("24 − 17 ＝ 7");
+  await expect(root(page).locator("[data-ticket]")).toContainText("归第 15 摊");
+  const disclosure=root(page).getByText("看票号区间和跳过的账本格",{exact:true});
+  if(!await root(page).locator("[data-ticket-stall='15']").isVisible())await hit(isMobile,disclosure);
+  await expect(root(page).locator("[data-ticket-stall='15']")).toContainText("[24, 29)");
+  await noOverflow(page);
+  if(isMobile)await page.screenshot({path:info.outputPath("stall-l100-360.png"),fullPage:true,animations:"disabled"});
+});

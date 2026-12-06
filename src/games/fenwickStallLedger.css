@@ -27,3 +27,7 @@
 .fl-audit [data-audit=ok],.fl-audit [data-cover=正确]{background:#e0efdc;color:#20513a}
 .fl-audit [data-audit]{border-radius:6px;padding:5px 7px}
 @media(max-width:390px){.fl-blocks{grid-template-columns:repeat(4,minmax(0,1fr))}.fl-head{padding:12px}.fl-stalls small{font-size:.62rem}}
+
+.fl-write-trace ul{display:grid;gap:5px;padding:0;list-style:none;margin:6px 0}
+.fl-write-trace li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 7px;padding:6px;border-radius:5px;background:#edf2e7;font-size:.77rem;line-height:1.4}
+.fl-write-trace li b{grid-column:1/-1}.fl-write-trace li[data-mismatch=true]{background:#fae4d1;color:#763117}
