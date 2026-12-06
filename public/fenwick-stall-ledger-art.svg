@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#95cdb7" opacity=".19"/></pattern></defs>
+<rect width="640" height="360" fill="#1c4e45"/><rect width="640" height="360" fill="url(#grid)"/>
+<path d="M88 282L576 282 591 304 67 304Z" fill="#123b36"/>
+<g transform="translate(72 49) rotate(-6 241 124)">
+<rect x="0" y="0" width="486" height="245" rx="22" fill="#fff5da"/><path d="M30 61H454M30 199H454" stroke="#b7c4aa" stroke-dasharray="7 7"/>
+<text x="31" y="42" font-size="22" fill="#315a4d" font-family="sans-serif" font-weight="bold">CAMPUS FAIR · RECEIPT 03</text>
+<rect x="30" y="80" width="210" height="33" rx="6" fill="#6caa83"/><rect x="244" y="80" width="104" height="33" rx="6" fill="#6caa83"/>
+<rect x="244" y="121" width="49" height="20" rx="5" fill="#f6b765"/>
+<g fill="#e1ead7" stroke="#9cbb9b"><rect x="30" y="149" width="49" height="37" rx="4"/><rect x="84" y="149" width="49" height="37" rx="4"/><rect x="137" y="149" width="49" height="37" rx="4"/><rect x="191" y="149" width="49" height="37" rx="4"/><rect x="244" y="149" width="49" height="37" rx="4" fill="#f8c98b"/><rect x="298" y="149" width="49" height="37" rx="4"/></g>
+<g fill="#27493e" font-size="20" text-anchor="middle" font-family="monospace"><text x="54" y="175">3</text><text x="109" y="175">1</text><text x="162" y="175">4</text><text x="215" y="175">1</text><text x="269" y="175">0</text><text x="323" y="175">9</text></g>
+<text x="31" y="226" font-size="15" fill="#315a4d" font-family="monospace">CHECK EVERY STALL</text>
+<circle cx="404" cy="146" r="47" fill="#eab05f"/><text x="404" y="154" text-anchor="middle" font-size="29" font-family="monospace" font-weight="bold" fill="#2a4b42">18</text>
+</g></svg>

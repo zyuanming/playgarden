@@ -3747,5 +3747,18 @@ component: lazy(() => import("../games/Descensus2"))
     source: original,
     component: lazy(() => import("../games/PhotoBookingDesk")),
   },
+  {
+    id: "fenwick-stall-ledger",
+    resumeKey: "playgarden.fenwick-stall-ledger.v1",
+    title: "摊位票账",
+    subtitle: "查收据、改票数、找票号。同样的总数，不一定是同一笔账。12 道原创谜题。",
+    category: "编程启蒙",
+    difficulty: "中级",
+    tone: "green",
+    levelCount: 12,
+    artwork: { url: "./fenwick-stall-ledger-art.svg", position: "center", size: "cover" },
+    source: original,
+    component: lazy(() => import("../games/FenwickStallLedger")),
+  },
 ];
 export const findGame = (id: string) => games.find((game) => game.id === id);

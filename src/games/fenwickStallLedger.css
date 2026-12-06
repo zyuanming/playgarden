@@ -1,0 +1,29 @@
+.fenwick-ledger{--fl-ink:#183b39;--fl-paper:#fbf8ee;--fl-rule:#cdd9ce;color:var(--fl-ink);display:block;min-width:0}
+.fl-paper{max-width:780px;margin:auto;background:var(--fl-paper);border:1px solid var(--fl-rule);border-radius:18px;overflow:hidden}
+.fl-head{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#1c4e45;color:white;padding:16px 20px}
+.fl-head small{font-size:.76rem;color:#d7eee2;letter-spacing:.08em}.fl-head h3{margin:3px 0 0;color:inherit;font-size:1.35rem}
+.fl-body{padding:clamp(9px,3vw,20px);display:grid;gap:12px}
+.fl-goal,.fl-status{margin:0}.fl-tasks{margin:0;padding:0 0 0 1.2em;line-height:1.55}
+.fl-box{border:1px solid var(--fl-rule);background:#fffefa;border-radius:12px;padding:clamp(8px,2.5vw,16px);min-width:0}
+.fl-box h4,.fl-coverage h5{margin:0 0 8px;font-size:.93rem;color:#23463b}
+.fl-stalls,.fl-blocks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+.fl-stalls>div,.fl-blocks>span{display:grid;align-content:center;text-align:center;padding:4px 1px;min-height:36px;border-radius:5px;background:#edf2e7}
+.fl-stalls small,.fl-blocks small{font-size:.69rem;color:#375b51;line-height:1.15}
+.fl-blocks b{font-size:.78rem}
+.fl-box summary{cursor:pointer;padding:9px 0;font-weight:650}.fl-box details p,.fl-box ol{margin:6px 0}
+.fl-plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.fl-box button{border:1px solid #7f9486;border-radius:8px;background:#f4f7ec;color:#173d34;min-height:44px;padding:7px 9px;text-align:left;font:inherit;cursor:pointer}
+.fl-box button[aria-pressed=true]{border-color:#1c5849;background:#d9edda;box-shadow:inset 0 0 0 1px #1c5849}
+.fl-box button:focus-visible,.fl-box summary:focus-visible{outline:3px solid #136d7e;outline-offset:2px}
+.fl-box button:disabled{opacity:.6;cursor:default}
+.fl-plans button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px}
+.fl-plans b{font-size:.85rem}.fl-plans small{line-height:1.2;font-size:.74rem}
+.fl-actions{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}
+.fl-actions button:first-child{background:#1c4e45;color:white;border-color:#1c4e45;font-weight:bold}
+.fl-status,.fl-audit p{font-size:.85rem;line-height:1.4}.fl-audit p{margin:6px 0}
+.fl-total strong{font-size:1.35rem;color:#175245}
+.fl-coverage{margin:8px 0}
+.fl-audit [data-audit=bad],.fl-audit [data-cover=重复],.fl-audit [data-cover=漏算],.fl-audit [data-cover=多算]{background:#fae4d1;color:#763117}
+.fl-audit [data-audit=ok],.fl-audit [data-cover=正确]{background:#e0efdc;color:#20513a}
+.fl-audit [data-audit]{border-radius:6px;padding:5px 7px}
+@media(max-width:390px){.fl-blocks{grid-template-columns:repeat(4,minmax(0,1fr))}.fl-head{padding:12px}.fl-stalls small{font-size:.62rem}}
