@@ -3,7 +3,7 @@ import {useEffect,useRef,useState} from "react";
 import {Gauge} from "lucide-react";
 import type {GameProps} from "../lib/types";
 import {grayBoards} from "./grayDialBoards";
-import {bits,equals,inspectDisk,matchingHistories,passes,readEdge,replay,sampledWords,trackNames,type Evidence,type History,type Trace} from "./grayDialRules";
+import {bits,equals,inspectDisk,matchingHistories,passes,readEdge,replay,sampledWords,trackNames,type Evidence,type GrayBoard,type History,type Trace} from "./grayDialRules";
 import "./grayDialInspector.css";
 
 const save="playgarden.gray-dial-inspector.v1";
@@ -24,6 +24,14 @@ const hints=[
   "就算采样数字相同，也要逐一核对三个读头的格号。",
   "没有采样的拍数并不是没走过。单独重放四份维修记录。",
 ];
+function expansionHint(b:GrayBoard){
+  switch(b.kind){
+    case "boundary":return b.mask===undefined?"每个读头都有两侧可选。先找所有可能的字样，再换算格号。":"每个读头只取自己那一位。拼完字样，再按当前码盘查格号。";
+    case "disk":return "顺着格号核对相邻字样；圆盘要回到零格。有指定字样时还要核对它显示为哪一格。";
+    case "trace":return "只记录已采样的拍数；如果指定了读头的格号，也要逐一核对。";
+    case "evidence":return "依次重放每份记录，只比较已采样的字样。找齐所有可能。";
+  }
+}
 const intro="检查读头和码盘，选一张方案提交。";
 function Dial({disk,width,edge,linear=false}:{disk:number[];width:number;edge?:number[];linear?:boolean}){
   const radius=(i:number)=>46+i*14;
@@ -81,7 +89,7 @@ function Round({level,paused,freshStart,hintToken,undoToken,onComplete,onStatus}
   useEffect(()=>{cb.current.onStatus(intro);},[]);
   useEffect(()=>{try{if(choice===null||result==="pass")localStorage.removeItem(key);else localStorage.setItem(key,String(choice));}catch{/* optional */}},[choice,key,result]);
   useEffect(()=>{
-    if(hintToken!==seen.current.hintToken){seen.current.hintToken=hintToken;if(!locked)say(hints[level]);}
+    if(hintToken!==seen.current.hintToken){seen.current.hintToken=hintToken;if(!locked)say(hints[level]??expansionHint(b));}
     if(undoToken!==seen.current.undoToken){seen.current.undoToken=undoToken;choose(null);}
   });
   const edge=b.kind==="boundary"?readEdge(b):null;
@@ -139,8 +147,8 @@ function Round({level,paused,freshStart,hintToken,undoToken,onComplete,onStatus}
           {edge&&<>{edge.display===null?<p data-wrap>可能字样 {edge.words.map(w=>bits(w,b.width)).join("、")}，对应第 {edge.possible.join("、")} 格。</p>:
             <p data-read={edge.word}>拼出 <strong>{bits(edge.word!,b.width)}</strong>，按本张码盘查到第 {edge.display} 格。</p>}</>}
           {b.kind==="trace"&&trace&&<><HistoryView board={b} history={trace} reveal/><p data-trace>采样：<strong>{list(sampledWords(b,trace),b.width)}</strong></p>
-            {b.heads&&<p data-heads={traceHeadsOK}>{traceHeadsOK?"三个读头均符合试验要求。":"这份单子的读头位置和试验指定的位置不同。"}</p>}</>}
-          {b.kind==="evidence"&&<p data-evidence={possible.map(abc).join("")}>符合记录 {possible.map(abc).join("、")}。只看到这一拍，不能断定轴没动，也不能断定读头没坏。</p>}
+            {b.heads&&<p data-heads={traceHeadsOK}>{traceHeadsOK?"读头位置均符合试验要求。":"这份单子的读头位置和试验指定的位置不同。"}</p>}</>}
+          {b.kind==="evidence"&&<p data-evidence={possible.map(abc).join("")}>符合记录 {possible.map(abc).join("、")}。{b.expected.length===1?"只有一拍：没采到的经过不能凭这一拍断定。":"这次有 "+b.expected.length+" 拍：必须和每一拍的字样及先后顺序都对得上。"}</p>}
           {checked&&result==="pass"&&level===4&&<p>相邻格只改一位的排列叫格雷码。用在圆盘时，回零处也得检查。</p>}
         </section>}
       </div>
