@@ -220,6 +220,7 @@ export const GAME_IDS = [
   "photo-booking-desk",
   "fenwick-stall-ledger",
   "gray-dial-inspector",
+  "threshold-console",
 ] as const;
 export type GameId = (typeof GAME_IDS)[number];
 export type Category =

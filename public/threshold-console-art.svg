@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<defs><pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#bdc491" opacity=".2"/></pattern></defs>
+<rect width="640" height="360" fill="#263c36"/><rect width="640" height="360" fill="url(#grid)"/>
+<rect x="65" y="62" width="510" height="232" rx="20" fill="#f1e6c6"/>
+<rect x="90" y="87" width="460" height="84" rx="11" fill="#324b41"/>
+<circle cx="125" cy="129" r="14" fill="#ffcf65"/>
+<text x="155" y="138" fill="#ffeab2" font-family="monospace" font-weight="bold" font-size="30">6.0</text>
+<path d="M270 105V152" stroke="#a5bda3" stroke-dasharray="5 5"/>
+<text x="304" y="121" fill="#d4e6c6" font-family="monospace" font-size="17">SAME READING</text>
+<text x="304" y="147" fill="#ffcc62" font-family="monospace" font-size="17">DIFFERENT STATE</text>
+<rect x="92" y="202" width="454" height="23" rx="11" fill="#bbc5a4"/>
+<rect x="225" y="202" width="186" height="23" fill="#ebc97d"/>
+<path d="M225 195v37M411 195v37" fill="none" stroke="#496552" stroke-width="5"/>
+<path d="M319 194v39" fill="none" stroke="#263c36" stroke-width="7"/>
+<text x="202" y="256" fill="#3a5446" font-family="monospace" font-size="18">5.0</text><text x="397" y="256" fill="#81563b" font-family="monospace" font-size="18">7.0</text>
+</svg>

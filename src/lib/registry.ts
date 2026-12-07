@@ -3773,5 +3773,18 @@ component: lazy(() => import("../games/Descensus2"))
     source: original,
     component: lazy(() => import("../games/GrayDialInspector")),
   },
+  {
+    id: "threshold-console",
+    resumeKey: "playgarden.threshold-console.v1",
+    title: "双门槛控制台",
+    subtitle: "同一个读数，为什么有时开、有时关？逐拍回放 12 道原创控制谜题。",
+    category: "科学实验",
+    difficulty: "中级",
+    tone: "orange",
+    levelCount: 12,
+    artwork: { url: "./threshold-console-art.svg", position: "center", size: "cover" },
+    source: original,
+    component: lazy(() => import("../games/ThresholdConsole")),
+  },
 ];
 export const findGame = (id: string) => games.find((game) => game.id === id);

@@ -171,6 +171,7 @@ import { cacheShelfLevels } from "../src/games/cacheShelfLevels";
 import { bloomCatalogLevels } from "../src/games/bloomCatalogLevels";
 import { benches as fixedStepBenchLevels } from "../src/games/fixedStepBenchLevels";
 import { photoBoards } from "../src/games/photoBookingLevels";
+import { thresholdBoards } from "../src/games/thresholdConsoleBoards";
 import { grayBoards } from "../src/games/grayDialBoards";
 import { stallBoards } from "../src/games/fenwickLedgerBoards";
 import { boards as walGemVaultBoards } from "../src/games/walGemVaultLevels";
@@ -222,6 +223,7 @@ const packs = {
   "photo-booking-desk": photoBoards,
   "fenwick-stall-ledger": stallBoards,
   "gray-dial-inspector": grayBoards,
+  "threshold-console": thresholdBoards,
   "recursive-orchard": treeLevels,
   "angle-ring": angleLevels,
   "descensus-2": [],
