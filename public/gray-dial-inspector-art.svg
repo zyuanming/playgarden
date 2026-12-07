@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<defs><pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#5c8b9d" opacity=".22"/></pattern></defs>
+<rect width="640" height="360" fill="#123548"/><rect width="640" height="360" fill="url(#g)"/>
+<g transform="translate(209 180)">
+<circle r="132" fill="#0f2635" stroke="#426779" stroke-width="2"/><circle r="111" fill="none" stroke="#69d1aa" stroke-width="16" stroke-dasharray="103 13 58 14 24 13 99 13 65 13 163 13" transform="rotate(-90)"/>
+<circle r="87" fill="none" stroke="#4c8190" stroke-width="16" stroke-dasharray="126 14 57 14 115 14 69 14 110 14" transform="rotate(-90)"/>
+<circle r="63" fill="none" stroke="#69d1aa" stroke-width="14" stroke-dasharray="50 15 31 16 80 16 64 16 69 15" transform="rotate(-90)"/>
+<circle r="30" fill="#ffd17b"/><path d="M0-24V-7" stroke="#123548" stroke-width="6" stroke-linecap="round"/>
+</g><rect x="364" y="93" width="219" height="178" rx="15" fill="#183f52" stroke="#5796a7" stroke-width="2"/>
+<text x="388" y="131" fill="#c7e6e7" font-size="21" font-family="monospace">RETURN TO 0</text>
+<path d="M388 149H560" stroke="#5796a7" stroke-dasharray="6 4"/>
+<text x="389" y="198" fill="#ffda9c" font-size="30" font-family="monospace" font-weight="bold">111 → 000</text>
+<text x="389" y="238" fill="#ffe3aa" font-size="19" font-family="monospace">3 TRACKS FLIP</text>
+</svg>

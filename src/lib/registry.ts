@@ -3760,5 +3760,18 @@ component: lazy(() => import("../games/Descensus2"))
     source: original,
     component: lazy(() => import("../games/FenwickStallLedger")),
   },
+  {
+    id: "gray-dial-inspector",
+    resumeKey: "playgarden.gray-dial-inspector.v1",
+    title: "旋钮校验台",
+    subtitle: "查读头、验接缝、重放维修记录。12 道原创格雷码谜题。",
+    category: "编程启蒙",
+    difficulty: "中级",
+    tone: "purple",
+    levelCount: 12,
+    artwork: { url: "./gray-dial-inspector-art.svg", position: "center", size: "cover" },
+    source: original,
+    component: lazy(() => import("../games/GrayDialInspector")),
+  },
 ];
 export const findGame = (id: string) => games.find((game) => game.id === id);
