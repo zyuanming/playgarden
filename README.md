@@ -23,7 +23,7 @@ npm run build
 
 首次启用：仓库 Settings → Pages → Build and deployment → Source 选择 GitHub Actions。无需域名、付费服务或额外 secret。已完成关卡、收藏和静音偏好保存在当前浏览器。线上站点与本地开发地址的存档按浏览器 origin 隔离，不会自动互相复制。
 
-可以分享[游戏入口](https://zyuanming.github.io/playgarden/?game=fixed-step-bench)或[指定关卡](https://zyuanming.github.io/playgarden/?game=fixed-step-bench&level=4)。`game` 使用目录中的 ID，`level` 使用从 1 开始的关卡号。游戏入口接着原有进度；指定关卡可以重玩已完成的关卡，正常保留该关的存档和完成记录，但不替换大厅的续玩位置。无效的游戏 ID 回到大厅；无效的关卡号按普通游戏入口打开。刷新会重新打开链接指向的关卡；点「返回游戏大厅」会清除关卡链接。
+可以分享[游戏入口](https://zyuanming.github.io/playgarden/?game=fixed-step-bench)或[指定关卡](https://zyuanming.github.io/playgarden/?game=fixed-step-bench&level=4)。`game` 使用目录中的 ID，`level` 使用从 1 开始的关卡号。游戏入口接着原有进度；指定关卡可以重玩已完成的关卡，正常保留该关的存档和完成记录，但不替换大厅的续玩位置。无效的游戏 ID 回到大厅；无效的关卡号按普通游戏入口打开。刷新会重新打开链接指向的关卡；点「返回游戏大厅」会清除关卡链接。 游玩编号关卡时，点「复制关卡链接」可分享当前这关，不会复制你的答题过程或进度。
 
 验证 Pages 生产构建（已有 Chromium 安装时）：
 

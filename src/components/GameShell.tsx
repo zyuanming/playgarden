@@ -1,4 +1,5 @@
 import { LicenseLinks } from "./LicenseLinks";
+import { CopyBoardLink } from "./CopyBoardLink";
 import "./gameMode.css";
 import { Suspense, useState, useEffect, useRef } from "react";
 import {
@@ -158,6 +159,10 @@ export function GameShell({
               {completed.filter((l) => l < game.levelCount).length}/
               {game.levelCount} 已完成
             </span>
+            {!game.endless && !game.campaign &&
+              Number.isInteger(level) && level >= 0 && level < game.levelCount && (
+                <CopyBoardLink key={`${id}:${level}`} id={id} level={level} />
+              )}
           </div>
         )}
       </div>

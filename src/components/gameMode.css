@@ -20,3 +20,50 @@
   outline: 3px solid #95b885;
   outline-offset: 3px;
 }
+
+.copy-board-link {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+.copy-board-link button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f7f8f2;
+  color: #315a43;
+  white-space: nowrap;
+}
+.copy-board-link button:focus-visible,
+.copy-board-link input:focus-visible {
+  outline: 3px solid #779f6e;
+  outline-offset: 2px;
+}
+.copy-board-link > span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.copy-board-link > span:empty {
+  position: absolute;
+}
+.copy-board-link[data-result="manual"] {
+  flex-basis: 100%;
+}
+.copy-board-link input {
+  flex-basis: 100%;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: white;
+  color: var(--ink);
+  font-size: 16px;
+}
