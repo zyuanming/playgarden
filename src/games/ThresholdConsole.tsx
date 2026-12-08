@@ -120,6 +120,7 @@ function Round({level,paused,freshStart,hintToken,undoToken,onComplete,onStatus}
           </li>)}</ol>
           {b.id===2&&<p>第 5、7 拍都是 6.0。第 6 拍到 7.0 时提示已隐藏；回到 6.0 没碰到显示线，所以没有再显示。</p>}
           {b.id===12&&<p>四块板每卷的最后一拍都一样。要分辨它们，得看完整的记录。</p>}
+          {b.id===100&&test.pass&&<p>四块板的结尾都对得上。只有这块板同时解释了第 1 卷的关闭线、第 2 卷的等待拍数和第 3 卷的开启线。</p>}
         </section>}
       </div>
     </section>
