@@ -172,6 +172,7 @@ import { bloomCatalogLevels } from "../src/games/bloomCatalogLevels";
 import { benches as fixedStepBenchLevels } from "../src/games/fixedStepBenchLevels";
 import { photoBoards } from "../src/games/photoBookingLevels";
 import { thresholdBoards } from "../src/games/thresholdConsoleBoards";
+import dominoArchiveLevels from "../src/games/dominoArchiveLevels.json";
 import { grayBoards } from "../src/games/grayDialBoards";
 import { stallBoards } from "../src/games/fenwickLedgerBoards";
 import { boards as walGemVaultBoards } from "../src/games/walGemVaultLevels";
@@ -224,6 +225,7 @@ const packs = {
   "fenwick-stall-ledger": stallBoards,
   "gray-dial-inspector": grayBoards,
   "threshold-console": thresholdBoards,
+  "domino-archive": dominoArchiveLevels,
   "recursive-orchard": treeLevels,
   "angle-ring": angleLevels,
   "descensus-2": [],

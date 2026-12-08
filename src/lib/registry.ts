@@ -3786,5 +3786,19 @@ component: lazy(() => import("../games/Descensus2"))
     source: original,
     component: lazy(() => import("../games/ThresholdConsole")),
   },
+  {
+    id: "domino-archive",
+    resumeKey: "playgarden.domino-archive.v1",
+    title: "骨牌复原局",
+    subtitle: "每种骨牌只用一块，你能找回遗失的分隔线吗？200 道原创谜题。",
+    category: "逻辑思维",
+    difficulty: "中级",
+    tone: "green",
+    levelCount: 200,
+    allowUndo: true,
+    artwork: { url: "./domino-archive-art.svg", position: "center", size: "cover" },
+    source: original,
+    component: lazy(() => import("../games/DominoArchive")),
+  },
 ];
 export const findGame = (id: string) => games.find((game) => game.id === id);
