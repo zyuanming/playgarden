@@ -201,6 +201,24 @@ a:hover {
 .primary:hover:not(:disabled) {
   background: #cce62b !important;
 }
+.filter-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.collection-filter {
+  min-height: 44px;
+  padding: 8px 13px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.collection-filter[aria-pressed="true"] {
+  background: var(--lime);
+  color: #17320c;
+  font-weight: 700;
+}
 .filters select {
   min-height: 44px;
   padding: 8px 4px;
@@ -370,6 +388,9 @@ footer a {
 }
 .empty > svg {
   margin-bottom: 18px;
+}
+.empty .clear-collection {
+  margin-inline-end: 8px;
 }
 .empty p {
   margin: 15px;

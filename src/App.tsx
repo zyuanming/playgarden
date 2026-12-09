@@ -15,6 +15,7 @@ import {
   Hash,
   FlaskConical,
   Footprints,
+  Gamepad2,
 } from "lucide-react";
 import { games } from "./lib/registry";
 import { orderCatalog, type CatalogOrder } from "./lib/catalogOrder";
@@ -29,6 +30,15 @@ import type { GameId } from "./lib/types";
 import { GameShell } from "./components/GameShell";
 import { completionChime } from "./lib/sound";
 import { readGameEntry, type GameEntry } from "./lib/gameEntry";
+
+const COLLECTION_PARAM = "collection";
+const ORIGINAL_CARTRIDGES = "original-cartridges";
+
+function readOriginalCollection() {
+  const values = new URLSearchParams(window.location.search).getAll(COLLECTION_PARAM);
+  return values.length === 1 && values[0] === ORIGINAL_CARTRIDGES;
+}
+
 export default function App() {
   const [progress, setProgress] = useState(() => {
     try {
@@ -48,6 +58,7 @@ export default function App() {
   const [visibleLimit, setVisibleLimit] = useState(12);
   const [query, setQuery] = useState("");
   const [favoritesOnly, setFavoritesOnly] = useState(false);
+  const [cartridgesOnly, setCartridgesOnly] = useState(readOriginalCollection);
   const [difficulty, setDifficulty] = useState("全部难度");
   const [order, setOrder] = useState<CatalogOrder>("featured");
   useEffect(() => {
@@ -60,8 +71,20 @@ export default function App() {
   }, [progress]);
   useEffect(
     () => setVisibleLimit(12),
-    [category, query, favoritesOnly, difficulty, order],
+    [category, query, favoritesOnly, difficulty, order, cartridgesOnly],
   );
+  useEffect(() => {
+    const syncCollection = () => setCartridgesOnly(readOriginalCollection());
+    window.addEventListener("popstate", syncCollection);
+    return () => window.removeEventListener("popstate", syncCollection);
+  }, []);
+  function updateCollection(enabled: boolean) {
+    const url = new URL(window.location.href);
+    if (enabled) url.searchParams.set(COLLECTION_PARAM, ORIGINAL_CARTRIDGES);
+    else url.searchParams.delete(COLLECTION_PARAM);
+    window.history.replaceState(window.history.state, "", url);
+    setCartridgesOnly(enabled);
+  }
   function leaveGame() {
     setSelected(null);
     const url = new URL(window.location.href);
@@ -78,11 +101,18 @@ export default function App() {
   }
   const visible = orderCatalog(games, order, progress.completed).filter(
     (g) =>
+      (!cartridgesOnly || (g.source.kind === "adapted" && g.source.unmodifiedCartridge === true)) &&
       (category === "全部" || g.category === category) &&
       (!favoritesOnly || progress.favorites.includes(g.id)) &&
       (difficulty === "全部难度" || g.difficulty === difficulty) &&
       `${g.title}${g.category}${g.subtitle}`.includes(query),
   );
+  const numberedLevels = visible.reduce((total, game) => total + game.levelCount, 0);
+  const catalogCount = [
+    `${visible.length} 款可玩游戏`,
+    ...(numberedLevels > 0 ? [`${numberedLevels} 个关卡`] : []),
+    ...(visible.some((game) => game.endless) ? ["无尽模式"] : []),
+  ].join(" · ");
   return (
     <>
       <header className="site-header">
@@ -185,27 +215,38 @@ export default function App() {
                   </button>
                 ))}
               </div>
-              <select
-                aria-label="筛选难度"
-                value={difficulty}
-                onChange={(e) => setDifficulty(e.target.value)}
-              >
-                <option>全部难度</option>
-                <option>初级</option>
-                <option>中级</option>
-                <option>进阶</option>
-              </select>
-              <select
-                aria-label="游戏排序"
-                value={order}
-                onChange={(event) =>
-                  setOrder(event.target.value as CatalogOrder)
-                }
-              >
-                <option value="featured">精选顺序</option>
-                <option value="newest">最新加入</option>
-                <option value="continue">继续挑战</option>
-              </select>
+              <div className="filter-options">
+                <select
+                  aria-label="筛选难度"
+                  value={difficulty}
+                  onChange={(e) => setDifficulty(e.target.value)}
+                >
+                  <option>全部难度</option>
+                  <option>初级</option>
+                  <option>中级</option>
+                  <option>进阶</option>
+                </select>
+                <select
+                  aria-label="游戏排序"
+                  value={order}
+                  onChange={(event) =>
+                    setOrder(event.target.value as CatalogOrder)
+                  }
+                >
+                  <option value="featured">精选顺序</option>
+                  <option value="newest">最新加入</option>
+                  <option value="continue">继续挑战</option>
+                </select>
+                <button
+                  type="button"
+                  className="collection-filter"
+                  aria-pressed={cartridgesOnly}
+                  onClick={() => updateCollection(!cartridgesOnly)}
+                >
+                  <Gamepad2 size={18} aria-hidden="true" />
+                  原版卡带
+                </button>
+              </div>
             </div>
           </div>
           {order === "continue" && (
@@ -213,14 +254,7 @@ export default function App() {
               优先显示已经开始、尚未完成的游戏；进度只保存在这个浏览器。
             </p>
           )}
-          <p className="catalog-count">
-            {visible.length} 款可玩游戏
-            {visible.length > 0 && " · "}
-            {visible.some((game) => game.levelCount > 0) && <>
-              {visible.reduce((total, game) => total + game.levelCount, 0)} 个关卡
-            </>}
-            {visible.some((game) => game.endless) && <>{visible.some((game) => game.levelCount > 0) ? " · " : ""}无尽模式</>}
-          </p>
+          <p className="catalog-count" aria-live="polite">{catalogCount}</p>
           <section className="game-grid" aria-label="游戏列表">
             {visible.slice(0, visibleLimit).map((g) => {
               const Icon =
@@ -321,15 +355,25 @@ export default function App() {
             <div className="empty">
               <Heart size={30} />
               <h2>
-                {favoritesOnly ? "还没有收藏的游戏" : "暂时没有匹配的游戏"}
+                {cartridgesOnly
+                  ? "当前筛选没有匹配的原版卡带"
+                  : favoritesOnly ? "还没有收藏的游戏" : "暂时没有匹配的游戏"}
               </h2>
               <p>
-                {favoritesOnly
+                {cartridgesOnly
+                  ? "换一个筛选条件，或取消原版卡带筛选。"
+                  : favoritesOnly
                   ? "点击游戏卡片上的爱心，把喜欢的游戏留在这里。"
                   : "换一个关键词，或者看看其他分类。"}
               </p>
+              {cartridgesOnly && (
+                <button type="button" className="clear-collection" onClick={() => updateCollection(false)}>
+                  取消原版卡带筛选
+                </button>
+              )}
               <button
                 onClick={() => {
+                  if (cartridgesOnly) updateCollection(false);
                   setQuery("");
                   setCategory("全部");
                   setDifficulty("全部难度");
