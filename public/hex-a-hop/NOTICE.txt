@@ -1,0 +1,17 @@
+Hex-a-Hop 1.1.0 + git20140926
+Original game: Tom Beaumont and contributors, GPL-2.0-or-later.
+Browser adaptation: Leaf Arcade (2026), combined build GPL-3.0-or-later.
+Playgarden wrapper: GPL-3.0-only, not a change to original puzzle rules.
+
+The native world map, progression, all 100 boards, sprites and selected
+Debian Ogg/WAV assets are unchanged. Playgarden uses Leaf's WebAssembly
+port, including its Open Sans font and browser renderer/audio adaptations.
+This is not a bit-identical binary of the original desktop release.
+Playgarden adds only an isolated wrapper, six direction buttons, local
+save slots, pause and mute. The game's own map chooses the next board.
+
+Original Debian source SHA-256:
+7c53916830db8f15fff87b4873acb83693d63b66e74cb36bcd39507bce1d56c0
+Debian source: https://deb.debian.org/debian/pool/main/h/hex-a-hop/
+Leaf frozen build: https://leafarcade.com/computer-games/hex-a-hop/
+Full notices and corresponding source links: source/index.html

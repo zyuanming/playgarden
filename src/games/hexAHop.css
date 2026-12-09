@@ -1,0 +1,5 @@
+.hexahop-game { width:100%; max-width:720px; margin:0 auto; }
+.hexahop-player { width:100%; container-type:inline-size; }
+.hexahop-bar { display:flex; align-items:center; gap:12px; margin-bottom:6px; }
+.hexahop-player iframe { display:block; width:100%; height:calc(75cqw + 172px); border:0; border-radius:10px; background:#111b20; }
+.hexahop-game > p { margin:10px 0; color:var(--text,#24382a); font-size:.9rem; line-height:1.55; }

@@ -3080,6 +3080,17 @@ the SIL Open Font License 1.1. See `public/crayon-contraptions/` for each
 full notice and the source archive. The separate Playgarden host only
 connects selection, progress, pause and audio, without changing puzzles.
 
+## Hex-a-Hop 1.1.0 browser campaign
+
+Tom Beaumont and contributors (GPL-2.0-or-later); Leaf Arcade browser
+adaptation (combined GPL-3.0-or-later). Fixed Debian git20140926 original
+source SHA-256 7c53916830db8f15fff87b4873acb83693d63b66e74cb36bcd39507bce1d56c0.
+The original 100 boards, map and game rules are preserved. Audio retains
+its individual CC BY 3.0, CC BY-SA 3.0 and public-domain attributions.
+Open Sans 1.10 is Apache-2.0; fflate is MIT. The frozen build uses the
+Emscripten 4.0.23 SDL browser renderer. See `/hex-a-hop/source/` for
+notices, corresponding source and the Playgarden wrapper.
+
 ## Complete bundled runtime dependency notices
 
 ### react 19.3.0 (MIT)

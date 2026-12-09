@@ -228,6 +228,7 @@ const packs = {
   "threshold-console": thresholdBoards,
   "domino-archive": dominoArchiveLevels,
   "crayon-contraptions": CRAYON_LEVEL_IDS,
+  "hex-a-hop": [], // 100 native map boards, not Playgarden-numbered boards.
   libbet: [], // Original randomized floors, not Playgarden-numbered boards.
   "bit-bang": [], // Original cartridge campaign, no Playgarden-selectable boards.
   ucity: [], // sandbox cartridge with no Playgarden-selectable boards
@@ -446,7 +447,7 @@ describe("Scalable catalog contract", () => {
               ? "MPL-2.0"
               : game.id === "evolution-of-trust"
               ? "CC0-1.0"
-              : (game.id === "hextris" || game.id === "big2small" || game.id === "ucity" || game.id === "bit-bang")
+              : (game.id === "hextris" || game.id === "hex-a-hop" || game.id === "big2small" || game.id === "ucity" || game.id === "bit-bang")
               ? "GPL-3.0-or-later"
               : game.id === "libbet"
               ? "Zlib"

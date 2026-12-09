@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" role="img" aria-label="Green hexagonal stepping stones">
+<defs><pattern id="water" width="90" height="24" patternUnits="userSpaceOnUse"><path d="M0 16q10-4 23 0t22 0m13-10q9-3 19 0" stroke="#73c1cb" stroke-opacity=".32" fill="none" stroke-width="2"/></pattern><path id="tile" d="M-38 0l19-25h38L38 0 19 25h-38Z"/></defs>
+<path fill="#1e495b" d="M0 0h480v270H0z"/><path fill="url(#water)" d="M0 0h480v270H0z"/>
+<g stroke="#163a3b" stroke-width="5" stroke-linejoin="round">
+<use href="#tile" x="120" y="155" fill="#9baaad"/><use href="#tile" x="180" y="130" fill="#80ae60"/><use href="#tile" x="240" y="105" fill="#b1cc71"/><use href="#tile" x="300" y="130" fill="#80ae60"/><use href="#tile" x="360" y="155" fill="#9baaad"/>
+<use href="#tile" x="240" y="156" fill="#86b460"/><use href="#tile" x="240" y="207" fill="#b1cc71"/></g>
+<path d="M211 174q19-90 100-73" stroke="#fff3ae" stroke-width="3" stroke-dasharray="6 6" fill="none"/>
+<circle cx="210" cy="170" r="9" fill="#fff3ae" stroke="#163a3b" stroke-width="3"/>
+</svg>

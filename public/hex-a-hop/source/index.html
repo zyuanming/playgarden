@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hex-a-Hop: corresponding source and notices</title>
+<h1>Hex-a-Hop: corresponding source and notices</h1>
+<p>Tom Beaumont and contributors. Hex-a-Hop 1.1.0 + git20140926, ported to the browser by Leaf Arcade, hosted locally by Playgarden.</p>
+<ul>
+  <li><a href="../NOTICE.txt">Playgarden overview</a> and <a href="../leaf/NOTICE.txt">complete Leaf notice</a></li>
+  <li><a href="../leaf/COPYING">Original GPLv2-or-later notice</a>, <a href="../leaf/GPL-3.txt">browser build GPLv3</a>, <a href="../leaf/AUTHORS">authors</a></li>
+  <li><a href="../leaf/ASSET-LICENSES.txt">File-by-file art and audio licenses</a>, <a href="../leaf/FONT-LICENSE.txt">font license</a>, <a href="../leaf/THIRD-PARTY.txt">Emscripten notices</a></li>
+</ul>
+<h2>Download sources</h2>
+<ul>
+  <li>Unmodified Debian upstream: <a download href="../leaf/source/hex-a-hop-original.tar.xz.part01">part 1</a>, <a download href="../leaf/source/hex-a-hop-original.tar.xz.part02">part 2</a>. Join in this order with <code>cat hex-a-hop-original.tar.xz.part0* &gt; hex-a-hop-original.tar.xz</code>.</li>
+  <li><a download href="../leaf/source/debian-packaging.tar.xz">Debian patch recipes and notices</a></li>
+  <li><a download href="../leaf/source/leaf-browser-integration.tar.gz">Leaf build scripts, SDL browser compatibility source, runtime and fflate source</a></li>
+  <li><a download href="../leaf/source/emscripten-4.0.23-sources.tar.gz">Emscripten 4.0.23 runtime/library source and port recipes</a>, <a href="https://github.com/emscripten-core/emscripten/tree/4.0.23">full SDK source</a></li>
+  <li><a download href="playgarden-integration.zip">Playgarden wrapper and deterministic materialization recipe</a></li>
+  <li><a href="../leaf/source/manifest.json">Original archive checksums</a>, <a href="../leaf/ASSET-LEDGER.json">artwork, campaign and audio ledger</a></li>
+</ul>
+<p>The pristine Leaf browser adapter is at <a href="../leaf/runtime.js">runtime.js</a>. Its build archive includes the editable compatibility code and the build command. Use the pinned Emscripten 4.0.23 SDK, extract Debian source into the path specified by the included Leaf script, and use the exact Apache-licensed LeafFont.ttf from the local <a download href="../leaf/game.zip">runtime asset archive</a> for packaging. The Playgarden wrapper is built separately; the WebAssembly engine and game data are served unmodified from the frozen Leaf package.</p>
+</html>

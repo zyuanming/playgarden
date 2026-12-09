@@ -1,0 +1,82 @@
+{
+  "runtime.js": {
+    "bytes": 54377,
+    "sha256": "6e7e5e4173420e162117d48c24a38f7faf934c8ddd80550509b224d4d7dd42ca"
+  },
+  "hex-a-hop.js": {
+    "bytes": 176545,
+    "sha256": "9e09e90367acc342b5f9bc654e9d564d305e3dbdf0416243bd32fc517b8e915b"
+  },
+  "hex-a-hop.wasm": {
+    "bytes": 411417,
+    "sha256": "19f501bcaaf9eb930369c13c6313f361ef4f3930444482d75e07ee868dd2b477"
+  },
+  "game.zip": {
+    "bytes": 9393599,
+    "sha256": "7ddf176959b076b50b0766a1694bad0645fff345bf18e5654195d76edd9ed33e"
+  },
+  "package.json": {
+    "bytes": 530,
+    "sha256": "96a4f9147dda889c9749d8798c7726c6dc969fe959ff651994112f35f9cfc3e7"
+  },
+  "ASSET-LEDGER.json": {
+    "bytes": 4954,
+    "sha256": "c87335b62935d2836b1c5f23ae4fc706cc1a2f8d76e242139f0c546e5a79045d"
+  },
+  "COPYING": {
+    "bytes": 14919,
+    "sha256": "121abea49920070c8dd52aefb7436c8fc756ce0f9346097aa0ea82be78b69722"
+  },
+  "AUTHORS": {
+    "bytes": 45,
+    "sha256": "5148940779bc5315b6f6f6d965592e62dd78c166adca38dcb655ee15d629e595"
+  },
+  "README": {
+    "bytes": 504,
+    "sha256": "e1448fc724b70c00fb45e400a1f22faafffd82ca290abe0dfaf42b51ab9689ab"
+  },
+  "THIRD-PARTY.txt": {
+    "bytes": 5093,
+    "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86"
+  },
+  "NOTICE.txt": {
+    "bytes": 1969,
+    "sha256": "6f9bab1b7298525a12d70397d8d50a33283edb5a6a24e881988292b1bc6ac016"
+  },
+  "GPL-3.txt": {
+    "bytes": 35149,
+    "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+  },
+  "ASSET-LICENSES.txt": {
+    "bytes": 48812,
+    "sha256": "5973246679b7fa054bec45b647332ebb1af425303155a54d79b4690d436e95b8"
+  },
+  "FONT-LICENSE.txt": {
+    "bytes": 10847,
+    "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+  },
+  "source/manifest.json": {
+    "bytes": 1511,
+    "sha256": "4827e76277823d4a9a2136dc4dcd4cbb1d203c777bd142eb95ae6bb1e0a0b021"
+  },
+  "source/leaf-browser-integration.tar.gz": {
+    "bytes": 53881,
+    "sha256": "c757ca8951919ef1f9a9e83793e547dac54b92652d277f55ed2d88754431901a"
+  },
+  "source/hex-a-hop-original.tar.xz.part01": {
+    "bytes": 20971520,
+    "sha256": "7930a29aad0e2dfcdcb1da68c868e3ccb5b829690d5a02fc7bcdbf8b9a7a2121"
+  },
+  "source/hex-a-hop-original.tar.xz.part02": {
+    "bytes": 13164948,
+    "sha256": "4a89e7f054cb7c26958344d52e1e5a7eda1ffb89899642be599fea44d32278c4"
+  },
+  "source/debian-packaging.tar.xz": {
+    "bytes": 119904,
+    "sha256": "fb3634491a8bfcc8cd1ee10252c525b8b6e0b0b9412affdacfd756145edbaa39"
+  },
+  "source/emscripten-4.0.23-sources.tar.gz": {
+    "bytes": 6735039,
+    "sha256": "db527b213c436f8eba043f60bfd55054b8667f1fe84352d72eb8339422604fbc"
+  }
+}

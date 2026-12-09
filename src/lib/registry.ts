@@ -3928,5 +3928,31 @@ component: lazy(() => import("../games/Descensus2"))
     },
     component: lazy(() => import("../games/CrayonContraptions")),
   },
+  {
+    id: "hex-a-hop",
+    title: "Hex-a-Hop",
+    subtitle: "踩碎所有绿格，再跳到安全地面。原版地图逐步开放 100 道六角格谜题。",
+    category: "空间想象",
+    difficulty: "中级",
+    tone: "green",
+    levelCount: 0,
+    campaign: true,
+    campaignCaption: "原版地图 · 100 道谜题",
+    freePlayCaption: "原版地图与存档",
+    allowUndo: true,
+    artwork: { url: "./hex-a-hop/card.svg", position: "center", size: "cover" },
+    source: {
+      kind: "adapted",
+      license: "GPL-3.0-or-later",
+      author: "Tom Beaumont and contributors · Leaf Arcade browser port",
+      workTitle: "Hex-a-Hop 1.1.0",
+      url: "https://hexahop.sourceforge.net/",
+      commit: "7c53916830db8f15fff87b4873acb83693d63b66e74cb36bcd39507bce1d56c0",
+      notice: "./hex-a-hop/NOTICE.txt",
+      notes: "保留原版 100 道谜题、地图解锁、画面及 Debian 版音频。使用 Leaf 网页渲染与字体适配；不重排关卡。",
+    },
+    component: lazy(() => import("../games/HexAHop")),
+  },
+
 ];
 export const findGame = (id: string) => games.find((game) => game.id === id);
