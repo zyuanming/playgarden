@@ -223,6 +223,7 @@ export const GAME_IDS = [
   "threshold-console",
   "domino-archive",
   "big2small",
+  "ucity",
 ] as const;
 export type GameId = (typeof GAME_IDS)[number];
 export type Category =

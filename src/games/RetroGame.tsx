@@ -2,11 +2,12 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import type { GameProps } from "../lib/types";
 import {
-  big2smallFiles,
-  loadBig2Small,
+  cartridgeDetails,
+  loadCartridge,
+  type CartridgeId,
   type RetroButton,
 } from "./retroCartridge";
-import "./big2Small.css";
+import "./retroGame.css";
 const labels: Record<RetroButton, [string, string]> = {
   up: ["↑", "上"],
   down: ["↓", "下"],
@@ -28,10 +29,17 @@ const keys: Partial<Record<string, RetroButton>> = {
   ShiftRight: "select",
 };
 
-export default function Big2Small({ paused, muted }: GameProps) {
+export default function Big2Small(props: GameProps) {
+  return <RetroGame {...props} id="big2small" />;
+}
+export function UCity(props: GameProps) {
+  return <RetroGame {...props} id="ucity" />;
+}
+function RetroGame({ paused, muted, id }: GameProps & { id: CartridgeId }) {
+  const cart = cartridgeDetails(id);
   const canvas = useRef<HTMLCanvasElement>(null);
   const root = useRef<HTMLElement>(null);
-  const session = useRef<Awaited<ReturnType<typeof loadBig2Small>> | null>(
+  const session = useRef<Awaited<ReturnType<typeof loadCartridge>> | null>(
     null,
   );
   const startup = useRef<AbortController | null>(null);
@@ -124,7 +132,8 @@ export default function Big2Small({ paused, muted }: GameProps) {
     }
     if (!state.current.muted) void audio.current?.resume().catch(() => {});
     try {
-      const player = await loadBig2Small(
+      const player = await loadCartridge(
+        id,
         canvas.current!,
         audio.current,
         attempt.signal,
@@ -142,7 +151,7 @@ export default function Big2Small({ paused, muted }: GameProps) {
     } catch (error) {
       if (!attempt.signal.aborted) {
         setPhase("error");
-        console.warn("Big2Small startup:", error);
+        console.warn(`${cart.title} startup:`, error);
       }
     } finally {
       if (startup.current === attempt) startup.current = null;
@@ -198,7 +207,7 @@ export default function Big2Small({ paused, muted }: GameProps) {
     <section
       className="retro-player"
       ref={root}
-      aria-label="Big2Small 原版 Game Boy Color 播放器"
+      aria-label={`${cart.title} 原版 Game Boy Color 播放器`}
     >
       <div className="retro-bezel">
         <canvas
@@ -206,13 +215,13 @@ export default function Big2Small({ paused, muted }: GameProps) {
           width={160}
           height={144}
           tabIndex={phase === "running" ? 0 : -1}
-          aria-label="Big2Small 游戏画面"
+          aria-label={`${cart.title} 游戏画面`}
           onClick={() => session.current?.resumeAudio()}
         />
         {phase !== "running" && (
           <div className="retro-boot">
             <span className="retro-kicker">PLAYGARDEN · 原版卡带</span>
-            <strong>Big2Small</strong>
+            <strong>{cart.title}</strong>
             {phase === "loading" ? (
               <p role="status">正在读取原版卡带…</p>
             ) : (
@@ -243,19 +252,18 @@ export default function Big2Small({ paused, muted }: GameProps) {
       <p className="retro-key-guide">
         方向键移动 · Z = A · X = B · Enter = Start · 右 Shift = Select
       </p>
+      {cart.guide && <p className="retro-credit">{cart.guide}</p>}
       {warning && (
         <p className="retro-warning" role="alert">
           {warning}
         </p>
       )}
       <p className="retro-credit">
-        Matthew D. Steele · 原版 v1.0.0 ·{" "}
-        <a href={new URL("big2small-v1.0.0.tar.gz", big2smallFiles).href}>
-          下载游戏源码
-        </a>
+        {cart.author} · 原版 {cart.version} ·{" "}
+        <a href={new URL(cart.source, cart.folder).href}>下载游戏源码</a>
         {" · "}
         <a
-          href={new URL("NOTICE.txt", big2smallFiles).href}
+          href={new URL("NOTICE.txt", cart.folder).href}
           target="_blank"
           rel="noreferrer"
         >

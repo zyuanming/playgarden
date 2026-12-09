@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-label="µCity original Game Boy Color edition">
+  <rect width="480" height="300" fill="#172b36"/>
+  <path d="M0 182h60v-34h52v-40h68v70h55v-46h56v-45h64v60h55v-35h70v188H0z" fill="#2f5d60"/>
+  <path d="M0 234h115v-37h85v-18h90v-21h81v54h109v88H0z" fill="#377870"/>
+  <path d="M0 258h480M74 300l66-72M338 228l91 72" stroke="#a1ba96" stroke-width="8"/>
+  <path d="M0 258h480M74 300l66-72M338 228l91 72" stroke="#315260" stroke-width="3" stroke-dasharray="10 12"/>
+  <text x="41" y="91" fill="#e8f1dc" font-family="system-ui,sans-serif" font-size="61" font-weight="800">µCity</text>
+  <text x="43" y="122" fill="#b8e1bf" font-family="system-ui,sans-serif" font-size="14" font-weight="700" letter-spacing="1.4">ORIGINAL GAME BOY COLOR EDITION</text>
+</svg>

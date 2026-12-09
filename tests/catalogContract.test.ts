@@ -226,6 +226,7 @@ const packs = {
   "gray-dial-inspector": grayBoards,
   "threshold-console": thresholdBoards,
   "domino-archive": dominoArchiveLevels,
+  ucity: [], // sandbox cartridge with no Playgarden-selectable boards
   "big2small": [], // Original world map; no Playgarden-selectable boards.
   "recursive-orchard": treeLevels,
   "angle-ring": angleLevels,
@@ -441,7 +442,7 @@ describe("Scalable catalog contract", () => {
               ? "MPL-2.0"
               : game.id === "evolution-of-trust"
               ? "CC0-1.0"
-              : (game.id === "hextris" || game.id === "big2small")
+              : (game.id === "hextris" || game.id === "big2small" || game.id === "ucity")
               ? "GPL-3.0-or-later"
               : "MIT",
       );

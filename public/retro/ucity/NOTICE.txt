@@ -1,0 +1,18 @@
+µCity v1.3 — Game Boy Color
+Copyright (c) 2017–2019 Antonio Niño Díaz (AntonioND/SkyLyrac).
+Unmodified preferred ucity.gbc release; the four-slot variant is not shipped.
+Upstream: https://codeberg.org/SkyLyrac/ucity/releases/tag/v1.3
+Exact release: https://github.com/AntonioND/ucity/releases/tag/v1.3
+Source commit d1880a2a112d7c26f16c0fc06a15b6c32fdc9137
+Corresponding source: ucity-v1.3-source.tar.gz (beside this notice).
+The archive contains unchanged build files, data, art/music editing assets,
+and conversion source. Optional proprietary GBMB/GBTD Windows editor packages
+are omitted; they are not required to build the ROM with RGBDS.
+Code: GNU GPL version 3 or later where marked; full text in COPYING.txt.
+Media: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/),
+credited to Antonio Niño Díaz per the tagged readme. No media was edited.
+GBT Player 3.0.5: BSD-2-Clause; see GBT-PLAYER-LICENSE.txt.
+Original in-game credits and source notices remain intact. No BIOS is shipped.
+
+The separate Playgarden player and catalog art are original GPL-3.0-only work.
+The browser emulator is MIT-licensed binjgb (../binjgb/LICENSE.txt).

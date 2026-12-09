@@ -982,7 +982,21 @@
         "public/retro/binjgb/source.tar.gz (binjgb Makefile, CMakeLists and browser exports)",
         "scripts/big2small/verify-sources.py"
       ],
-      "scope": "Pinned WASM core and loader only at runtime; no sample ROM, upstream demo UI or BIOS. New browser player (GPL-3.0-only): src/games/retroCartridge.ts, Big2Small.tsx and big2Small.css."
+      "scope": "Pinned WASM core and loader only at runtime; no sample ROM, upstream demo UI or BIOS. New browser player (GPL-3.0-only): src/games/retroCartridge.ts, RetroGame.tsx and retroGame.css."
+    },
+    {
+      "name": "µCity (unmodified original Game Boy Color cartridge)",
+      "version": "d1880a2a112d7c26f16c0fc06a15b6c32fdc9137",
+      "license": "GPL-3.0-or-later where marked; CC BY-SA 4.0 media; GBT Player BSD-2-Clause",
+      "source": "https://github.com/AntonioND/ucity/tree/d1880a2a112d7c26f16c0fc06a15b6c32fdc9137",
+      "preferredSource": [
+        "public/retro/ucity/ucity-v1.3-source.tar.gz"
+      ],
+      "buildSources": [
+        "public/retro/ucity/ucity-v1.3-source.tar.gz (original Makefile, RGBDS inputs, editable media and conversion tools)",
+        "scripts/ucity/verify-sources.py"
+      ],
+      "scope": "Preferred v1.3 author ROM only; original sandbox simulation, maps, music and in-game saves. Separate cartridge storage from Big2Small. No numbered Playgarden levels or Windows editor binaries."
     }
   ]
 }

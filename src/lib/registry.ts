@@ -3824,7 +3824,33 @@ component: lazy(() => import("../games/Descensus2"))
       notice: "./retro/big2small/NOTICE.txt",
       notes: "卡带字节未改动。原版画面、音乐、地图和存档槽不变；网页只提供播放器和操控。"
     },
-    component: lazy(() => import("../games/Big2Small")),
+    component: lazy(() => import("../games/RetroGame")),
+  },
+  {
+    id: "ucity",
+    title: "µCity",
+    subtitle: "划住宅、商业和工业区，铺路供电，让居民和企业在自己的城市长起来。",
+    category: "科学实验",
+    difficulty: "中级",
+    tone: "green",
+    levelCount: 0,
+    campaign: true,
+    campaignCaption: "Game Boy Color 原版 · 城市沙盒",
+    freePlayCaption: "原版 v1.3",
+    allowUndo: false,
+    artwork: { url: "./retro/ucity/card.svg", position: "center", size: "cover" },
+    source: {
+      kind: "adapted",
+      unmodifiedCartridge: true,
+      license: "GPL-3.0-or-later",
+      author: "Antonio Niño Díaz",
+      workTitle: "µCity",
+      url: "https://codeberg.org/SkyLyrac/ucity/releases/tag/v1.3",
+      commit: "d1880a2a112d7c26f16c0fc06a15b6c32fdc9137",
+      notice: "./retro/ucity/NOTICE.txt",
+      notes: "使用作者的原版完整卡带；原画、音乐和城市模拟不变。网页保留其存档流程，使用独立的浏览器存档。"
+    },
+    component: lazy(() => import("../games/RetroGame").then(({ UCity }) => ({ default: UCity }))),
   },
 ];
 export const findGame = (id: string) => games.find((game) => game.id === id);

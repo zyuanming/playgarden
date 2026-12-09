@@ -3037,3 +3037,13 @@ The separate binjgb binary/loader is Ben Smith's MIT-licensed emulator,
 pinned at 666cb0c8cd52b9a34fcea8f4b3ff00f26dcba447. Full license and source
 for the browser core are in `public/retro/binjgb/LICENSE.txt` and
 `public/retro/binjgb/source.tar.gz`. The game loads no other ROM or BIOS.
+
+## µCity original Game Boy Color release
+
+µCity v1.3 is Antonio Niño Díaz's unmodified preferred cartridge at
+https://codeberg.org/SkyLyrac/ucity/releases/tag/v1.3 , corresponding to
+source commit d1880a2a112d7c26f16c0fc06a15b6c32fdc9137.
+GPL-3.0-or-later code where marked; CC BY-SA 4.0 media; BSD-2-Clause GBT
+Player. The source archive, GPL text, GBT Player notice, and credits are
+published beside the cartridge in `public/retro/ucity/`. Optional Windows
+editor binaries, sample ROMs, and the alternate save format are excluded.

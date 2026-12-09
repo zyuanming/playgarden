@@ -42,7 +42,34 @@ type Factory = (options: {
   locateFile: (name: string) => string;
 }) => Promise<Binjgb>;
 const retro = new URL("./retro/", document.baseURI);
-export const big2smallFiles = new URL("big2small/", retro);
+const cartridges = {
+  big2small: {
+    title: "Big2Small",
+    author: "Matthew D. Steele",
+    version: "v1.0.0",
+    filename: "big2small.gb",
+    source: "big2small-v1.0.0.tar.gz",
+    bytes: 65536,
+    ramCode: 2,
+    saveFormat: "v1",
+    guide: "",
+  },
+  ucity: {
+    title: "µCity",
+    author: "Antonio Niño Díaz",
+    version: "v1.3",
+    filename: "ucity.gbc",
+    source: "ucity-v1.3-source.tar.gz",
+    bytes: 131072,
+    ramCode: 4,
+    saveFormat: "v1-full",
+    guide: "SELECT 建造 · 按住 B + 方向键移动镜头 · START 保存城市",
+  },
+} as const;
+export type CartridgeId = keyof typeof cartridges;
+export function cartridgeDetails(id: CartridgeId) {
+  return { ...cartridges[id], folder: new URL(`${id}/`, retro) };
+}
 let factory: Promise<Factory> | undefined;
 
 function coreFactory() {
@@ -70,7 +97,9 @@ function coreFactory() {
 }
 
 const AUDIO_FRAMES = 2048;
-const KEY = "playgarden:retro:sram:big2small:v1";
+const hex = Array.from({ length: 256 }, (_, i) =>
+  i.toString(16).padStart(2, "0"),
+);
 const BUFFER_SIZE = 160 * 144 * 4;
 type Session = {
   press: (button: RetroButton) => void;
@@ -83,15 +112,18 @@ type Session = {
   dispose: () => void;
 };
 
-export async function loadBig2Small(
+export async function loadCartridge(
+  id: CartridgeId,
   canvas: HTMLCanvasElement,
   audio: AudioContext | undefined,
   signal: AbortSignal,
   onSaveWarning: (text: string) => void,
 ): Promise<Session> {
+  const cart = cartridgeDetails(id);
+  const saveKey = `playgarden:retro:sram:${id}:${cart.saveFormat}`;
   const [load, response] = await Promise.all([
     coreFactory(),
-    fetch(new URL("big2small.gb", big2smallFiles), { signal }),
+    fetch(new URL(cart.filename, cart.folder), { signal }),
   ]);
   if (!response.ok) throw new Error("cartridge unavailable");
   const [m, rom] = await Promise.all([
@@ -100,7 +132,11 @@ export async function loadBig2Small(
   ]);
   if (signal.aborted) throw new DOMException("Cancelled", "AbortError");
   const surface = canvas.getContext("2d", { alpha: false });
-  if (rom.byteLength !== 65536 || !surface)
+  if (
+    rom.byteLength !== cart.bytes ||
+    new Uint8Array(rom)[0x149] !== cart.ramCode ||
+    !surface
+  )
     throw new Error("invalid cartridge or canvas");
   const image = surface.createImageData(160, 144);
   const mem = (ptr: number, size: number) =>
@@ -137,7 +173,7 @@ export async function loadBig2Small(
     onSaveWarning(message);
   };
   try {
-    observed = localStorage.getItem(KEY);
+    observed = localStorage.getItem(saveKey);
     if (observed !== null) {
       if (observed.length !== sramSize * 2 || !/^[\da-f]+$/.test(observed)) {
         blocked = true;
@@ -157,16 +193,14 @@ export async function loadBig2Small(
     if (m._emulator_was_ext_ram_updated(e)) dirty = true;
     if (!dirty || blocked) return;
     try {
-      if (localStorage.getItem(KEY) !== observed) {
+      if (localStorage.getItem(saveKey) !== observed) {
         blocked = true;
         warn("另一个页面已更新存档。此页不会覆盖它，请重新打开游戏。");
         return;
       }
       m._emulator_write_ext_ram(e, file);
-      const serialized = Array.from(sram(), (n) =>
-        n.toString(16).padStart(2, "0"),
-      ).join("");
-      localStorage.setItem(KEY, serialized);
+      const serialized = Array.from(sram(), (n) => hex[n]).join("");
+      localStorage.setItem(saveKey, serialized);
       observed = serialized;
       dirty = false;
       warn("");

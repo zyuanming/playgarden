@@ -3038,6 +3038,16 @@ pinned at 666cb0c8cd52b9a34fcea8f4b3ff00f26dcba447. Full license and source
 for the browser core are in `public/retro/binjgb/LICENSE.txt` and
 `public/retro/binjgb/source.tar.gz`. The game loads no other ROM or BIOS.
 
+## µCity original Game Boy Color release
+
+µCity v1.3 is Antonio Niño Díaz's unmodified preferred cartridge at
+https://codeberg.org/SkyLyrac/ucity/releases/tag/v1.3 , corresponding to
+source commit d1880a2a112d7c26f16c0fc06a15b6c32fdc9137.
+GPL-3.0-or-later code where marked; CC BY-SA 4.0 media; BSD-2-Clause GBT
+Player. The source archive, GPL text, GBT Player notice, and credits are
+published beside the cartridge in `public/retro/ucity/`. Optional Windows
+editor binaries, sample ROMs, and the alternate save format are excluded.
+
 ## Complete bundled runtime dependency notices
 
 ### react 19.3.0 (MIT)
@@ -5575,5 +5585,11 @@ binjgb browser emulator 666cb0c8cd52b9a34fcea8f4b3ff00f26dcba447 (MIT)
 https://github.com/binji/binjgb/tree/666cb0c8cd52b9a34fcea8f4b3ff00f26dcba447
 Preferred editable source: public/retro/binjgb/source.tar.gz
 Build sources: public/retro/binjgb/source.tar.gz (binjgb Makefile, CMakeLists and browser exports), scripts/big2small/verify-sources.py
-Pinned WASM core and loader only at runtime; no sample ROM, upstream demo UI or BIOS. New browser player (GPL-3.0-only): src/games/retroCartridge.ts, Big2Small.tsx and big2Small.css.
+Pinned WASM core and loader only at runtime; no sample ROM, upstream demo UI or BIOS. New browser player (GPL-3.0-only): src/games/retroCartridge.ts, RetroGame.tsx and retroGame.css.
+
+µCity (unmodified original Game Boy Color cartridge) d1880a2a112d7c26f16c0fc06a15b6c32fdc9137 (GPL-3.0-or-later where marked; CC BY-SA 4.0 media; GBT Player BSD-2-Clause)
+https://github.com/AntonioND/ucity/tree/d1880a2a112d7c26f16c0fc06a15b6c32fdc9137
+Preferred editable source: public/retro/ucity/ucity-v1.3-source.tar.gz
+Build sources: public/retro/ucity/ucity-v1.3-source.tar.gz (original Makefile, RGBDS inputs, editable media and conversion tools), scripts/ucity/verify-sources.py
+Preferred v1.3 author ROM only; original sandbox simulation, maps, music and in-game saves. Separate cartridge storage from Big2Small. No numbered Playgarden levels or Windows editor binaries.
 
