@@ -3068,3 +3068,14 @@ tiles and sprites, license, and the upstream permission note are
 available in `public/retro/libbet/`. No other platform binary or BIOS
 is redistributed. Playgarden only supplies its separate browser player
 and catalog.
+
+## Crayon Contraptions original 100-level campaign
+
+Winchxyz's original MIT game is pinned at
+https://github.com/winchxyz/crayon-contraptions/tree/4cc6e61bf939821fa73bf692767345d473fa5578 .
+All 100 levels, all ten worlds, Planck.js 1.4.2 (MIT), the original
+drawing code and synthesized sounds are preserved. Cabin Sketch and
+Patrick Hand use exact locally bundled Google Fonts WOFF2 subsets under
+the SIL Open Font License 1.1. See `public/crayon-contraptions/` for each
+full notice and the source archive. The separate Playgarden host only
+connects selection, progress, pause and audio, without changing puzzles.

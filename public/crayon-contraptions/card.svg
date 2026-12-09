@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-label="Crayon Contraptions">
+  <rect width="480" height="300" fill="#b88955"/>
+  <path d="M24 23l437 6-5 248-437-7z" fill="#fff9e5"/>
+  <path d="M26 172l432 4M25 222l432 4" stroke="#c7d9d8" stroke-width="2" opacity=".8"/>
+  <text x="46" y="86" font-size="54" font-weight="900" font-family="system-ui,sans-serif" fill="#ad3f36">Crayon</text>
+  <text x="48" y="130" font-size="38" font-weight="800" font-family="system-ui,sans-serif" fill="#2e4c75">Contraptions</text>
+  <path d="M71 189q89-1 153 26t142 14m-299-37q93-3 156 27t144 12" fill="none" stroke="#2e6bd6" stroke-linecap="round" stroke-width="5"/>
+  <circle cx="104" cy="168" r="17" fill="#eabe48" stroke="#654b2b" stroke-width="4"/>
+  <path d="M349 236l16 29 46-1 15-35m-67 15l56 0m-43-6l4 24m16-24l-4 23m17-23l-5 22" fill="none" stroke="#8d574c" stroke-width="3" stroke-linecap="round"/>
+  <text x="49" y="250" font-size="13" font-weight="700" font-family="system-ui,sans-serif" fill="#6e4b32" letter-spacing="1.9">100 ORIGINAL PUZZLES</text>
+</svg>

@@ -3069,6 +3069,17 @@ available in `public/retro/libbet/`. No other platform binary or BIOS
 is redistributed. Playgarden only supplies its separate browser player
 and catalog.
 
+## Crayon Contraptions original 100-level campaign
+
+Winchxyz's original MIT game is pinned at
+https://github.com/winchxyz/crayon-contraptions/tree/4cc6e61bf939821fa73bf692767345d473fa5578 .
+All 100 levels, all ten worlds, Planck.js 1.4.2 (MIT), the original
+drawing code and synthesized sounds are preserved. Cabin Sketch and
+Patrick Hand use exact locally bundled Google Fonts WOFF2 subsets under
+the SIL Open Font License 1.1. See `public/crayon-contraptions/` for each
+full notice and the source archive. The separate Playgarden host only
+connects selection, progress, pause and audio, without changing puzzles.
+
 ## Complete bundled runtime dependency notices
 
 ### react 19.3.0 (MIT)
@@ -5625,4 +5636,10 @@ https://github.com/pinobatch/libbet/tree/46a765a2c01701bffb8c0b7dd6e4be3a6b19309
 Preferred editable source: public/retro/libbet/libbet-v0.08-source.tar.gz
 Build sources: public/retro/libbet/libbet-v0.08-source.tar.gz (Makefile, RGBDS inputs, editable sprite data and conversion tools), scripts/libbet/verify-sources.py
 Unmodified v0.08 author ROM. Six generated floors, including the 2×2 tutorial, native demo and original audio. No battery RAM, third-party BIOS, other Magic Floor ROMs or Playgarden-numbered boards.
+
+Crayon Contraptions 4cc6e61bf939821fa73bf692767345d473fa5578 (MIT game and Planck.js 1.4.2; OFL-1.1 Cabin Sketch and Patrick Hand; GPL-3.0-only host)
+https://github.com/winchxyz/crayon-contraptions/tree/4cc6e61bf939821fa73bf692767345d473fa5578
+Preferred editable source: vendor/crayon-contraptions/ (pinned upstream, font archives and origins), src/games/CrayonContraptions.tsx, scripts/crayon-contraptions/
+Build sources: scripts/crayon-contraptions/assemble.py, public/crayon-contraptions/source.tar.gz (complete module rebuild inputs)
+100 original numbered boards in original order, identical simulation, drawing and board bytes, original renderer and captions. Local Planck and same WOFF2 font faces plus all notices. Only host navigation, pause, audio, persistence and runtime seams are changed.
 

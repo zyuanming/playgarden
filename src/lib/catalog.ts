@@ -226,6 +226,7 @@ export const GAME_IDS = [
   "ucity",
   "bit-bang",
   "libbet",
+  "crayon-contraptions",
 ] as const;
 export type GameId = (typeof GAME_IDS)[number];
 export type Category =

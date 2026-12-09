@@ -1025,6 +1025,22 @@
         "scripts/libbet/verify-sources.py"
       ],
       "scope": "Unmodified v0.08 author ROM. Six generated floors, including the 2×2 tutorial, native demo and original audio. No battery RAM, third-party BIOS, other Magic Floor ROMs or Playgarden-numbered boards."
+    },
+    {
+      "name": "Crayon Contraptions",
+      "version": "4cc6e61bf939821fa73bf692767345d473fa5578",
+      "license": "MIT game and Planck.js 1.4.2; OFL-1.1 Cabin Sketch and Patrick Hand; GPL-3.0-only host",
+      "source": "https://github.com/winchxyz/crayon-contraptions/tree/4cc6e61bf939821fa73bf692767345d473fa5578",
+      "preferredSource": [
+        "vendor/crayon-contraptions/ (pinned upstream, font archives and origins)",
+        "src/games/CrayonContraptions.tsx",
+        "scripts/crayon-contraptions/"
+      ],
+      "buildSources": [
+        "scripts/crayon-contraptions/assemble.py",
+        "public/crayon-contraptions/source.tar.gz (complete module rebuild inputs)"
+      ],
+      "scope": "100 original numbered boards in original order, identical simulation, drawing and board bytes, original renderer and captions. Local Planck and same WOFF2 font faces plus all notices. Only host navigation, pause, audio, persistence and runtime seams are changed."
     }
   ]
 }

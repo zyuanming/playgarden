@@ -1,0 +1,54 @@
+{
+  "fontLicenseCommit": "1179807583d55291a13604e30b6affd988d08bb4",
+  "fonts": {
+    "bytes": 276557,
+    "parts": [
+      [
+        "fonts.tar.gz.part-00",
+        "7beb70172c65a59f6fdd8e5c31bb68ee050642bb99aca75c5db78a169f621dfe"
+      ],
+      [
+        "fonts.tar.gz.part-01",
+        "9f0e59764b51f4320e05d231300135e4ecd1ea5b69222047cf1ddaa3ebb89637"
+      ],
+      [
+        "fonts.tar.gz.part-02",
+        "25651f71d6eb17386bdacc6e23cab9902a042a8bf3563dfe90d3dd48c99d5f72"
+      ],
+      [
+        "fonts.tar.gz.part-03",
+        "8ccb3e7b132b35d72ef18314301ae5c8a107ebc01c9bbc096bb222d65f8f673f"
+      ]
+    ],
+    "sha256": "3e8159354155a0af113ab0451f5039ad7f823b096cca95606760ff89dcb698c3"
+  },
+  "pinnedCommit": "4cc6e61bf939821fa73bf692767345d473fa5578",
+  "unchanged": {
+    "index.html": "691b8cdd4dfbd6c08c0ebdb80032d7a16a96044440a1fa54cb97e0df633ca1e4",
+    "js/app.js": "b06af68ac0289132c9dbfa59f159bc663d28923bd90a3ecef7e2970509eaf0b7",
+    "js/audio.js": "fce879e78ca808ca4ef328a2a4154c6e536356342a6d39c13357cd407b65d457",
+    "js/crayon.js": "491f98907cf03555b3327eb739f8c4e74b6e26f68c51a9426ca32290bbc28b91",
+    "js/draw.js": "927ff18fe9c0bec67cf35b49c5075b39bfcdfa823ee85e436e9998d82feac0e9",
+    "js/levels.js": "51af7367c9a3a6d46a2a7747932360521e64c9676c887aefbc7dc8945b3e5f9a",
+    "js/sim.js": "3592a04d033d984196b250244fc700970db1bce4f1e52a8c96d518b651993e4b",
+    "vendor/planck-1.4.2.js": "a658235961119ed6849ff97392642d1e0e9b038241aa1dbc01c6ad08b0280ce9"
+  },
+  "upstream": {
+    "bytes": 174678,
+    "parts": [
+      [
+        "upstream.tar.gz.part-00",
+        "9cfa4637be2dfdd2de624414f5555e3a5e2873efa3c46237b44eb2b621fcbfca"
+      ],
+      [
+        "upstream.tar.gz.part-01",
+        "ccc20c77629461235595e11058368eb2a45f5ad11d640b87f7fdda22026a3951"
+      ],
+      [
+        "upstream.tar.gz.part-02",
+        "d7153c2490ead177f2055a0e87c1c72a26f0b27d06b9bdba5ce0406197876935"
+      ]
+    ],
+    "sha256": "34a9ef15dc0aac0341ba76a146eef4f3d26656b6f3b13fccdbef413af7648469"
+  }
+}

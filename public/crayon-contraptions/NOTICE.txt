@@ -1,0 +1,18 @@
+Crayon Contraptions — original 100-level campaign
+Copyright (c) 2026 winchxyz. MIT; see LICENSE.txt.
+Upstream: https://github.com/winchxyz/crayon-contraptions/tree/4cc6e61bf939821fa73bf692767345d473fa5578
+Planck.js 1.4.2, MIT, Erin Catto and Ali Shakiba; original vendor bytes and full notice (PLANCK-LICENSE.txt).
+Cabin Sketch and Patrick Hand: the creator's original Google Fonts families.
+The CDN WOFF2 files are packaged as-is under the SIL Open Font License 1.1.
+Notices: cabinsketch-OFL.txt, patrickhand-OFL.txt (google/fonts 1179807583d55291a13604e30b6affd988d08bb4).
+Locally bundled fonts and engine make no third-party requests at runtime.
+
+Playgarden integration (GPL-3.0-only): isolate the game in a script-only frame,
+read the Playgarden level selection, route completion and saved drawings,
+pause on host request, control master audio, and remove development-only
+debug/hot-reload/recording hooks. Original drawing, physics, boards, hints,
+world menus, illustrations, synthesized sound, live rules and scoring remain.
+The catalog illustration is a separate Playgarden drawing. The downloadable
+source includes the frozen upstream tree (runtime and board-building tools),
+the exact offline font files and the host integration. To replay upstream
+source separately, unpack vendor/crayon-contraptions/upstream.tar.gz and see its README.

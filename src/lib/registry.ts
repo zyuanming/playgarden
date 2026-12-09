@@ -1,3 +1,4 @@
+import { CRAYON_LEVEL_IDS } from "../games/crayonLevelIds";
 import { SLANT_LEVEL_COUNT } from "../games/slantCampaign";
 import { LIGHTS_OUT_LEVEL_COUNT } from "../games/lightsOutCampaign";
 import { sequenceSymmetryArtwork } from "./catalog";
@@ -3903,6 +3904,29 @@ component: lazy(() => import("../games/Descensus2"))
       notes: "使用作者发布的原版 Game Boy 卡带，游戏画面、音效、玩法和六层地板没有改动。标题画面可看演示；卡带不存档。",
     },
     component: lazy(() => import("../games/RetroGame").then(({ Libbet }) => ({ default: Libbet }))),
+  },
+  {
+    id: "crayon-contraptions",
+    resumeKey: "playgarden.crayon-contraptions.v1",
+    title: "Crayon Contraptions",
+    subtitle: "在纸上画斜坡、磁铁或加速线，让画出来的机关一环扣一环。",
+    category: "科学实验",
+    difficulty: "中级",
+    tone: "orange",
+    levelCount: CRAYON_LEVEL_IDS.length,
+    allowUndo: true,
+    artwork: { url: "./crayon-contraptions/card.svg", position: "center", size: "cover" },
+    source: {
+      kind: "adapted",
+      license: "MIT",
+      author: "winchxyz",
+      workTitle: "Crayon Contraptions",
+      url: "https://github.com/winchxyz/crayon-contraptions",
+      commit: "4cc6e61bf939821fa73bf692767345d473fa5578",
+      notice: "./crayon-contraptions/NOTICE.txt",
+      notes: "按原顺序保留十个世界的 100 关、画面、音效和七种蜡笔；网页只接入选择关卡、暂停和存档。",
+    },
+    component: lazy(() => import("../games/CrayonContraptions")),
   },
 ];
 export const findGame = (id: string) => games.find((game) => game.id === id);

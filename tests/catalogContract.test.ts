@@ -1,3 +1,4 @@
+import { CRAYON_LEVEL_IDS } from "../src/games/crayonLevelIds";
 import domineeringLevels from '../src/games/domineeringLevels.json' with {type:'json'};
 import elevatorSagaLevels from '../src/games/elevatorSagaLevels.json' with {type:'json'};
 import gridGardenLevels from '../src/games/gridGardenLevels.json' with {type:'json'};
@@ -226,6 +227,7 @@ const packs = {
   "gray-dial-inspector": grayBoards,
   "threshold-console": thresholdBoards,
   "domino-archive": dominoArchiveLevels,
+  "crayon-contraptions": CRAYON_LEVEL_IDS,
   libbet: [], // Original randomized floors, not Playgarden-numbered boards.
   "bit-bang": [], // Original cartridge campaign, no Playgarden-selectable boards.
   ucity: [], // sandbox cartridge with no Playgarden-selectable boards

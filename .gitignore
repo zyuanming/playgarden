@@ -32,3 +32,11 @@ vendor/sql-mystery-original/sqlite/sqlite-src-3540000.zip
 /public/games/onoff/runtime.js.map
 /public/games/onoff/source.tar.gz
 /onoff-build-identity.json
+
+# Crayon original assets are materialized from hash-pinned local archives.
+/public/crayon-contraptions/runtime/
+/public/crayon-contraptions/source.tar.gz
+/public/crayon-contraptions/LICENSE.txt
+/public/crayon-contraptions/PLANCK-LICENSE.txt
+/public/crayon-contraptions/cabinsketch-OFL.txt
+/public/crayon-contraptions/patrickhand-OFL.txt
