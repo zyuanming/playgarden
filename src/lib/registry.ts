@@ -3800,5 +3800,31 @@ component: lazy(() => import("../games/Descensus2"))
     source: original,
     component: lazy(() => import("../games/DominoArchive")),
   },
+  {
+    id: "big2small",
+    title: "Big2Small",
+    subtitle: "大象、山羊和老鼠各有本领。用它们的体型和能力，找到各自的食物。",
+    category: "逻辑思维",
+    difficulty: "中级",
+    tone: "green",
+    levelCount: 0,
+    campaign: true,
+    campaignCaption: "Game Boy 原版 · 40 道谜题",
+    freePlayCaption: "原版 v1.0.0",
+    allowUndo: false,
+    artwork: { url: "./retro/big2small/card.svg", position: "center", size: "cover" },
+    source: {
+      kind: "adapted",
+      unmodifiedCartridge: true,
+      license: "GPL-3.0-or-later",
+      author: "Matthew D. Steele",
+      workTitle: "Big2Small",
+      url: "https://mdsteele.games/big2small/",
+      commit: "ac7f03b2bee1a850a427443999db2057bc426854",
+      notice: "./retro/big2small/NOTICE.txt",
+      notes: "卡带字节未改动。原版画面、音乐、地图和存档槽不变；网页只提供播放器和操控。"
+    },
+    component: lazy(() => import("../games/Big2Small")),
+  },
 ];
 export const findGame = (id: string) => games.find((game) => game.id === id);

@@ -955,6 +955,34 @@
         "docs/descensus-2-source-map.json"
       ],
       "scope": "Complete finite1000m journey with0enumeratedlevels: original physics, ten terrain classes, six wind zones, bars, lives, timeout, death/restart and genuine ground certificate. Sixteen original cleared images and three new textures. Local opaque iframe and complete licenses/sourceZIP; no remote assets, analytics, bitmap font, audio or unreviewed upstream dependencies."
+    },
+    {
+      "name": "Big2Small (unmodified original Game Boy cartridge)",
+      "version": "ac7f03b2bee1a850a427443999db2057bc426854",
+      "license": "GPL-3.0-or-later code; CC BY 4.0 assets with credited CC0/public-domain contributions",
+      "source": "https://github.com/mdsteele/big2small/tree/ac7f03b2bee1a850a427443999db2057bc426854",
+      "preferredSource": [
+        "public/retro/big2small/big2small-v1.0.0.tar.gz"
+      ],
+      "buildSources": [
+        "public/retro/big2small/big2small-v1.0.0.tar.gz (original Makefile and tools)",
+        "scripts/big2small/verify-sources.py"
+      ],
+      "scope": "Unmodified author ROM v1.0.0 with the original 40-puzzle map, graphics, music and battery save files. No Playgarden-selectable numbered levels."
+    },
+    {
+      "name": "binjgb browser emulator",
+      "version": "666cb0c8cd52b9a34fcea8f4b3ff00f26dcba447",
+      "license": "MIT",
+      "source": "https://github.com/binji/binjgb/tree/666cb0c8cd52b9a34fcea8f4b3ff00f26dcba447",
+      "preferredSource": [
+        "public/retro/binjgb/source.tar.gz"
+      ],
+      "buildSources": [
+        "public/retro/binjgb/source.tar.gz (binjgb Makefile, CMakeLists and browser exports)",
+        "scripts/big2small/verify-sources.py"
+      ],
+      "scope": "Pinned WASM core and loader only at runtime; no sample ROM, upstream demo UI or BIOS. New browser player (GPL-3.0-only): src/games/retroCartridge.ts, Big2Small.tsx and big2Small.css."
     }
   ]
 }

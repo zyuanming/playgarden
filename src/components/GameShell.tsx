@@ -32,6 +32,7 @@ export function GameShell({
   const game = games.find((g) => g.id === id)!;
   // A shared board plays independently of the lobby resume slot and mode.
   const sharedBoard = initialLevel !== undefined;
+  const originalCartridge = game.source.kind === "adapted" && game.source.unmodifiedCartridge;
   const [freePlay, setFreePlay] = useState(() => {
     if (game.endless || game.campaign) return true;
     if (!game.freePlay || sharedBoard) return false;
@@ -203,7 +204,7 @@ export function GameShell({
           {paused ? <Play size={17} /> : <Pause size={17} />}
           {paused ? "继续" : "暂停"}
         </button>
-        <button
+        {!originalCartridge && <><button
           onClick={() => {
             if (game.resumeKey)
               try {
@@ -237,7 +238,7 @@ export function GameShell({
         <button disabled={paused} onClick={() => setHint((h) => h + 1)}>
           <Lightbulb size={17} />
           提示
-        </button>
+        </button></>}
         <span>
           {freePlay ? (
             (game.freePlayCaption ?? "完整对局")
@@ -323,7 +324,7 @@ export function GameShell({
       </div>
       {game.source.kind === "adapted" && (
         <p className="privacy-note" aria-label="游戏源码来源">
-          改编自{" "}
+          {originalCartridge ? "原版来自" : "改编自"}{" "}
           <a href={game.source.url} target="_blank" rel="noreferrer">
             {game.source.author} 的 {game.source.workTitle ?? "Slant"}
           </a>{" "}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-label="Big2Small original cartridge">
+  <rect width="480" height="300" fill="#223849"/>
+  <rect x="85" y="30" width="310" height="240" rx="28" fill="#7fabb0"/>
+  <path d="M104 65H376M104 235H376" stroke="#b3d0c8" stroke-width="4"/>
+  <rect x="113" y="76" width="254" height="147" rx="13" fill="#e2eacf"/>
+  <path d="M141 177h44v-31h-44zm54 0h30v-22h-30zm40 0h19v-13h-19z" fill="#4c6f69"/>
+  <text x="140" y="130" fill="#234151" font-size="36" font-family="system-ui,sans-serif" font-weight="800">Big2Small</text>
+  <text x="140" y="205" fill="#234151" font-size="14" font-family="system-ui,sans-serif" font-weight="600" letter-spacing="1">ORIGINAL GAME BOY EDITION</text>
+</svg>

@@ -1,0 +1,20 @@
+Big2Small v1.0.0 Game Boy / Game Boy Color
+Copyright (c) 2020 Matthew D. Steele
+Original game cartridge, distributed without changes.
+Author: https://mdsteele.games/big2small/
+Release: https://github.com/mdsteele/big2small/releases/tag/v1.0.0
+Source commit: ac7f03b2bee1a850a427443999db2057bc426854
+Complete corresponding source with original Makefile and asset conversion tools:
+  big2small-v1.0.0.tar.gz (in the same directory)
+Code: GNU GPL version 3 or later; full text in COPYING.txt.
+Art/music: author lists CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
+with contributions derived from CC0/public-domain sources. In-game credits
+are preserved; special thanks from the author to ArMM1998 and Pixel Pete.
+Author's asset licensing and attribution: https://mdsteele.itch.io/big2small
+No third-party catalog cover or physical edition packaging is included.
+
+The browser runs a separate original Playgarden wrapper (GPL-3.0-only)
+and the binjgb emulator under the MIT license (../binjgb/LICENSE.txt),
+pinned to 666cb0c8cd52b9a34fcea8f4b3ff00f26dcba447. Emulator sources are
+in ../binjgb/source.tar.gz and at https://github.com/binji/binjgb/tree/666cb0c8cd52b9a34fcea8f4b3ff00f26dcba447 .
+No BIOS, translation, patches, save states, or externally fetched game files.

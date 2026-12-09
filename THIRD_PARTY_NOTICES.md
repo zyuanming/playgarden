@@ -3021,3 +3021,19 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 Original TypeScript/p2/Pixi rules and sixteen cleared raster images retained. Three wood textures are newly generated at original dimensions; system serif text replaces the omitted bitmap font. Browser remains silent. Pinned readable MersenneTwister v0.2.3 is BSD-3-Clause; no assertion of exact parity with unidentified prior minification. p2, Pixi and their bundled MIT/BSD/CC0 components retain all notices in public/descensus-2/NOTICE.txt and licenses/. Two bounded Pixi uniform accessor closures replace dynamic code generation. Original and adapted editable code, complete notices, build tools and targeted test: public/descensus-2/source.zip. New Playgarden host, Chinese UI, lifecycle repairs, textures and packaging are GPL-3.0-only. Complete1000m campaign, zero numbered levels. No omitted audio, Constantia bitmap font, Mayang wood images, favicon or unclear MT minification is redistributed.
+
+## Big2Small original Game Boy release and binjgb player
+
+Big2Small v1.0.0 is Matthew D. Steele's unmodified released cartridge, from
+https://mdsteele.games/big2small/download/ . Game code is GPL-3.0-or-later;
+the author lists assets as CC BY 4.0, with CC0/public-domain contributions
+including ArMM1998 and Pixel Pete. Original in-game credits remain intact.
+See `public/retro/big2small/NOTICE.txt`, `public/retro/big2small/COPYING.txt`,
+and `public/retro/big2small/big2small-v1.0.0.tar.gz` for notice, license and
+complete corresponding source. The browser wrapper and catalog card are
+original Playgarden work, not changes to the cartridge.
+
+The separate binjgb binary/loader is Ben Smith's MIT-licensed emulator,
+pinned at 666cb0c8cd52b9a34fcea8f4b3ff00f26dcba447. Full license and source
+for the browser core are in `public/retro/binjgb/LICENSE.txt` and
+`public/retro/binjgb/source.tar.gz`. The game loads no other ROM or BIOS.

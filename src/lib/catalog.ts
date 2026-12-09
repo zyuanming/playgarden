@@ -222,6 +222,7 @@ export const GAME_IDS = [
   "gray-dial-inspector",
   "threshold-console",
   "domino-archive",
+  "big2small",
 ] as const;
 export type GameId = (typeof GAME_IDS)[number];
 export type Category =
@@ -272,6 +273,7 @@ export type GameMeta = {
         url: string;
         commit: string;
         notice: string;
+        unmodifiedCartridge?: true;
       };
 };
 // Resolve public artwork beside the document, including the /playgarden/ Pages base.
