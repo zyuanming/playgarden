@@ -51,6 +51,9 @@ export function UCity(props: GameProps) {
 export function BitBang(props: GameProps) {
   return <RetroGame {...props} id="bit-bang" />;
 }
+export function Libbet(props: GameProps) {
+  return <RetroGame {...props} id="libbet" />;
+}
 function RetroGame({ paused, muted, id }: GameProps & { id: CartridgeId }) {
   const cart = cartridgeDetails(id);
   const keyMap = id === "bit-bang" ? bitBangKeys : keys;

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-label="Libbet and the Magic Floor, original Game Boy edition">
+  <rect width="480" height="300" fill="#182e2a"/>
+  <path d="M0 173h480v127H0z" fill="#29443d"/>
+  <path d="M0 257h480M120 173v127M240 173v127M360 173v127" stroke="#395448" stroke-width="2"/>
+  <text x="42" y="82" fill="#f4efcb" font-family="system-ui,sans-serif" font-size="62" font-weight="800">Libbet</text>
+  <text x="46" y="117" fill="#f4efcb" font-family="system-ui,sans-serif" font-size="25" font-weight="700">and the Magic Floor</text>
+  <text x="46" y="146" fill="#d8ab69" font-family="system-ui,sans-serif" font-size="13" font-weight="700" letter-spacing="1.3">ORIGINAL GAME BOY EDITION</text>
+  <path d="M48 200h79v55H48z" fill="#43584b"/>
+  <path d="M150 200h79v55h-79z" fill="#627864"/>
+  <path d="M252 200h79v55h-79z" fill="#8daa85"/>
+  <path d="M354 200h79v55h-79z" fill="#ceddb3"/>
+  <path d="M80 228h309l-13-12m13 12-13 12" fill="none" stroke="#fdd48a" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+</svg>

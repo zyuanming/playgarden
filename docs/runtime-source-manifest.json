@@ -1011,6 +1011,20 @@
         "scripts/bit-bang/verify-sources.py"
       ],
       "scope": "Unmodified author-hosted 32 KiB Game Boy ROM, 64 original puzzles and original audio. ROM-only with no Playgarden save or numbered level selector. GBDK 4.3.0 reproduced the ROM byte-for-byte."
+    },
+    {
+      "name": "Libbet and the Magic Floor (unmodified original Game Boy cartridge)",
+      "version": "46a765a2c01701bffb8c0b7dd6e4be3a6b193090",
+      "license": "Zlib (game); retain individual build-tool notices",
+      "source": "https://github.com/pinobatch/libbet/tree/46a765a2c01701bffb8c0b7dd6e4be3a6b193090",
+      "preferredSource": [
+        "public/retro/libbet/libbet-v0.08-source.tar.gz"
+      ],
+      "buildSources": [
+        "public/retro/libbet/libbet-v0.08-source.tar.gz (Makefile, RGBDS inputs, editable sprite data and conversion tools)",
+        "scripts/libbet/verify-sources.py"
+      ],
+      "scope": "Unmodified v0.08 author ROM. Six generated floors, including the 2×2 tutorial, native demo and original audio. No battery RAM, third-party BIOS, other Magic Floor ROMs or Playgarden-numbered boards."
     }
   ]
 }

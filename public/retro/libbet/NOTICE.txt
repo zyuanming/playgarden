@@ -1,0 +1,18 @@
+Libbet and the Magic Floor — official Game Boy release v0.08
+
+Copyright 2002, 2012 Martin Korth (Magic Floor concept).
+Copyright 2018, 2024 Damian Yerrick (Libbet Game Boy port).
+Game license: zlib. See the unaltered upstream LICENSE.txt.
+
+Original release: https://github.com/pinobatch/libbet/releases/tag/v0.08
+Unmodified author cartridge: libbet.gb, 32,768 bytes.
+SHA-256: 3607412031c8287cf878299ce96e581e85b852dde703806343b95576fa3ff1a9
+Source tag commit: 46a765a2c01701bffb8c0b7dd6e4be3a6b193090
+Build source: libbet-v0.08-source.tar.gz in this directory.
+The archive preserves the tagged complete build inputs, tools and source
+notices. It also includes the upstream port-permission note. Experiments
+outside the build and optional mockups are not included; the original
+tag remains available at the project's repository.
+No other Magic Floor port, technical demo, or system BIOS is shipped.
+Playgarden's separate catalog image and player are GPL-3.0-only.
+The separate binjgb core is MIT. See ../binjgb/LICENSE.txt.

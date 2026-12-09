@@ -43,6 +43,17 @@ type Factory = (options: {
 }) => Promise<Binjgb>;
 const retro = new URL("./retro/", document.baseURI);
 const cartridges = {
+  libbet: {
+    title: "Libbet and the Magic Floor",
+    author: "Damian Yerrick · Martin Korth",
+    version: "v0.08",
+    filename: "libbet.gb",
+    source: "libbet-v0.08-source.tar.gz",
+    bytes: 32768,
+    ramCode: 0,
+    saveFormat: null,
+    guide: "标题画面按 START 开始、SELECT 看演示 · 方向键滚动 · 按住 A 再按方向键跳格 · 原版无存档",
+  },
   "bit-bang": {
     title: "Bit Bang",
     author: "Bit Bang Games",

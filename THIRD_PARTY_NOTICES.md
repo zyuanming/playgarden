@@ -3057,3 +3057,14 @@ is GPL-3.0-or-later, game assets CC BY-SA 4.0 and hUGEDriver 6.1.1 is
 public domain. The reproducible corresponding source archive and notices
 are available from `public/retro/bit-bang/`. No external runtime assets,
 author web player or other sample ROM is included.
+
+## Libbet and the Magic Floor original Game Boy release
+
+Unmodified v0.08 author cartridge from
+https://github.com/pinobatch/libbet/releases/tag/v0.08. Martin Korth is
+credited for the Magic Floor concept, Damian Yerrick for the Game Boy
+port. The tagged game is zlib-licensed. Exact build inputs, editable
+tiles and sprites, license, and the upstream permission note are
+available in `public/retro/libbet/`. No other platform binary or BIOS
+is redistributed. Playgarden only supplies its separate browser player
+and catalog.

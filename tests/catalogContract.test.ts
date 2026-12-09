@@ -226,6 +226,7 @@ const packs = {
   "gray-dial-inspector": grayBoards,
   "threshold-console": thresholdBoards,
   "domino-archive": dominoArchiveLevels,
+  libbet: [], // Original randomized floors, not Playgarden-numbered boards.
   "bit-bang": [], // Original cartridge campaign, no Playgarden-selectable boards.
   ucity: [], // sandbox cartridge with no Playgarden-selectable boards
   "big2small": [], // Original world map; no Playgarden-selectable boards.
@@ -445,6 +446,8 @@ describe("Scalable catalog contract", () => {
               ? "CC0-1.0"
               : (game.id === "hextris" || game.id === "big2small" || game.id === "ucity" || game.id === "bit-bang")
               ? "GPL-3.0-or-later"
+              : game.id === "libbet"
+              ? "Zlib"
               : "MIT",
       );
       expect(game.artwork.url).toMatch(/^\.\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.(?:webp|svg|png|jpg)$/);

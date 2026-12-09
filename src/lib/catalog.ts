@@ -225,6 +225,7 @@ export const GAME_IDS = [
   "big2small",
   "ucity",
   "bit-bang",
+  "libbet",
 ] as const;
 export type GameId = (typeof GAME_IDS)[number];
 export type Category =
@@ -268,7 +269,7 @@ export type GameMeta = {
     | { kind: "original"; license: "GPL-3.0-only"; notes: string }
     | {
         kind: "adapted";
-        license: "MIT" | "BSD-2-Clause" | "GPL-3.0-or-later" | "MPL-2.0" | "CC-BY-SA-4.0" | "GPL-3.0-only" | "CC-BY-4.0" | "CC0-1.0";
+        license: "MIT" | "BSD-2-Clause" | "GPL-3.0-or-later" | "MPL-2.0" | "CC-BY-SA-4.0" | "GPL-3.0-only" | "CC-BY-4.0" | "CC0-1.0" | "Zlib";
         notes: string;
         author: string;
         workTitle?: string;
