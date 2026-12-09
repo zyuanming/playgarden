@@ -997,6 +997,20 @@
         "scripts/ucity/verify-sources.py"
       ],
       "scope": "Preferred v1.3 author ROM only; original sandbox simulation, maps, music and in-game saves. Separate cartridge storage from Big2Small. No numbered Playgarden levels or Windows editor binaries."
+    },
+    {
+      "name": "Bit Bang (unmodified author web cartridge)",
+      "version": "Mod 1",
+      "license": "GPL-3.0-or-later code; CC BY-SA 4.0 assets; hUGEDriver 6.1.1 public domain",
+      "source": "https://bit-bang-games.itch.io/bit-bang/devlog/746086/mod-1",
+      "preferredSource": [
+        "public/retro/bit-bang/bit-bang-web-mod-1-source.tar.gz"
+      ],
+      "buildSources": [
+        "public/retro/bit-bang/bit-bang-web-mod-1-source.tar.gz (Makefile, exact web routing, editable media and hUGEDriver source)",
+        "scripts/bit-bang/verify-sources.py"
+      ],
+      "scope": "Unmodified author-hosted 32 KiB Game Boy ROM, 64 original puzzles and original audio. ROM-only with no Playgarden save or numbered level selector. GBDK 4.3.0 reproduced the ROM byte-for-byte."
     }
   ]
 }

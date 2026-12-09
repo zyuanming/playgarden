@@ -3047,3 +3047,13 @@ GPL-3.0-or-later code where marked; CC BY-SA 4.0 media; BSD-2-Clause GBT
 Player. The source archive, GPL text, GBT Player notice, and credits are
 published beside the cartridge in `public/retro/ucity/`. Optional Windows
 editor binaries, sample ROMs, and the alternate save format are excluded.
+
+## Bit Bang original Game Boy release
+
+Bit Bang Games / StudioGuma, copyright 2024. The author-hosted web
+cartridge of Mod 1 from https://bit-bang-games.itch.io/bit-bang is
+unmodified, including the 64 original puzzles, art and sound. Game code
+is GPL-3.0-or-later, game assets CC BY-SA 4.0 and hUGEDriver 6.1.1 is
+public domain. The reproducible corresponding source archive and notices
+are available from `public/retro/bit-bang/`. No external runtime assets,
+author web player or other sample ROM is included.

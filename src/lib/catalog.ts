@@ -224,6 +224,7 @@ export const GAME_IDS = [
   "domino-archive",
   "big2small",
   "ucity",
+  "bit-bang",
 ] as const;
 export type GameId = (typeof GAME_IDS)[number];
 export type Category =

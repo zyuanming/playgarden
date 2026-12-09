@@ -43,6 +43,17 @@ type Factory = (options: {
 }) => Promise<Binjgb>;
 const retro = new URL("./retro/", document.baseURI);
 const cartridges = {
+  "bit-bang": {
+    title: "Bit Bang",
+    author: "Bit Bang Games",
+    version: "Mod 1 网页版",
+    filename: "bit_bang.gb",
+    source: "bit-bang-web-mod-1-source.tar.gz",
+    bytes: 32768,
+    ramCode: 0,
+    saveFormat: null,
+    guide: "标题画面按 A 开始，按 B 进入辅助模式 · 游戏内 B 重置，过关后按 B 继续 · START 音乐 · SELECT 音效 · 原版无存档",
+  },
   big2small: {
     title: "Big2Small",
     author: "Matthew D. Steele",
@@ -120,7 +131,9 @@ export async function loadCartridge(
   onSaveWarning: (text: string) => void,
 ): Promise<Session> {
   const cart = cartridgeDetails(id);
-  const saveKey = `playgarden:retro:sram:${id}:${cart.saveFormat}`;
+  const saveKey = cart.saveFormat
+    ? `playgarden:retro:sram:${id}:${cart.saveFormat}`
+    : null;
   const [load, response] = await Promise.all([
     coreFactory(),
     fetch(new URL(cart.filename, cart.folder), { signal }),
@@ -158,8 +171,9 @@ export async function loadCartridge(
   }
   const joypad = m._joypad_new();
   m._emulator_set_default_joypad_callback(e, joypad);
-  const file = m._ext_ram_file_data_new(e);
-  const sramSize = m._get_file_data_size(file);
+  // ROM-only cartridges must not touch save storage or report a storage error.
+  const file = saveKey ? m._ext_ram_file_data_new(e) : 0;
+  const sramSize = file ? m._get_file_data_size(file) : 0;
   const sram = () => mem(m._get_file_data_ptr(file), sramSize);
   const gain = audio?.createGain();
   gain?.connect(audio!.destination);
@@ -172,24 +186,27 @@ export async function loadCartridge(
     warning = message;
     onSaveWarning(message);
   };
-  try {
-    observed = localStorage.getItem(saveKey);
-    if (observed !== null) {
-      if (observed.length !== sramSize * 2 || !/^[\da-f]+$/.test(observed)) {
-        blocked = true;
-        warn("原有存档无法读取。为避免覆盖，本次游玩不会写入存档。");
-      } else {
-        const bytes = sram();
-        for (let i = 0; i < bytes.length; i++)
-          bytes[i] = parseInt(observed.slice(i * 2, i * 2 + 2), 16);
-        m._emulator_read_ext_ram(e, file);
+  if (saveKey && file) {
+    try {
+      observed = localStorage.getItem(saveKey);
+      if (observed !== null) {
+        if (observed.length !== sramSize * 2 || !/^[\da-f]+$/.test(observed)) {
+          blocked = true;
+          warn("原有存档无法读取。为避免覆盖，本次游玩不会写入存档。");
+        } else {
+          const bytes = sram();
+          for (let i = 0; i < bytes.length; i++)
+            bytes[i] = parseInt(observed.slice(i * 2, i * 2 + 2), 16);
+          m._emulator_read_ext_ram(e, file);
+        }
       }
+    } catch {
+      blocked = true;
+      warn("浏览器未允许访问存档。本次游玩不会写入存档。");
     }
-  } catch {
-    blocked = true;
-    warn("浏览器未允许访问存档。本次游玩不会写入存档。");
   }
   const flush = () => {
+    if (!saveKey || !file) return;
     if (m._emulator_was_ext_ram_updated(e)) dirty = true;
     if (!dirty || blocked) return;
     try {
@@ -325,8 +342,10 @@ export async function loadCartridge(
       run(false);
       flush();
       gain?.disconnect();
-      m._file_data_delete(file);
-      m._free(file);
+      if (file) {
+        m._file_data_delete(file);
+        m._free(file);
+      }
       m._emulator_delete(e);
       m._joypad_delete(joypad);
       m._free(romPtr);

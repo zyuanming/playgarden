@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-label="Bit Bang original Game Boy edition">
+  <rect width="480" height="300" fill="#202837"/>
+  <path d="M0 163h480v137H0z" fill="#303a4d"/>
+  <text x="39" y="92" fill="#fcf2db" font-family="system-ui,sans-serif" font-size="59" font-weight="800">Bit Bang</text>
+  <text x="43" y="125" fill="#f7c779" font-family="system-ui,sans-serif" font-size="15" font-weight="700" letter-spacing="1.5">ORIGINAL GAME BOY EDITION</text>
+  <path d="M38 185h404v74H38z" fill="#485670"/>
+  <path d="M89 185v74m50-74v74m51-74v74m50-74v74m51-74v74m50-74v74m51-74v74" stroke="#303a4d" stroke-width="4"/>
+  <text y="237" fill="#fcf2db" text-anchor="middle" font-family="monospace" font-size="43" font-weight="700"><tspan x="64">0</tspan><tspan x="114">1</tspan><tspan x="165">1</tspan><tspan x="215">1</tspan><tspan x="266">1</tspan><tspan x="316">1</tspan><tspan x="367">1</tspan><tspan x="417">0</tspan></text>
+</svg>

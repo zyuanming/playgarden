@@ -29,14 +29,31 @@ const keys: Partial<Record<string, RetroButton>> = {
   ShiftRight: "select",
 };
 
+const bitBangKeys: Partial<Record<string, RetroButton>> = {
+  ...keys,
+  KeyW: "up",
+  KeyA: "left",
+  KeyS: "down",
+  KeyD: "right",
+  KeyX: "A",
+  Period: "A",
+  KeyZ: "B",
+  Comma: "B",
+  Space: "select",
+};
+
 export default function Big2Small(props: GameProps) {
   return <RetroGame {...props} id="big2small" />;
 }
 export function UCity(props: GameProps) {
   return <RetroGame {...props} id="ucity" />;
 }
+export function BitBang(props: GameProps) {
+  return <RetroGame {...props} id="bit-bang" />;
+}
 function RetroGame({ paused, muted, id }: GameProps & { id: CartridgeId }) {
   const cart = cartridgeDetails(id);
+  const keyMap = id === "bit-bang" ? bitBangKeys : keys;
   const canvas = useRef<HTMLCanvasElement>(null);
   const root = useRef<HTMLElement>(null);
   const session = useRef<Awaited<ReturnType<typeof loadCartridge>> | null>(
@@ -73,7 +90,7 @@ function RetroGame({ paused, muted, id }: GameProps & { id: CartridgeId }) {
       session.current?.flush();
     };
     const down = (event: KeyboardEvent) => {
-      const button = keys[event.code];
+      const button = keyMap[event.code];
       const focused = document.activeElement;
       if (
         !button ||
@@ -93,7 +110,7 @@ function RetroGame({ paused, muted, id }: GameProps & { id: CartridgeId }) {
       session.current.press(button);
     };
     const up = (event: KeyboardEvent) => {
-      const button = keys[event.code];
+      const button = keyMap[event.code];
       if (button) session.current?.lift(button);
     };
     window.addEventListener("keydown", down);
@@ -114,7 +131,7 @@ function RetroGame({ paused, muted, id }: GameProps & { id: CartridgeId }) {
       session.current = null;
       void audio.current?.close().catch(() => {});
     };
-  }, []);
+  }, [keyMap]);
 
   async function boot() {
     if (session.current || (startup.current && !startup.current.signal.aborted))
@@ -207,7 +224,7 @@ function RetroGame({ paused, muted, id }: GameProps & { id: CartridgeId }) {
     <section
       className="retro-player"
       ref={root}
-      aria-label={`${cart.title} 原版 Game Boy Color 播放器`}
+      aria-label={`${cart.title} 原版 Game Boy 播放器`}
     >
       <div className="retro-bezel">
         <canvas
@@ -250,7 +267,9 @@ function RetroGame({ paused, muted, id }: GameProps & { id: CartridgeId }) {
         </div>
       </div>
       <p className="retro-key-guide">
-        方向键移动 · Z = A · X = B · Enter = Start · 右 Shift = Select
+        {id === "bit-bang"
+          ? "方向键 / WASD 移动 · X / 点号 = A · Z / 逗号 = B · Enter = Start · 空格 = Select"
+          : "方向键移动 · Z = A · X = B · Enter = Start · 右 Shift = Select"}
       </p>
       {cart.guide && <p className="retro-credit">{cart.guide}</p>}
       {warning && (

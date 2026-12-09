@@ -1,0 +1,25 @@
+Bit Bang — a numbers game (Game Boy, original web cartridge, Mod 1)
+Copyright (c) 2024 StudioGuma / Bit Bang Games.
+Author and license declaration: https://bit-bang-games.itch.io/bit-bang
+Release notes: https://bit-bang-games.itch.io/bit-bang/devlog/746086/mod-1
+Unmodified ROM from the author's published web player:
+https://html-classic.itch.zone/html/10635751/bit_bang.gb
+SHA-256: 325c7174ee0829c60b8125ca7aeae01a7bc7166b1b03e6c37cc7f36ebe164c67
+
+Game code: GNU GPL version 3 or later. See COPYING.txt.
+Game assets: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/ .
+Game art, music, rules, stages and original credits remain unmodified.
+Download corresponding source from this same folder:
+bit-bang-web-mod-1-source.tar.gz
+Source starts from upstream c3ec05d47fc187667fb2bd5251bf465dabd7705e,
+includes the browser audio routing needed to build the exact author's web
+cartridge, and includes historical editable art and music files with notices.
+hUGEDriver 6.1.1 (13a26513498637baee9997bd3cad9476224db723) is dedicated
+to the public domain by SuperDisk and contributors; exact editable sources,
+build instructions and notices are included in the game source archive.
+GBDK-2020 4.3.0 and SDCC linked runtime notices and original source links
+are included in the source archive. No toolchain binaries are distributed.
+
+Playgarden's separate catalog card and player are GPL-3.0-only. The pinned
+binjgb emulator is MIT-licensed; see ../binjgb/LICENSE.txt. No BIOS, other
+ROMs, author hosting scripts, or external runtime services are included.
