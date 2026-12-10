@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { games } from "./lib/registry";
 import { orderCatalog, type CatalogOrder } from "./lib/catalogOrder";
+import { catalogSearch } from "./lib/catalogSearch";
 import {
   completeLevel,
   parseProgress,
@@ -99,13 +100,14 @@ export default function App() {
     if (!progress.muted) completionChime();
     setProgress((p) => completeLevel(p, id, l));
   }
+  const matchesSearch = catalogSearch(query);
   const visible = orderCatalog(games, order, progress.completed).filter(
     (g) =>
       (!cartridgesOnly || (g.source.kind === "adapted" && g.source.unmodifiedCartridge === true)) &&
       (category === "全部" || g.category === category) &&
       (!favoritesOnly || progress.favorites.includes(g.id)) &&
       (difficulty === "全部难度" || g.difficulty === difficulty) &&
-      `${g.title}${g.category}${g.subtitle}`.includes(query),
+      matchesSearch(g),
   );
   const numberedLevels = visible.reduce((total, game) => total + game.levelCount, 0);
   const catalogCount = [
@@ -364,7 +366,7 @@ export default function App() {
                   ? "换一个筛选条件，或取消原版卡带筛选。"
                   : favoritesOnly
                   ? "点击游戏卡片上的爱心，把喜欢的游戏留在这里。"
-                  : "换一个关键词，或者看看其他分类。"}
+                  : "可以试试游戏原名，或看看其他分类。"}
               </p>
               {cartridgesOnly && (
                 <button type="button" className="clear-collection" onClick={() => updateCollection(false)}>

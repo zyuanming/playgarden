@@ -73,7 +73,8 @@ function RetroGame({ paused, muted, id }: GameProps & { id: CartridgeId }) {
 
   useEffect(() => {
     state.current = { paused, muted };
-    pointers.current.clear();
+    // A sound-only change must not lose a held touch before pointerup.
+    if (paused || document.hidden) pointers.current.clear();
     session.current?.mute(!!muted);
     session.current?.run(!paused && !document.hidden);
   }, [paused, muted]);

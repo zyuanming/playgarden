@@ -78,16 +78,31 @@ test("author's demo, directed tutorial clear, two-cell jump and no storage side 
     return { hash: hash >>> 0, corner, shades, cell, demo: corner === 0x787878 && rgb(42, 10) !== corner };
   }, height);
   async function press(label: string, key: string) {
-    if (isMobile) await button(label).tap();
-    else await page.keyboard.press(key, { delay: 66 });
+    if (isMobile) {
+      const target = button(label);
+      await target.scrollIntoViewIfNeeded();
+      const box = (await target.boundingBox())!;
+      const cdp = await page.context().newCDPSession(page);
+      try {
+        await cdp.send("Input.dispatchTouchEvent", {
+          type: "touchStart",
+          touchPoints: [{ x: box.x + box.width / 2, y: box.y + box.height / 2, id: 1 }],
+        });
+        await page.waitForTimeout(120);
+        await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+      } finally {
+        await cdp.detach();
+      }
+    } else await page.keyboard.press(key, { delay: 120 });
   }
   const start = () => press("Start", "Enter");
   const waitTitle = () => expect.poll(async () => (await screen()).hash, { timeout: 17000 }).toBe(originalTitle);
   const position = (height: number) => expect.poll(async () => (await screen(height)).cell);
   const step = async (direction: Direction, cell: Cell, height: number) => {
     await press(moves[direction][2], moves[direction][3]);
-    // A roll is 20 original frames, and holding directions chains on the later ready frame.
-    await page.waitForTimeout(440);
+    // Wait for the native roll's ready frame before sending another direction.
+    // Twenty ROM frames can take longer than wall 1/3 s on a busy browser.
+    await page.waitForTimeout(680);
     await position(height).toEqual(cell);
   };
   const add = ([x, y]: Cell, d: Direction, n = 1): Cell => [x + moves[d][0] * n, y + moves[d][1] * n];
@@ -165,8 +180,10 @@ test("author's demo, directed tutorial clear, two-cell jump and no storage side 
     await step(dir, walker, 7);
   }
   expect(walker).toEqual(jump!.cell);
+  await page.waitForTimeout(250);
   const [,,directionLabel, arrow] = moves[jump!.dir];
   if (isMobile) {
+    await page.locator(".retro-controls").scrollIntoViewIfNeeded();
     const a = await button("A").boundingBox();
     const d = await button(directionLabel).boundingBox();
     expect(a && d).toBeTruthy();
@@ -176,18 +193,18 @@ test("author's demo, directed tutorial clear, two-cell jump and no storage side 
     const session = await page.context().newCDPSession(page);
     const firstPoint = touch(a!, 1), second = touch(d!, 2);
     await session.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [firstPoint] });
-    await page.waitForTimeout(55);
+    await page.waitForTimeout(100);
     await session.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [firstPoint, second] });
-    await page.waitForTimeout(85);
+    await page.waitForTimeout(150);
     await session.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
     await session.detach();
   } else {
     await page.keyboard.down("z");
-    await page.waitForTimeout(55);
-    await page.keyboard.press(arrow, { delay: 70 });
+    await page.waitForTimeout(100);
+    await page.keyboard.press(arrow, { delay: 150 });
     await page.keyboard.up("z");
   }
-  await page.waitForTimeout(620);
+  await page.waitForTimeout(780);
   await position(7).toEqual(jump!.landing);
   await page.screenshot({ path: info.outputPath("libbet-two-cell-jump.png") });
 

@@ -150,7 +150,13 @@ test("µCity: build and restore a road in slot 5, real two-finger pan, existing 
   await press("Enter", 560);
   await mapReady();
   const ground = await crop(42, 66, 4, 4);
-  await press("ShiftRight", 510); // Original build picker
+  if (mobile) await press("ShiftRight", 510);
+  else {
+    // Let the original map finish its menu-close transition before Select.
+    await wait(300);
+    await page.keyboard.press("ShiftRight", { delay: 150 });
+    await wait(510);
+  }
   await repeat("ArrowDown", 2);
   await press("z", 490); // Road, first item in Road/Train/Power group
   await repeat("ArrowLeft", 4); // Open land, Newdale tile (27, 31)
@@ -250,6 +256,58 @@ test("µCity: build and restore a road in slot 5, real two-finger pan, existing 
     300,
   );
   expect(await read(bigKey)).toBe(big);
+
+  if (mobile) {
+    // Changing site audio must preserve a held native B + direction chord
+    // until both original touch pointers actually lift.
+    const cdp = await context.newCDPSession(page);
+    const point = async (name: string, id: number) => {
+      const box = (await btn(name).boundingBox())!;
+      return { x: box.x + box.width / 2, y: box.y + box.height / 2, id };
+    };
+    const mapRegion = () => crop(0, 1, 144, 43);
+    const difference = (a: number[], b: number[]) =>
+      a.filter((byte, i) => byte !== b[i]).length;
+    try {
+      await page.locator(".retro-controls").scrollIntoViewIfNeeded();
+      for (const [direction, muteControl, changedControl] of [
+        ["左", "静音", "开启声音"],
+        ["右", "开启声音", "静音"],
+      ]) {
+        const b = await point("B", 31);
+        const d = await point(direction, 32);
+        await cdp.send("Input.dispatchTouchEvent", {
+          type: "touchStart",
+          touchPoints: [b],
+        });
+        await wait(65);
+        await cdp.send("Input.dispatchTouchEvent", {
+          type: "touchStart",
+          touchPoints: [b, d],
+        });
+        await wait(130);
+        const beforeToggle = await mapRegion();
+        // Click the header without releasing the in-flight touch chord.
+        await btn(muteControl).evaluate((el) => (el as HTMLButtonElement).click());
+        await expect(btn(changedControl)).toBeVisible();
+        await wait(120);
+        expect(difference(beforeToggle, await mapRegion())).toBeGreaterThan(1000);
+        await cdp.send("Input.dispatchTouchEvent", {
+          type: "touchEnd",
+          touchPoints: [],
+        });
+        await wait(250);
+        const released = await mapRegion();
+        await wait(250);
+        // Native water/cursor animation can change a few bytes; a stuck
+        // camera pan moves most of this region (thousands of bytes).
+        expect(difference(released, await mapRegion())).toBeLessThan(700);
+      }
+    } finally {
+      await cdp.detach();
+    }
+    await canvas.screenshot({ path: info.outputPath("ucity-mute-finger-up.png") });
+  }
 
   await page.goto("?game=big2small");
   await boot();
