@@ -20,12 +20,7 @@ import {
 import { games } from "./lib/registry";
 import { orderCatalog, type CatalogOrder } from "./lib/catalogOrder";
 import { catalogSearch } from "./lib/catalogSearch";
-import {
-  completeLevel,
-  parseProgress,
-  STORAGE_KEY,
-  LEGACY_STORAGE_KEY,
-} from "./lib/progress";
+import { useProgress } from "./lib/useProgress";
 import { CATEGORIES } from "./lib/catalog";
 import type { GameId } from "./lib/types";
 import { GameShell } from "./components/GameShell";
@@ -41,17 +36,7 @@ function readOriginalCollection() {
 }
 
 export default function App() {
-  const [progress, setProgress] = useState(() => {
-    try {
-      return parseProgress(
-        localStorage.getItem(STORAGE_KEY) ??
-          localStorage.getItem(LEGACY_STORAGE_KEY),
-      );
-    } catch {
-      return parseProgress(null);
-    }
-  });
-  const [storageError, setStorageError] = useState(false);
+  const { progress, storageError, changeProgress } = useProgress();
   const [selected, setSelected] = useState<GameEntry | null>(() =>
     readGameEntry(window.location.search),
   );
@@ -62,14 +47,6 @@ export default function App() {
   const [cartridgesOnly, setCartridgesOnly] = useState(readOriginalCollection);
   const [difficulty, setDifficulty] = useState("全部难度");
   const [order, setOrder] = useState<CatalogOrder>("featured");
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
-      setStorageError(false);
-    } catch {
-      setStorageError(true);
-    }
-  }, [progress]);
   useEffect(
     () => setVisibleLimit(12),
     [category, query, favoritesOnly, difficulty, order, cartridgesOnly],
@@ -98,7 +75,7 @@ export default function App() {
   }
   function finish(id: GameId, l: number) {
     if (!progress.muted) completionChime();
-    setProgress((p) => completeLevel(p, id, l));
+    changeProgress({ type: "complete", id, level: l });
   }
   const matchesSearch = catalogSearch(query);
   const visible = orderCatalog(games, order, progress.completed).filter(
@@ -164,7 +141,9 @@ export default function App() {
             className="icon-button sound-toggle"
             aria-label={progress.muted ? "开启声音" : "静音"}
             title="切换游戏音效"
-            onClick={() => setProgress((p) => ({ ...p, muted: !p.muted }))}
+            onClick={() =>
+              changeProgress({ type: "mute", enabled: !progress.muted })
+            }
           >
             {progress.muted ? <VolumeX size={19} /> : <Volume2 size={19} />}
           </button>
@@ -290,12 +269,11 @@ export default function App() {
                     aria-label={`${progress.favorites.includes(g.id) ? "取消收藏" : "收藏"}${g.title}`}
                     aria-pressed={progress.favorites.includes(g.id)}
                     onClick={() =>
-                      setProgress((p) => ({
-                        ...p,
-                        favorites: p.favorites.includes(g.id)
-                          ? p.favorites.filter((id) => id !== g.id)
-                          : [...p.favorites, g.id],
-                      }))
+                      changeProgress({
+                        type: "favorite",
+                        id: g.id,
+                        enabled: !progress.favorites.includes(g.id),
+                      })
                     }
                   >
                     <Heart size={21} />
