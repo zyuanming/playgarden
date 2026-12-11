@@ -95,9 +95,14 @@
     const close=fs.close, unlink=fs.unlink;
     const snapshot=(i) => {
       if (i < 0) return;
-      let bytes;
-      try { bytes=fs.readFile(dir+"/"+names[i]); } catch { bytes=null; }
-      if (bytes===null || (bytes instanceof Uint8Array && bytes.length>0 && bytes.length<=max)) send("save",{slot:i,bytes});
+      try {
+        const bytes=fs.readFile(dir+"/"+names[i]);
+        if (bytes instanceof Uint8Array && bytes.length>0 && bytes.length<=max) {
+          send("save",{slot:i,bytes});
+          return;
+        }
+      } catch { /* A failed snapshot is not a native delete. */ }
+      send("save-read-error",{slot:i});
     };
     fs.close=function(stream) {
       const i=(stream.flags&3) ? index(fs.getPath(stream.node)) : -1;
@@ -107,7 +112,8 @@
     fs.unlink=function(path) {
       const i=index(fs.getPath(fs.lookupPath(path).node));
       const result=unlink.call(this,path);
-      snapshot(i);return result;
+      if (i>=0) send("save-delete",{slot:i});
+      return result;
     };
     return { flush: async()=>true, dispose: ()=>{fs.close=close;fs.unlink=unlink;} };
   };

@@ -11,18 +11,30 @@ const ASSETS = [
   ["archive", "game.zip", 9393599, "7ddf176959b076b50b0766a1694bad0645fff345bf18e5654195d76edd9ed33e"],
 ] as const;
 
-function readSlots() {
+type SaveBaseline = string | null | undefined;
+type SaveIssue = "conflict" | "storage" | "read" | "unreadable";
+const slotKey = (i:number) => `${KEY}.${i}`;
+
+function readSlots(): { raw:SaveBaseline; bytes:Uint8Array | null }[] {
   return Array.from({length:4}, (_, i) => {
     try {
-      const val = localStorage.getItem(`${KEY}.${i}`);
-      if (val && val.length <= Math.ceil(MAX * 4/3) + 4) {
+      const val = localStorage.getItem(slotKey(i));
+      if (val === null) return {raw:null, bytes:null};
+      if (val.length <= Math.ceil(MAX * 4/3) + 4) {
         const data = Uint8Array.from(atob(val), x => x.charCodeAt(0));
-        if (data.length <= MAX) return data;
+        if (data.length > 0 && data.length <= MAX) return {raw:val, bytes:data};
       }
-    } catch { /* Keep the native empty slot when persistence is unavailable. */ }
-    return null;
+    } catch { /* An unreadable slot is not an empty slot. */ }
+    return {raw:undefined, bytes:null};
   });
 }
+
+const saveMessages: Record<SaveIssue,string> = {
+  conflict: "已有更新的存档。此页不会覆盖；请停止原版，再打开后续玩。",
+  storage: "这次进度尚未保存，原存档未改。",
+  read: "刚才未能读取游戏内的存档内容，原存档未改。",
+  unreadable: "无法读取已有存档。此页不会覆盖；请停止原版，再打开后重试。",
+};
 
 export default function HexAHop(props: GameProps) {
   const [running, setRunning] = useState(false);
@@ -42,9 +54,11 @@ function Campaign({paused, muted, undoToken, hintToken, onStatus, stop}: GamePro
   const stopButton = useRef<HTMLButtonElement>(null);
   const [ready, setReady] = useState(false);
   const [problem, setProblem] = useState("");
+  const [saveIssues, setSaveIssues] = useState<Partial<Record<number, SaveIssue>>>({});
+  const retrySaves = useRef<() => void>(() => {});
   const flags = useRef({paused, muted, onStatus, stop});
   flags.current = {paused, muted, onStatus, stop};
-  const src = `./hex-a-hop/frame/index.html?session=${session}`;
+  const src = `./hex-a-hop/frame/index.html?session=${session}&disk=2`;
   function state() { return { paused:flags.current.paused || document.hidden, muted:!!flags.current.muted }; }
   function send(type:string, data: Record<string, unknown> = {}, transfers: Transferable[]=[]) {
     frame.current?.contentWindow?.postMessage({source:"pg-hex-host",session,type,...data},"*",transfers);
@@ -53,6 +67,49 @@ function Campaign({paused, muted, undoToken, hintToken, onStatus, stop}: GamePro
     const controller = new AbortController();
     const target = frame.current?.contentWindow;
     let asked = false;
+    let baseline: SaveBaseline[] | undefined;
+    const pending: SaveBaseline[] = Array(4);
+    const busy = new Set<number>();
+    const blocked = new Set<number>();
+    function report(i:number, issue?:SaveIssue) {
+      if (!controller.signal.aborted) {
+        setSaveIssues(old => old[i] === issue ? old : {...old, [i]:issue});
+      }
+    }
+    async function flush(i:number) {
+      if (!baseline || busy.has(i) || blocked.has(i) || pending[i] === undefined) return;
+      busy.add(i);
+      let failed = false;
+      try {
+        const write = () => {
+          const value = pending[i];
+          if (value === undefined) return;
+          const key = slotKey(i);
+          // Baseline is the exact bytes supplied on startup, advanced only
+          // after a successful store write. Never merge native file snapshots.
+          if (localStorage.getItem(key) !== baseline![i]) {
+            blocked.add(i);
+            pending[i] = undefined;
+            report(i, "conflict");
+            return;
+          }
+          if (value === null) localStorage.removeItem(key);
+          else localStorage.setItem(key, value);
+          baseline![i] = value;
+          pending[i] = undefined;
+          report(i);
+        };
+        if (navigator.locks) await navigator.locks.request(slotKey(i), write);
+        else write(); // Best-effort stale detection without a cross-tab lock.
+      } catch {
+        failed = true;
+        report(i,"storage");
+      } finally {
+        busy.delete(i);
+      }
+      if (!failed && pending[i] !== undefined) void flush(i);
+    }
+    retrySaves.current = () => {for (let i=0;i<4;i++) void flush(i);};
     const timeout = window.setTimeout(() => {
       setProblem("原版游戏没有及时打开，请停止后再试。");
       controller.abort();
@@ -67,7 +124,12 @@ function Campaign({paused, muted, undoToken, hintToken, onStatus, stop}: GamePro
         return [name,body] as const;
       }));
       if (controller.signal.aborted) return;
-      send("assets",{...Object.fromEntries(items),saves:readSlots(),...state()},items.map(([,body])=>body));
+      const slots = readSlots();
+      baseline = slots.map(({raw})=>raw);
+      for (const [i,{raw}] of slots.entries()) {
+        if (raw === undefined) { blocked.add(i); report(i,"unreadable"); }
+      }
+      send("assets",{...Object.fromEntries(items),saves:slots.map(({bytes})=>bytes),...state()},items.map(([,body])=>body));
     }
     function receive(event:MessageEvent) {
       const data=event.data;
@@ -84,17 +146,23 @@ function Campaign({paused, muted, undoToken, hintToken, onStatus, stop}: GamePro
         flags.current.stop();
       } else if (data.type==="focus-exit") {
         stopButton.current?.focus({preventScroll:true});
-      } else if (data.type==="save" && asked && Number.isInteger(data.slot) && data.slot>=0 && data.slot<4) {
-        const bytes=data.bytes;
-        try {
-          const key=`${KEY}.${data.slot}`;
-          if (bytes === null) localStorage.removeItem(key);
-          else if (bytes instanceof Uint8Array && bytes.length > 0 && bytes.length<=MAX) {
-            let bits = "";
-            for (let i=0; i<bytes.length; i+=8192) bits += String.fromCharCode(...bytes.subarray(i,i+8192));
-            localStorage.setItem(key,btoa(bits));
-          }
-        } catch { flags.current.onStatus("浏览器无法保存进度；这次仍可继续游戏。"); }
+      } else if (baseline && Number.isInteger(data.slot) && data.slot>=0 && data.slot<4) {
+        const i = data.slot as number;
+        if (blocked.has(i)) return;
+        if (data.type === "save-read-error") {
+          report(i, "read");
+          return;
+        }
+        if (data.type === "save-delete") {
+          pending[i] = null;
+        } else if (data.type === "save" && data.bytes instanceof Uint8Array &&
+                   data.bytes.length > 0 && data.bytes.length <= MAX) {
+          const bytes: Uint8Array = data.bytes;
+          let bits = "";
+          for (let j=0; j<bytes.length; j+=8192) bits += String.fromCharCode(...bytes.subarray(j,j+8192));
+          pending[i] = btoa(bits);
+        } else return;
+        void flush(i);
       }
     }
     const visibility = () => send("flags",state());
@@ -122,6 +190,10 @@ function Campaign({paused, muted, undoToken, hintToken, onStatus, stop}: GamePro
       {!ready && !problem && <span role="status">正在准备原版…</span>}
     </div>
     {problem && <p role="alert">{problem}</p>}
+    {Object.entries(saveIssues).map(([slot, issue])=>issue &&
+      <p key={slot} role="alert">存档 {Number(slot)+1}：{saveMessages[issue]}</p>)}
+    {Object.values(saveIssues).includes("storage") &&
+      <button type="button" onClick={()=>retrySaves.current()}>重试保存</button>}
     <iframe ref={frame} src={src} title="Hex-a-Hop 原版战役" sandbox="allow-scripts" allow="autoplay"
       referrerPolicy="no-referrer" tabIndex={paused ? -1 : 0} aria-hidden={paused}
       style={{pointerEvents:paused?"none":undefined}} />
