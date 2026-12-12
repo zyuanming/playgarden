@@ -894,7 +894,7 @@ export const games: GameDefinition[] = [
     category: "编程启蒙",
     difficulty: "中级",
     tone: "purple",
-    levelCount: 12,
+    levelCount: 100,
     artwork: flowRailFunctionArtwork(3),
     source: original,
     component: lazy(() => import("../games/CompressionPost")),

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import type { CompressionLevel, PostPacket } from "./compressionPostLogic";
+import { compressionPostExpansion } from "./compressionPostExpansion";
 // Original public messages/dictionaries. Certificates are separate audit fixtures only.
 const level = (
   title: string,
@@ -166,4 +167,5 @@ export const compressionPostLevels: CompressionLevel[] = [
       { kind: "run", symbol: "A", count: 6 },
     ],
   ),
+  ...compressionPostExpansion,
 ];
