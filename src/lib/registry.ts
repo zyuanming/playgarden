@@ -918,7 +918,7 @@ export const games: GameDefinition[] = [
     category: "编程启蒙",
     difficulty: "进阶",
     tone: "green",
-    levelCount: 12,
+    levelCount: 100,
     artwork: foldTreeLightArtwork(1),
     source: original,
     component: lazy(() => import("../games/TreeRotations")),

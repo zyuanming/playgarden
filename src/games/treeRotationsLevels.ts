@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import type { TreeLevel } from "./treeRotationsLogic";
+import { treeRotationsExpansion } from "./treeRotationsExpansion";
 /** Goals and weights are public literals independent from solution witnesses. */
 export const treeRotationsLevels: readonly TreeLevel[] = [
   {
@@ -361,4 +362,5 @@ export const treeRotationsLevels: readonly TreeLevel[] = [
       shortest: 5,
     },
   },
+  ...treeRotationsExpansion,
 ];
