@@ -164,21 +164,23 @@ function clickRiver(container: HTMLElement, passengers: number[]) {
   fireEvent.click(container.querySelector("[data-river-sail]")!);
 }
 
-describe("24 original shortest certificates", () => {
-  it("contains 12 distinct levels per game and progressively introduces new state spaces", () => {
-    expect(waterJugLevels).toHaveLength(12);
+describe("Original shortest certificates", () => {
+  it("preserves both 12-level prefixes and adds four distinct jug chapters", () => {
+    expect(waterJugLevels).toHaveLength(100);
+    expect(waterJugLevels.slice(12, 34).every((l) => l.capacities.length === 2)).toBe(true);
+    expect(waterJugLevels.slice(34).every((l) => l.capacities.length === 3)).toBe(true);
     expect(riverLevels).toHaveLength(12);
     expect(
       waterJugLevels.slice(0, 6).every((l) => l.capacities.length === 2),
     ).toBe(true);
     expect(
-      waterJugLevels.slice(6).every((l) => l.capacities.length === 3),
+      waterJugLevels.slice(6, 12).every((l) => l.capacities.length === 3),
     ).toBe(true);
     expect(
       new Set(
         waterJugLevels.map((l) => JSON.stringify([l.capacities, l.target])),
       ).size,
-    ).toBe(12);
+    ).toBe(100);
     expect(
       new Set(
         riverLevels.map((l) =>
@@ -251,8 +253,8 @@ describe("24 original shortest certificates", () => {
 });
 
 describe("bounded planning, invariants and impossible moves", () => {
-  it("checks every reachable jug state and all its volume changes", () => {
-    for (const level of waterJugLevels) {
+  it("checks every reachable state and volume change for the original jug levels", () => {
+    for (const level of waterJugLevels.slice(0, 12)) {
       const queue = [level.start],
         seen = new Set([level.start.join(",")]);
       for (let h = 0; h < queue.length; h++) {
@@ -439,7 +441,7 @@ describe("bounded planning, invariants and impossible moves", () => {
       status: "limit",
     });
   });
-  it("reports bounded solver visits and runtime for all 24 published starting states", () => {
+  it("reports bounded solver visits and runtime for all published starting states", () => {
     const start = performance.now();
     const jug = waterJugLevels.map((level) => searchWaterJug(level));
     const river = riverLevels.map((level) => searchRiver(level));
@@ -454,7 +456,7 @@ describe("bounded planning, invariants and impossible moves", () => {
       ),
     ).toBe(true);
     console.info(
-      `Transfer BFS: jug worst ${Math.max(...jug.map((r) => r.visited))}/${WATER_JUG_STATE_LIMIT} states; river worst ${Math.max(...river.map((r) => r.visited))}/${RIVER_STATE_LIMIT} states; all 24 ${Math.round(performance.now() - start)} ms.`,
+      `Transfer BFS: jug worst ${Math.max(...jug.map((r) => r.visited))}/${WATER_JUG_STATE_LIMIT} states; river worst ${Math.max(...river.map((r) => r.visited))}/${RIVER_STATE_LIMIT} states; all ${jug.length + river.length} in ${Math.round(performance.now() - start)} ms.`,
     );
   });
 });

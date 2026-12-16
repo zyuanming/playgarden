@@ -122,7 +122,7 @@ function WaterJugRound({
       <section className="tp-playfield" aria-label="量水实验室">
         <header className="tp-heading">
           <div>
-            <span className="mini-label">WATER JUG LAB · {level + 1} / 12</span>
+            <span className="mini-label">WATER JUG LAB · {level + 1} / {waterJugLevels.length}</span>
             <h3>{config.title}</h3>
           </div>
           <FlaskConical aria-hidden="true" size={32} />

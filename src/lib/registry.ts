@@ -328,7 +328,7 @@ export const games: GameDefinition[] = [
     category: "科学实验",
     difficulty: "初级",
     tone: "green",
-    levelCount: 12,
+    levelCount: 100,
     artwork: planningArtwork(2),
     source: original,
     component: lazy(() => import("../games/WaterJugLab")),

@@ -1,3 +1,4 @@
+import { waterJugExpansion } from "./waterJugExpansion";
 /** Original integer-volume puzzles and bounded, deterministic breadth-first search. */
 export type WaterJugMove =
   | { kind: "fill" | "empty"; jug: number }
@@ -377,4 +378,5 @@ export const waterJugLevels: WaterJugLevel[] = [
     ],
     par: 14,
   },
+  ...waterJugExpansion,
 ];
